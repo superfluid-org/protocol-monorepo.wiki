@@ -34,7 +34,7 @@ SUM(agreement.balanceOf(user, future_time) for all agreements of the user)
 ```
 
 This way we only settle agreements on-chain, instead of for each balance change
-(aka. transactions), thus enabling the efficient realtime finance transations
+(aka. transactions), thus enabling the efficient realtime finance value exchanges.
 
 Supported Agreements
 --------------------
