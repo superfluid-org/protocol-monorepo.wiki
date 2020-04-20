@@ -12,6 +12,8 @@ Time Complexity
 
 To calculate real-time balances, the naive implementation could simply aggregate from all the agreements, but it would be linear in time complexity.
 
+### Scalable SuperAgreements
+
 There exits a subset of SuperAgreement that can be implement to have real-time balances that is calculated with constant time complexity. They have to satisfy two requirements:
 
 **Requirement 1**
@@ -41,7 +43,7 @@ As a result, X<sub>1</sub> should also satisfy this equation to be correct:
 f(X<sub>1</sub>, t) = &sum;<sub>i &isin; Agreements including A</sub> f(x<sub>i</sub>, t)
 </pre>
 
-These are also called scalable SuperAgreements, the notable ones are:
+These are the are also called Scalable SuperAgreements, the notable ones are:
 
 * [FlowAgreement](FlowAgreement) - moving value from one to another linearly over time.
 * [BondAgreement](BondAgreement) - making one's asset become other's liability, with optional interest flows.
@@ -57,7 +59,7 @@ It is also known that on some DLT platforms, storage space can be costly. The te
 Solvency
 ========
 
-While value moving in real-time, however over time some account may run of liquidity, it is important that the SuperAgreement should allow third-party liquidation of insolvent agreement.
+While value moving in real-time, however over time some account may run out of liquidity, it is important that the SuperAgreement should allow third-party liquidation of insolvent agreement.
 
 More on this topic, read [Solvency Infrastructure](SolvencyInfrastructure).
 
