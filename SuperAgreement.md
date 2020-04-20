@@ -50,5 +50,18 @@ These are also called scalable SuperAgreements, the notable ones are:
 Storage Complexity
 ------------------
 
+In general, parameters of all agreements need to be stored, in order to facilitate agreement closing.
+
+It is also known that on some DLT platforms, storage space can be costly. The technique of using [Merkle tree](https://en.wikipedia.org/wiki/Merkle_tree) to split the storage of actual parameters off DLT could be employed. This way the storage complexity on DTL platform itself can become constant.
+
+Solvency
+========
+
+While value moving in real-time, however over time some account may run of liquidity, it is important that the SuperAgreement should allow third-party liquidation of insolvent agreement.
+
+More on this topic, read [Solvency Infrastructure](SolvencyInfrastructure).
+
 Ethereum
 ========
+
+The first implementation of the SuperAgreement uses Ethereum.
