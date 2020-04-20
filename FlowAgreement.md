@@ -26,8 +26,8 @@ f(sender, t) + f(receiver, t) = 0 # Always netted
 g(currentFlowState, newFlow) = current_flow_rate + new_flow_rate => new_current_flow_rate
 ```
 
-Time Unit
----------
+Time Units
+----------
 
 The flow can be defined per block.
 
