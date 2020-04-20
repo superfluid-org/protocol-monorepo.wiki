@@ -1,7 +1,7 @@
-The Superfluid Protocol is a collection of Ethereum smart Contracts for building rails for realtime finance.
+The Superfluid Protocol is a collection of Ethereum smart Contracts for building rails for real-time finance.
 
 They center piece of the protocol is [SuperAgreement](SuperAgreement), a scalable pattern for
-building realtime finance applications.
+building real-time finance applications.
 
 The main contracts are:
 
