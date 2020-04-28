@@ -1,4 +1,5 @@
-# Proposals for Solvency infrastructure. 
+Proposals for Solvency Mechanism
+================================
 
 Baseline:
 * Each outgoing stream has a _margin requirement_
