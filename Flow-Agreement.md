@@ -10,7 +10,7 @@ or receiver can terminate the agreement at any time.
 Scalability
 ===========
 
-Flow agreement is a [Scalable SuperAgreement](SuperAgreement#scalable-superagreements).
+Flow agreement is [[scalable|Super Agreement#scalability]].
 
 ## `f` function
 
