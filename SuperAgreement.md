@@ -3,16 +3,16 @@ _Superfluid Agreement_ (aka. _SuperAgreement_) is a type of [smart contract](htt
 Scalability
 ===========
 
-For each class of SuperAgreement, an account may settle agreements with any number of other account.
+For each class of SuperAgreement, an account may settle these agreements with any number of other accounts.
 
-And for each account, there is also a account balance calculated per each class of SuperAgreement, known as real-time balance.
+And for each account, there is also a balance calculated per each class of SuperAgreement, known as a real-time balance.
+
+To solve the scalability problem of calculating the real-time balances, both time complexity and storage complexity of the implementation need to be considered.
 
 Time Complexity
 ---------------
 
 To calculate real-time balances, the naive implementation could simply aggregate from all the agreements, but it would be linear in time complexity.
-
-### Scalable SuperAgreements
 
 There exits a subset of SuperAgreement that can be implement to have real-time balances that is calculated with constant time complexity. They have to satisfy two requirements:
 
@@ -45,9 +45,9 @@ f(X<sub>1</sub>, t) = &sum;<sub>i &isin; Agreements including A</sub> f(x<sub>i<
 
 These are the are also called Scalable SuperAgreements, the notable ones are:
 
-* [FlowAgreement](FlowAgreement) - moving value from one to another linearly over time.
-* [BondAgreement](BondAgreement) - making one's asset become other's liability, with optional interest flows.
-* [IndexAgreement](IndexAgreement) - Accrue value in one account subtracted from another, with amount linked to a index calculated by another contract.
+* [[FlowAgreement]] - moving value from one to another linearly over time.
+* [[BondAgreement]] - making one's asset become other's liability, with optional interest flows.
+* [[IndexAgreement]] - Accrue value in one account subtracted from another, with amount linked to a index calculated by another contract.
 
 Storage Complexity
 ------------------
@@ -59,11 +59,14 @@ It is also known that on some DLT platforms, storage space can be costly. The te
 Solvency
 ========
 
-While value moving in real-time, however over time some account may run out of liquidity, it is important that the SuperAgreement should allow third-party liquidation of insolvent agreement.
+Solvency Mechanism
+------------------
 
-More on this topic, read [Solvency Infrastructure](SolvencyInfrastructure).
+While value moving in real-time, however over time some account may run out of liquidity, it is important that the SuperAgreement should allow any agents to liquidate insolvent agreement.
+
+Further more, in order to ensure the solvency, certain mechanism have to be built into the SuperAgreement smart contracts in order to incentivize the agents to liquidate insolvent agreements. Here are the [[current proposals|Solvency Mechanism Proposals]].
 
 Ethereum
 ========
 
-The first implementation of the SuperAgreement uses Ethereum.
+The first implementation of the SuperAgreement are smart contracts on Ethereum.
