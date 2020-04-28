@@ -1,20 +1,20 @@
-The Superfluid Protocol is a collection of Ethereum smart contracts for building a new type of rails for [[real-time finance|Real-time Finance]].
+The Superfluid Protocol is a collection of Ethereum smart contracts for building a new type of rails for [[real-time finance]].
 
 Main Concepts
 =============
 
-* [[Super Agreement]] - the center piece of the protocol, a scalable design pattern for building real-time finance applications.
-* Core Contracts
-  * [[Super Token Registry]] - 
-  * [[Super Token]] - Upgrade ERC20 token with realtime finance capabilities.
-* Agreement Contracts
-  * [[Flow Agreement]]
-  * [[Indexed Agreement]]
-  * [[Investment Agreement]]
-* Application Contracts
-  * [[Flow Payment]]
-  * [[Flow Swap]]
-* UX Contract
+* [[Super agreement]] is the center piece of the protocol, a scalable design pattern for building real-time finance applications.
+* Core contracts
+  * [[Super token registry]] provides a contract factory, access control and limited governance for the super tokens.
+  * [[Super token]] upgrades ERC20 token with realtime finance capabilities.
+* Scalable super agreement contracts
+  * [[Flow agreement]]
+  * [[Indexed agreement]]
+  * [[Investment agreement]]
+* Application contracts
+  * [[Flow payment]]
+  * [[Flow swap]]
+* UX contract
   * [[Conciege]]
 
 Development Processes
