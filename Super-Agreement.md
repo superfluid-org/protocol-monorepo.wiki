@@ -43,11 +43,7 @@ As a result, X<sub>1</sub> should also satisfy this equation to be correct:
 f(X<sub>1</sub>, t) = &sum;<sub>i &isin; Agreements including A</sub> f(x<sub>i</sub>, t)
 </pre>
 
-These are the are also called Scalable SuperAgreements, the notable ones are:
-
-* [[FlowAgreement]] - moving value from one to another linearly over time.
-* [[BondAgreement]] - making one's asset become other's liability, with optional interest flows.
-* [[IndexAgreement]] - Accrue value in one account subtracted from another, with amount linked to a index calculated by another contract.
+These are the are also called scalable super agreements.
 
 Storage Complexity
 ------------------
