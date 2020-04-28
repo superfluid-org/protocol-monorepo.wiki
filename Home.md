@@ -9,7 +9,7 @@ Main Contracts
 * [SuperTokenRegistry](SuperTokenRegistry)
 * [SuperToken](SuperToken)
 * [FlowAgreement](FlowAgreement)
-* [SuperMaster](SuperMaster)
+* [Conciege](Conciege)
 
 Development Processes
 =====================
