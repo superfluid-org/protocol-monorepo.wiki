@@ -14,10 +14,20 @@ Main Contracts
 Development Processes
 =====================
 
+Branch Policy
+-------------
+
 * Master branch is protected, and only pull request with reviewers and CI passing can be merged.
 * Master branch only allows linear history, with rebase only and merging is not allowed.
 * One should create new branch for new feature development and bug fixes, and they should always have a issue number in their name: `FEATURE-10-token-downgrade` or `BUG-11-fix-amount-leakage`.
 * All PR branches will be automatically deleted after the PR is accepted.
+
+Lint
+----
+
+[solhint](https://protofire.github.io/solhint/) is used for linting solidity code.
+
+[eslint](https://eslint.org/) is used for linting JS code.
 
 TODOs
 =====
