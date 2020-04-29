@@ -12,7 +12,12 @@ The logic contract the proxy uses are managed by the limited governance process.
 Access Control
 ==============
 
-...
+Unlike [ERC20.approve](https://eips.ethereum.org/EIPS/eip-20) approach, the access control of super token is more than allowance for transfer, more granular and cross assets.
+
+Users should be able to delegate these power to any [[UX contract]]:
+
+- Power to upgrade tokens on behalf the user
+- Power to exchange tokens using a pre-selected DEX
 
 Limited Governance
 ==================
@@ -54,4 +59,4 @@ On-chain voting is out of the question without a governance token. The protocol 
 Emergency Power
 ---------------
 
-It is still an [[open question|Discussion: Governance Emergency Power]] as to if there is a emergency button without time delay and how is that going to happen.
+It is still an [[open discussion|Discussion: Governance Emergency Power]] as to if there is a emergency button without time delay and how is that going to happen.
