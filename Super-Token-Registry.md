@@ -19,8 +19,8 @@ Users should be able to delegate these power to any [[UX contract]]:
 - Power to upgrade tokens on behalf the user
 - Power to exchange tokens using a pre-selected DEX
 
-Limited Governance
-==================
+Governance
+==========
 
 Superfluid protocol is a living and evolving protocol, a governance needs to be in place to fix existing functionality or add functionality to the protocol.
 
