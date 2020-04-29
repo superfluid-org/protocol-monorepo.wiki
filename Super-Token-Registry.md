@@ -54,4 +54,4 @@ On-chain voting is out of the question without a governance token. The protocol 
 Emergency Power
 ---------------
 
-It is still an open question as to if there is a emergency button without time delay and how is that going to happen.
+It is still an [[open question|Discussion: Governance Emergency Power]] as to if there is a emergency button without time delay and how is that going to happen.
