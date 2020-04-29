@@ -46,7 +46,7 @@ As a result, X<sub>1</sub> should also satisfy this equation to be correct:
 f(X<sub>1</sub>, t) = &sum;<sub>i &isin; Agreements including A</sub> f(x<sub>i</sub>, t)
 </pre>
 
-These are the are also called scalable super agreements.
+These are the are also called [[scalable super agreements]].
 
 Storage Complexity
 ------------------
