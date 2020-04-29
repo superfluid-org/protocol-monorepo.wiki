@@ -44,7 +44,8 @@ Authorized Super Agreements
 [[Super agreement]] controls how the value flowing between users. It is vital to ensure their:
 
 - accounting correctness in netting to zero at any given time,
-- solvency mechanism,
+- [[scalability|Super Agreement#scalability]]
+- [[solvency mechanism|Super Agreement#solvency]],
 - free of security bugs.
 
 Hence only a white-listed class of super agreement is allowed to be settled between users in the protocol.
