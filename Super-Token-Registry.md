@@ -41,9 +41,9 @@ There are two types of contracts that are subject to upgrade:
 Authorized Super Agreements
 ---------------------------
 
-[[Super agreement]] controls how the value flowing between users. It is vital to ensure their:
+[[Super agreement]] controls how the value flowing between users. It is vital to ensure they are implemented with:
 
-- accounting correctness in netting to zero at any given time,
+- [[balanced account|Super Agreement#balanced account]],
 - [[scalability|Super Agreement#scalability]]
 - [[solvency mechanism|Super Agreement#solvency]],
 - free of security bugs.
