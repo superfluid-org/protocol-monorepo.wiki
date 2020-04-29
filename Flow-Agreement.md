@@ -1,4 +1,4 @@
-A flow agreement is the basic building block for real-time finance.
+A flow agreement transfers value from one account to another over time in constant rate. It is the basic building block for [[real-time finance]].
 
 A flow agreement has two parties involved: a sender and a receiver. The sender
 sends a fixed rate of flow to the receiver. The rate could be measured per block,
