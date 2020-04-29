@@ -1,7 +1,7 @@
 Currently there are two ways to provide [[real-time finance]] capabilities to assets:
 
-* [Smart Account](#smart-account)
-* [Smart Token](#smart-token)
+* [[Smart Account|Core Contracts#smart-account]]
+* [[Smart Token|Core Contracts#smart-token]]
 
 Smart Token
 ===========
