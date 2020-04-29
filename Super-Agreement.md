@@ -63,7 +63,7 @@ Solvency Mechanism
 
 While value moving in real-time, however over time some account may run out of liquidity, it is important that super agreement should allow any agents to liquidate insolvent agreement.
 
-Further more, in order to ensure the solvency, certain mechanism have to be built into the super agreement smart contracts in order to incentivize the agents to liquidate insolvent agreements. Here are the [[current proposals|Solvency Mechanism Proposals]].
+Further more, in order to ensure the solvency, certain mechanism have to be built into the super agreement smart contracts in order to incentivize the agents to liquidate insolvent agreements. Here are the [[current proposals|Discussion: Solvency Mechanism Proposals]].
 
 Implementations
 ===============
