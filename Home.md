@@ -4,7 +4,7 @@ Main Concepts
 =============
 
 * [[Super agreement]] is the center piece of the protocol, a scalable design pattern for building real-time finance applications.
-* [[Core contracts]]
+* [[Core contracts]] provide real-time finance capabilities to assets.
   * [[Super token registry]] provides a contract factory, access control and limited governance for the super tokens.
   * [[Super token]] upgrades ERC20 token with real-time finance capabilities.
 * [[Scalable super agreement]]
