@@ -6,7 +6,7 @@ Currently there are two ways to provide [[real-time finance]] capabilities to as
 Smart Token
 ===========
 
-Tokens that are [ERC20](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-20.md) compliant while with additional functions for real-time capabilities are called smart tokens.
+Tokens that are [ERC20](https://eips.ethereum.org/EIPS/eip-20) compliant while with additional functions for real-time capabilities are called smart tokens.
 
 In order to support existing ERC20 tokens, [[super token]] upgrades them with real-time capabilities. To do that, [[super token registry]] can either wrap existing ERC20 tokens into [[super token]], or issue new super token.
 
