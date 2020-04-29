@@ -1,4 +1,7 @@
-_Superfluid Agreement_ (aka. _Super Agreement_) is a type of [smart contract](https://en.wikipedia.org/wiki/Smart_contract) transferring value between accounts using formulas instead of in fixed amount. Once the agreement is settled, the are linked together whose value can move around in real-time and always netted, without additional settlement. This type of settlement is also called _Superfluid Settlement_. This can be implemented on any database based backend, or on some [DLT](https://en.wikipedia.org/wiki/Distributed_ledger) with certain degree of smart contract support.
+_Superfluid Agreement_ (aka. _Super Agreement_) is a type of [smart contract](https://en.wikipedia.org/wiki/Smart_contract) transferring value between accounts using formulas instead of in fixed amount. Once the agreement is settled, the are linked together whose value can move around in real-time and always netted, without additional settlement. This type of settlement is also called _Superfluid Settlement_.
+
+This can be [implemented](#implementations) on any database based backend, or on some [DLT](https://en.wikipedia.org/wiki/Distributed_ledger) with certain degree of smart contract support. The major challenges in implementing super agreement are [scalability](#scalability) and [solvency](#solvency).
+
 
 Scalability
 ===========
