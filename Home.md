@@ -17,6 +17,12 @@ Main Concepts
 * [[UX contract]]
   * [[Conciege]]
 
+Open Discussions
+================
+
+* [[Discussion: Solvency Mechanism Proposals]]
+* [[Discussion: Governance Emergency Power]]
+
 Development Processes
 =====================
 
@@ -28,8 +34,8 @@ Branch Policy
 * One should create new branch for new feature development and bug fixes, and they should always have a issue number in their name: `FEATURE-10-token-downgrade` or `BUG-11-fix-amount-leakage`.
 * All PR branches will be automatically deleted after the PR is accepted.
 
-Lint
-----
+Linting
+-------
 
 [solhint](https://protofire.github.io/solhint/) is used for linting solidity code.
 
