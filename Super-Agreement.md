@@ -2,6 +2,22 @@ _Superfluid Agreement_ (aka. _Super Agreement_) is a type of [smart contract](ht
 
 This can be [implemented](#implementations) on any database based backend, or on some [DLT](https://en.wikipedia.org/wiki/Distributed_ledger) with certain degree of smart contract support. The major challenges in implementing super agreement are [scalability](#scalability) and [solvency](#solvency).
 
+Balanced Account
+================
+
+As an extension to the [double-entry bookkeeping](https://en.wikipedia.org/wiki/Double-entry_bookkeeping) first published in Venice in 1494, super agreement transfers balances between the accounts not in ledger entries, but as a continuous flow by using a formula.
+
+In order to be called a super agreement, it must satisfy:
+
+**Super Agreement Requirement - Balanced Account (`f` function)**
+
+<pre>
+For each new agreement, there are always two sides using the same asset(s) balance function <b>f</b> that can net them to zero balance(s) always:
+
+Agreement A between X and Y: f(x<sub>A</sub>, t) + f(y<sub>A</sub>, t) = Net Zero
+Agreement B between X and Z: f(x<sub>B</sub>, t) + f(z<sub>B</sub>, t) = Net Zero
+</pre>
+
 
 Scalability
 ===========
@@ -17,18 +33,9 @@ Time Complexity
 
 To calculate real-time balances, the naive implementation could simply aggregate from all the agreements, but it would be linear in time complexity.
 
-There exits a subset of super agreement that can be implement to have real-time balances that is calculated with constant time complexity. They have to satisfy two requirements:
+There exits a subset of super agreement that can be implement to have real-time balances that is calculated with constant time complexity. They are called [[scalable super agreements]], and they must satisfy:
 
-**Requirement 1**
-
-<pre>
-For each new agreement, there are always two sides using the same asset(s) balance function <b>f</b> that can net them to zero balance(s) always:
-
-Agreement A between X and Y: f(x<sub>A</sub>, t) + f(y<sub>A</sub>, t) = Net Zero
-Agreement B between X and Z: f(x<sub>B</sub>, t) + f(z<sub>B</sub>, t) = Net Zero
-</pre>
-
-**Requirement 2**
+**Scalable Super Agreement Requirement - Composable State (`g` function)**
 
 <pre>
 For each side, the previous state can always be settled using a function <b>g</b> to create a new correct state.
@@ -45,8 +52,6 @@ As a result, X<sub>1</sub> should also satisfy this equation to be correct:
 
 f(X<sub>1</sub>, t) = &sum;<sub>i &isin; Agreements including A</sub> f(x<sub>i</sub>, t)
 </pre>
-
-These are the are also called [[scalable super agreements]].
 
 Storage Complexity
 ------------------
