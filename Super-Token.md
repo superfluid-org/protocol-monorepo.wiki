@@ -39,9 +39,7 @@ This way we only settle agreements on-chain, instead of for each balance change
 Supported Agreements
 --------------------
 
-* [FlowAgreement](FlowAgreement)
-* [BondAgreement](BondAgreement)
-* [IndexAgreement](IndexAgreement)
+The [[governance|super token registry#governance]] decides what [[scalable super agreement]] are permissible in super tokens.
 
 Permissions
 -----------
