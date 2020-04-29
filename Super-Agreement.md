@@ -1,11 +1,11 @@
-_Superfluid Agreement_ (aka. _SuperAgreement_) is a type of [smart contract](https://en.wikipedia.org/wiki/Smart_contract) transferring value between accounts using formulas instead of in fixed amount. Once the agreement is settled, the are linked together whose value can move around in real-time and always netted, without additional settlement. This type of settlement is also called _Superfluid Settlement_. It can be implemented on any centralized database based backend, or on some [DLT](https://en.wikipedia.org/wiki/Distributed_ledger) with certain degree of smart contract support.
+_Superfluid Agreement_ (aka. _Super Agreement_) is a type of [smart contract](https://en.wikipedia.org/wiki/Smart_contract) transferring value between accounts using formulas instead of in fixed amount. Once the agreement is settled, the are linked together whose value can move around in real-time and always netted, without additional settlement. This type of settlement is also called _Superfluid Settlement_. This can be implemented on any database based backend, or on some [DLT](https://en.wikipedia.org/wiki/Distributed_ledger) with certain degree of smart contract support.
 
 Scalability
 ===========
 
-For each class of SuperAgreement, an account may settle these agreements with any number of other accounts.
+For each class of super agreement, an account may settle these agreements with any number of other accounts.
 
-And for each account, there is also a balance calculated per each class of SuperAgreement, known as a real-time balance.
+And for each account, there is also a balance calculated per each class of super agreement, known as a real-time balance.
 
 To solve the scalability problem of calculating the real-time balances, both time complexity and storage complexity of the implementation need to be considered.
 
@@ -14,7 +14,7 @@ Time Complexity
 
 To calculate real-time balances, the naive implementation could simply aggregate from all the agreements, but it would be linear in time complexity.
 
-There exits a subset of SuperAgreement that can be implement to have real-time balances that is calculated with constant time complexity. They have to satisfy two requirements:
+There exits a subset of super agreement that can be implement to have real-time balances that is calculated with constant time complexity. They have to satisfy two requirements:
 
 **Requirement 1**
 
@@ -50,7 +50,7 @@ Storage Complexity
 
 In general, parameters of all agreements need to be stored, in order to facilitate agreement closing.
 
-It is also known that on some DLT platforms, storage space can be costly. The technique of using [Merkle tree](https://en.wikipedia.org/wiki/Merkle_tree) to split the storage of actual parameters off DLT could be employed. This way the storage complexity on DTL platform itself can become constant.
+It is also known that on some DLT platforms, storage space can be costly. The technique of using [Merkle tree](https://en.wikipedia.org/wiki/Merkle_tree) to split the storage of actual parameters off the DLT could be employed. This way the storage complexity on the DLT platform itself can become constant.
 
 Solvency
 ========
@@ -58,11 +58,30 @@ Solvency
 Solvency Mechanism
 ------------------
 
-While value moving in real-time, however over time some account may run out of liquidity, it is important that the SuperAgreement should allow any agents to liquidate insolvent agreement.
+While value moving in real-time, however over time some account may run out of liquidity, it is important that super agreement should allow any agents to liquidate insolvent agreement.
 
-Further more, in order to ensure the solvency, certain mechanism have to be built into the SuperAgreement smart contracts in order to incentivize the agents to liquidate insolvent agreements. Here are the [[current proposals|Solvency Mechanism Proposals]].
+Further more, in order to ensure the solvency, certain mechanism have to be built into the super agreement smart contracts in order to incentivize the agents to liquidate insolvent agreements. Here are the [[current proposals|Solvency Mechanism Proposals]].
+
+Implementations
+===============
 
 Ethereum
-========
+--------
 
-The first implementation of the SuperAgreement are smart contracts on Ethereum.
+The first implementation of Super Agreement are smart contracts on Ethereum. Ethereum is a settlement solution with smart contract support and a global reach that doesn't have access barrier, a global reach and a increasing number of assets circulating on its network.
+
+The smart contracts is written in [solidity](https://solidity.readthedocs.io/en/v0.6.6/).
+
+The development framework is using [truffle](https://www.trufflesuite.com/), using which the test suite written in JavaScript.
+
+Other DLTs
+----------
+
+Here is a non exhaustive list of DLT platforms that could implement super agreement:
+
+* ...
+
+Non DLT
+-------
+
+It is possible to implement super agreement on database based backend. While the scalability challenge is still present, it does provide more throughput comparing to DLTs. However as of now, there is no such settlement network with global reach that has open access, making it impractical to build super agreement for [[open finance]].
