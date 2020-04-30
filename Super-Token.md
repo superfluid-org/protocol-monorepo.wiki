@@ -17,7 +17,7 @@ The upgraded tokens are sometimes also referred as _super tokens_.
 Realtime Balance
 ----------------
 
-The realtime finance capabilities are provides through the [SuperAgreement](SuperAgreement).
+The realtime finance capabilities are provides through the [[super agreement]].
 
 The realtime balance of the amount of tokens owned by the user are enforced
 by these agreements.
@@ -47,7 +47,7 @@ Permissions
 Similar to `ERC20.approve`, users may approve external contract to manage its
 balances and agreements.
 
-Unlike `ERC20.approve`, [SuperTokenRegistry](SuperTokenRegistry) manages a global
+Unlike `ERC20.approve`, [[super token registry]] manages a global
 permission configuration for each account. This avoids users needing to apply
 the same permission for each new super tokens.
 
