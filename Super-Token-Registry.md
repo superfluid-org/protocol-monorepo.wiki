@@ -3,11 +3,29 @@ The [[super token]] registry provides a contract factory, access control and lim
 Contract Factory
 ================
 
+ERC20 Wrapper
+-------------
+
 The factory uses [proxy patterns](https://blog.openzeppelin.com/proxy-patterns/) to create new super tokens.
 
 [EIP-1167](https://eips.ethereum.org/EIPS/eip-1167) provides a minimal proxy contract code that can exist on Ethereum.
 
 The logic contract the proxy uses are managed by the limited governance process.
+
+Native Super Token
+------------------
+
+List of common token logic contracts:
+
+Why would you do that??
+
+- Making upgradable token creation process simpler
+- 
+
+Who Can Create
+--------------
+
+...
 
 Access Control
 ==============
