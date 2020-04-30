@@ -33,7 +33,7 @@ Time Complexity
 
 To calculate real-time balances, the naive implementation could simply aggregate from all the agreements, but it would be linear in time complexity.
 
-There exits a subset of super agreement that can be implement to have real-time balances that is calculated with constant time complexity. They are called [[scalable super agreements]], and they must satisfy:
+There exists a subset of super agreement that can be implemented to have real-time balances that is calculated with constant time complexity. They are called [[scalable super agreements]], and they must satisfy:
 
 **Scalable Super Agreement Requirement - Composable State (`g` function)**
 
