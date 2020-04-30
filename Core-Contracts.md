@@ -10,7 +10,7 @@ Tokens that are [ERC20](https://eips.ethereum.org/EIPS/eip-20) compliant while w
 
 In order to support existing ERC20 tokens, [[super token]] upgrades them with real-time capabilities. To do that, [[super token registry]] can either wrap existing ERC20 tokens into [[super token]], or issue new super token.
 
-The advantage of this approach is to allow users to keep using their existing wallet solutiosn and interact with real-time finance through ERC20 interface. The downside is that there will exist two different token interface for the same underlying token.
+The advantage of this approach is to allow users to keep using their existing wallet solutions and interact with real-time finance through ERC20 interface. The downside is that there will exist two different token interface for the same underlying token.
 
 Smart Account
 =============
