@@ -34,8 +34,9 @@ Unlike [ERC20.approve](https://eips.ethereum.org/EIPS/eip-20) approach, the acce
 
 Users should be able to delegate these power to any [[UX contract]]:
 
-- Power to upgrade tokens on behalf the user
-- Power to exchange tokens using a pre-selected DEX
+- to upgrade tokens on behalf the user
+- to create new flow agreement on behalf the user
+- to exchange tokens using a pre-selected DEX
 
 Governance
 ==========
