@@ -22,6 +22,7 @@ Open Discussions
 
 * [[Discussion: Solvency Mechanism Proposals]]
 * [[Discussion: Governance Emergency Power]]
+* [[Discussion: Security]]
 
 Development Processes
 =====================
