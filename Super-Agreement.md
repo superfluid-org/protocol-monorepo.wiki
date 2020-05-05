@@ -2,10 +2,12 @@ _Superfluid Agreement_ (aka. _Super Agreement_) is a type of [smart contract](ht
 
 This can be [implemented](#implementations) on any database based backend, or on some [DLT](https://en.wikipedia.org/wiki/Distributed_ledger) with certain degree of smart contract support. The major challenges in implementing super agreement are [scalability](#scalability) and [solvency](#solvency).
 
-Balanced Account
-================
+Balanced Accounts
+=================
 
-As an extension to the [double-entry bookkeeping](https://en.wikipedia.org/wiki/Double-entry_bookkeeping) first published in Venice in 1494, super agreement transfers balances between the accounts not in ledger entries, but as a continuous flow by using a formula. The netting of the overall balances should always be zero at any given time.
+In ledger account based transfers, balances move between the accounts as events. But super agreement transfers balances between the accounts as a continuous flow by using some formula.
+
+When using ledger account method, sender and receiver have their own ledger accounts and the balance changes in their accounts should net to zero. Similarly, the netting of the balances calculated by formula using super agreement should always be zero at any given time.
 
 In order to be called a super agreement, it must satisfy:
 
