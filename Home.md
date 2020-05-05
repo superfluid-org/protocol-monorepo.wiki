@@ -14,6 +14,7 @@ Main Concepts
 * [[Application contract]]
   * [[Flow payment]]
   * [[Flow swap]]
+  * [[Interest donation]]
 * [[UX contract]]
   * [[Conciege]]
 
