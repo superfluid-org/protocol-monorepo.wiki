@@ -11,7 +11,7 @@ Main Concepts
   * [[Flow agreement]] transfers value from one account to another over time in constant rate
   * [[Indexed agreement]]
   * [[Investment agreement]]
-* [[Application contracts]]
+* [[Application contract]]
   * [[Flow payment]]
   * [[Flow swap]]
 * [[UX contract]]
