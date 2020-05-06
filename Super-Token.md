@@ -53,3 +53,8 @@ the same permission for each new super tokens.
 
 Being ERC20 compatible, `ERC20.approve` is also supported. But it cannot
 manage the super agreements.
+
+Meta Transaction Support
+------------------------
+
+TBD.
