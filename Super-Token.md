@@ -73,6 +73,14 @@ Batch operation can be used to save gas, but it needs to prevent solvency agent 
 
 Sponsored margin pool? `FlowAgreement.createFlow`.
 
+Use ETH for margin pool instead??
+
+Shitcoin sponsored margin pool??
+
+Solvency agent also wants a percentage exposure to the agreement value?
+
+Dual margin fee: one in gas token fixed for each agreement, one variable in native token up to 1 hour of liquidity.
+
 Meta Transaction Support
 ------------------------
 
