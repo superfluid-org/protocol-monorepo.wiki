@@ -23,6 +23,7 @@ Open Discussions
 
 * [[Discussion: Solvency Mechanism Proposals]]
 * [[Discussion: Governance Emergency Power]]
+* [[Discussion: Circuit Breaker]]
 * [[Discussion: Security]]
 
 Development Processes
