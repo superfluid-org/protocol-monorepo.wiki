@@ -54,6 +54,25 @@ the same permission for each new super tokens.
 Being ERC20 compatible, `ERC20.approve` is also supported. But it cannot
 manage the super agreements.
 
+Solvency Mechanism
+------------------
+
+### Margin Requirement
+
+Margin is denominated in underlying tokens.
+
+If the token doesn't have a uniswap-like price oracle, it might not be supported by existing solvency agents, due to uncertainty of the value of the tokens.
+
+```
+- max(1 hour of liquidity, minimal_margin_requirement)
+```
+
+Margin requirement is independent for each signed agreement.???
+
+Batch operation can be used to save gas, but it needs to prevent solvency agent to maximize number of foreclosures.
+
+Sponsored margin pool? `FlowAgreement.createFlow`.
+
 Meta Transaction Support
 ------------------------
 
