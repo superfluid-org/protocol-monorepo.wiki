@@ -44,14 +44,3 @@ Linting
 [solhint](https://protofire.github.io/solhint/) is used for linting solidity code.
 
 [eslint](https://eslint.org/) is used for linting JS code.
-
-TODOs
-=====
-
-- [ ] [Token Downgrade](https://github.com/superfluid-finance/superfluid-protocol/issues/6)
-- [ ] SuperToken registry
-- [ ] SuperToken storage layout review
-- [ ] SuperToken access control and TokenRegistry.permit
-- [ ] Solvency Mechanism
-- [ ] Superfluid Conciege: enable auto-add feature
-- [ ] Superfluid Conciege: enable auto-exchange feature
