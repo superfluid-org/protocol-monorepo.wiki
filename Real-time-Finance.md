@@ -1,3 +1,0 @@
-Real-time is when a system relays information to a user at a speed that is near-instantaneous or has a short delay from when the event occurred ([Real Time - Investorpedia](https://www.investopedia.com/terms/r/real_time.asp)). And real-time finance is when the financial applications are built on such system.
-
-Superfluid finance is a type of real-time finance that higher level information such as [[super agreement]] is relayed between users first, then allowing value to be transferred between users without any delay, as if in unison echoing [superfluidity phenomenon](https://en.wikipedia.org/wiki/Superfluidity).
