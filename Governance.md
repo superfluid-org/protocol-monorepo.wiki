@@ -1,6 +1,6 @@
 This page documents the Governance structure of the protocol, the history of the governance and a list of actions taken by the [[Governance]].
 
-# List of Governance
+# Governance History
 
 ## Matic
 
