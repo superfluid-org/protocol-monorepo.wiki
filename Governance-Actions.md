@@ -16,3 +16,4 @@ This page documents the history of actions taken by the [[Governance]].
 Action internal reference format: `gov-action-[NETWORK_NAME]-[Governance ID]-[transactionId_start]:[transactionId_end]-slug` in all lower cases.
 
 - [[gov-action-matic-0-0:0-transition]]
+- [[gov-action-xdai-0-0:0-transition]]
