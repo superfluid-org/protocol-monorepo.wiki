@@ -16,7 +16,7 @@ This page documents the Governance structure of the protocol, the history of the
 | 0  | Temp Governance | 0x6f088894012033d33a6a3338B167717c26DcbCf9 | Deployed by the anonymous community member, and owned by [Superfluid protocol admin on xDAI]((https://wallet.gnosis.pm/#/wallet/0x8e8F05f1aD16D20e66Bd0922b510332104ddAc7B)). |
 | I  | Superfluid Governance I | 0x7e2647470764c9121FC6Dac303f328D76e326a24 | Owned by [Superfluid protocol admin on xDAI](https://wallet.gnosis.pm/#/wallet/0x8e8F05f1aD16D20e66Bd0922b510332104ddAc7B). |
 
-# List of Actions
+# List of Governance Actions
 
 Action internal reference format: `gov-action-[NETWORK_NAME]-[Governance ID]-YYMMDD-slug` in all lower cases.
 
