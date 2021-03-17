@@ -7,7 +7,7 @@ This page documents the history of actions taken by the [[Governance]].
 | Id | Name | Address | Notes |
 |----|------|---------|-------|
 | 0  | Deployer |0x11102d5aEf029A4B2c85a90aB1976a7b38CE574d | Anonymous community member |
-| I  | Superfluid Protocol Admin I | 0x1EB3FAA360bF1f093F5A18d21f21f13D769d044A | A Gnosis MultiSig Wallet |
+| I  | Superfluid Protocol Admin I | [0x1EB3FAA360bF1f093F5A18d21f21f13D769d044A](https://wallet.gnosis.pm/#/wallet/0x1EB3FAA360bF1f093F5A18d21f21f13D769d044A) | A Gnosis MultiSig Wallet |
 
 ## xDAI
 
