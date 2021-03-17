@@ -18,7 +18,7 @@ This page documents the Governance structure of the protocol, the history of the
 
 # List of Actions
 
-Action internal reference format: `gov-action-[NETWORK_NAME]-[Governance ID]-[transactionId_start]:[transactionId_end]-slug` in all lower cases.
+Action internal reference format: `gov-action-[NETWORK_NAME]-[Governance ID]-YYMMDD-slug` in all lower cases.
 
-- [[gov-action-matic-0-0:0-transition]]
-- [[gov-action-xdai-0-0:0-transition]]
+- [[gov-action-xdai-0-20210308-transition]]
+- [[gov-action-matic-0-20210308-transition]]
