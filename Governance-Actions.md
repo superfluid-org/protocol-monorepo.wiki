@@ -1,4 +1,4 @@
-This page documents the history of actions taken by the [[governance]].
+This page documents the history of actions taken by the [[Governance]].
 
 # List of Governance
 
@@ -13,6 +13,6 @@ This page documents the history of actions taken by the [[governance]].
 
 # List of Actions
 
-Action title format: `[NETWORK_NAME]-[Governance ID]-[transactionId_start]:[transactionId_end] - short title`
+Action internal reference format: `gov-action-[NETWORK_NAME]-[Governance ID]-[transactionId_start]:[transactionId_end]-slug` in all lower cases.
 
-- [[Governance Actions/MATIC-0-0:0 Transition]]
+- [[gov-action-matic-0-0:0-transition]]
