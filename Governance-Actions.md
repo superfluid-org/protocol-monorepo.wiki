@@ -6,10 +6,15 @@ This page documents the history of actions taken by the [[Governance]].
 
 | Id | Name | Address | Notes |
 |----|------|---------|-------|
-| 0  | Temp Governance | 0x937DF09E7d7F2FC9B3cedc1D099c27c43eB346b7 | Deployed by the anonymous community member, and owned by [Superfluid protocol admin]((https://wallet.gnosis.pm/#/wallet/0x1EB3FAA360bF1f093F5A18d21f21f13D769d044A)). |
-| I  | Superfluid Governance I | 0x11102d5aEf029A4B2c85a90aB1976a7b38CE574d | Owned by [Superfluid protocol admin](https://wallet.gnosis.pm/#/wallet/0x1EB3FAA360bF1f093F5A18d21f21f13D769d044A). |
+| 0  | Temp Governance | 0x937DF09E7d7F2FC9B3cedc1D099c27c43eB346b7 | Deployed by the anonymous community member, and owned by [Superfluid protocol admin on Matic]((https://wallet.gnosis.pm/#/wallet/0x1EB3FAA360bF1f093F5A18d21f21f13D769d044A)). |
+| I  | Superfluid Governance I | 0x11102d5aEf029A4B2c85a90aB1976a7b38CE574d | Owned by [Superfluid protocol admin on Matic](https://wallet.gnosis.pm/#/wallet/0x1EB3FAA360bF1f093F5A18d21f21f13D769d044A). |
 
 ## xDAI
+
+| Id | Name | Address | Notes |
+|----|------|---------|-------|
+| 0  | Temp Governance | 0x6f088894012033d33a6a3338B167717c26DcbCf9 | Deployed by the anonymous community member, and owned by [Superfluid protocol admin on xDAI]((https://wallet.gnosis.pm/#/wallet/0x8e8F05f1aD16D20e66Bd0922b510332104ddAc7B)). |
+| I  | Superfluid Governance I | 0x7e2647470764c9121FC6Dac303f328D76e326a24 | Owned by [Superfluid protocol admin on xDAI](https://wallet.gnosis.pm/#/wallet/0x8e8F05f1aD16D20e66Bd0922b510332104ddAc7B). |
 
 # List of Actions
 
