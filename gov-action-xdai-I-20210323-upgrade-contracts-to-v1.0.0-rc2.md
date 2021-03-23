@@ -1,5 +1,7 @@
 Date: 2021-03-23
+
 Network: xDAI
+
 Governance: Superfluid Governance I
 
 ## Resolution
