@@ -30,11 +30,25 @@ InstantDistributionAgreementV1: TruffleContract .agreements.ida @0x7888ac96F987E
 Superfluid Framework initialized.
 truffle(xdai)> resolver = await TestResolver.at(sf.resolver.address)
 
-### Listing
+### Listing Transaction Data
 
 truffle(xdai)> mivaToken = await SuperToken.at("0x63e62989D9EB2d37dfDB1F93A22f063635b07d51")
 truffle(xdai)> resolver.contract.methods.set("supertokens.v1.MIVA", mivaToken.address).encodeABI()
 '0xa815ff15000000000000000000000000000000000000000000000000000000000000004000000000000000000000000063e62989d9eb2d37dfdb1f93a22f063635b07d5100000000000000000000000000000000000000000000000000000000000000137375706572746f6b656e732e76312e4d49564100000000000000000000000000'
+
+### Submit Transactions
+
+* Add `IMultiSigWallet` to remix:
+
+interface IMultiSigWallet {
+    function submitTransaction(address destination, uint value, bytes calldata data)
+        external
+        returns (uint transactionId);
+}
+
+* Submit transactions to targeting resolver address resolver.address and function `submitTransaction` of the transaction data.
+
+* Confirm the transactions.
 
 ### Verification
 
