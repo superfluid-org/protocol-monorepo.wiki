@@ -2,11 +2,13 @@ Date: 2021-03-23
 
 ## Resolution
 
-UNDER CONSTRUCTION....
+After the release of [@superfluid-finance/ethereum-contracts@v1.0.0-rc2](https://www.npmjs.com/package/@superfluid-finance/ethereum-contracts/v/1.0.0-rc.2), which includes fixes in CFA, Superfluid Host Contracts and Super Token logic contract. The governance will upgrade these contracts to the latest build, and also update token logic of existing tokens, including ETHX, and MIVA.
 
 ## Execution Logs
 
 ```
+$ git rev-parse HEAD
+ed214bf55ee0a68fa7cf1966344078aa353a4ece
 
 $ npx truffle --network xdai console
 
@@ -26,7 +28,7 @@ ConstantFlowAgreementV1: TruffleContract .agreements.cfa @0xEbdA4ceF883A7B12c4E6
 InstantDistributionAgreementV1: TruffleContract .agreements.ida @0x7888ac96F987Eb10E291F34851ae0266eF912081 | Helper .ida
 Superfluid Framework initialized.
 
-truffle(xdai)> host = await Superfluid.at("0x2dFe937cD98Ab92e59cF3139138f18c823a4efE7")
+truffle(xdai)> host = await Superfluid.at(sf.host.address)
 truffle(xdai)> gov = await ISuperfluidGovernance.at(await host.getGovernance())
 truffle(xdai)> gov.address
 '0x7e2647470764c9121FC6Dac303f328D76e326a24'
@@ -50,6 +52,12 @@ truffle(xdai)> newCFALogic.address
 
 truffle(xdai)> gov.contract.methods.updateContracts(host.address, newHost.address, [newCFALogic.address], newFactoryLogic.address).encodeABI()
 '0x427942a40000000000000000000000002dfe937cd98ab92e59cf3139138f18c823a4efe7000000000000000000000000cd68ecf79362c4568a4f5b22c9fd42474f470eba0000000000000000000000000000000000000000000000000000000000000080000000000000000000000000e196a9410778272f3a34996476644be4dbe179d800000000000000000000000000000000000000000000000000000000000000010000000000000000000000001281477cba47a861ab9bdf4994e3e9d809a4fdb6'
+// ETHx
+truffle(xdai)> gov.contract.methods.updateSuperTokenLogic(host.address, "0x9757d68A4273635c69D93B84ee3cdac2304DD467").encodeABI()
+'0xfa6e0cfe0000000000000000000000002dfe937cd98ab92e59cf3139138f18c823a4efe70000000000000000000000009757d68a4273635c69d93b84ee3cdac2304dd467'
+// MIVA
+truffle(xdai)> gov.contract.methods.updateSuperTokenLogic(host.address, "0x63e62989D9EB2d37dfDB1F93A22f063635b07d51").encodeABI()
+'0xfa6e0cfe0000000000000000000000002dfe937cd98ab92e59cf3139138f18c823a4efe700000000000000000000000063e62989d9eb2d37dfdb1f93a22f063635b07d51'
 
 ### Submit Transactions
 
@@ -66,7 +74,7 @@ interface IMultiSigWallet {
   * gov.updateSuperTokenLogic for ETHx
   * gov.updateSuperTokenLogic for ETHx
 
-* Confirm the transaction with 5M gas limit.
+* Confirm the transactions with 5M gas limit.
 
 ```
 
