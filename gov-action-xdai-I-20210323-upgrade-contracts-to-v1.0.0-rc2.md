@@ -17,6 +17,7 @@ ed214bf55ee0a68fa7cf1966344078aa353a4ece
 $ npx truffle --network xdai console
 
 ### Initialize
+truffle(xdai)> SDK=require("../js-sdk")
 truffle(xdai)> sf = new SDK.Framework({ version: "v1", web3 })
 truffle(xdai)> sf.initialize()
 Initializing Superfluid Framework...
@@ -54,11 +55,16 @@ truffle(xdai)> newCFALogic = await ConstantFlowAgreementV1.new()
 truffle(xdai)> newCFALogic.address
 '0x1281477cba47a861ab9bdF4994e3e9D809A4fdb6'
 
-truffle(xdai)> gov.contract.methods.updateContracts(host.address, newHost.address, [newCFALogic.address], newFactoryLogic.address).encodeABI()
+### Create Transaction Data
+
+// Update Contracts
+truffle(xdai)> gov.contract.methods.updateContracts(host.address, newHostLogic.address, [newCFALogic.address], newFactoryLogic.address).encodeABI()
 '0x427942a40000000000000000000000002dfe937cd98ab92e59cf3139138f18c823a4efe7000000000000000000000000cd68ecf79362c4568a4f5b22c9fd42474f470eba0000000000000000000000000000000000000000000000000000000000000080000000000000000000000000e196a9410778272f3a34996476644be4dbe179d800000000000000000000000000000000000000000000000000000000000000010000000000000000000000001281477cba47a861ab9bdf4994e3e9d809a4fdb6'
+
 // ETHx
 truffle(xdai)> gov.contract.methods.updateSuperTokenLogic(host.address, "0x9757d68A4273635c69D93B84ee3cdac2304DD467").encodeABI()
 '0xfa6e0cfe0000000000000000000000002dfe937cd98ab92e59cf3139138f18c823a4efe70000000000000000000000009757d68a4273635c69d93b84ee3cdac2304dd467'
+
 // MIVA
 truffle(xdai)> gov.contract.methods.updateSuperTokenLogic(host.address, "0x63e62989D9EB2d37dfDB1F93A22f063635b07d51").encodeABI()
 '0xfa6e0cfe0000000000000000000000002dfe937cd98ab92e59cf3139138f18c823a4efe700000000000000000000000063e62989d9eb2d37dfdb1f93a22f063635b07d51'
@@ -73,12 +79,12 @@ interface IMultiSigWallet {
         returns (uint transactionId);
 }
 
-* Submit transactions to targeting governance address `0x7e2647470764c9121FC6Dac303f328D76e326a24` and function `submitTransaction`
-  * gov.updateContracts
-  * gov.updateSuperTokenLogic for ETHx
-  * gov.updateSuperTokenLogic for ETHx
+* Submit transactions to targeting governance address `0x7e2647470764c9121FC6Dac303f328D76e326a24` and function `submitTransaction`:
+  - [x] gov.updateContracts (needing 5M gas limit)
+  - [x] gov.updateSuperTokenLogic for ETHx
+  - [x] gov.updateSuperTokenLogic for MIVA
 
-* Confirm the transactions with 5M gas limit.
+* Confirm the transactions.
 
 ```
 
