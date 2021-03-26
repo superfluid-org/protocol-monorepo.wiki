@@ -6,7 +6,7 @@ Governance: Superfluid Governance I
 
 ## Resolution
 
-After the release of [@superfluid-finance/ethereum-contracts@v1.0.0-rc2](https://www.npmjs.com/package/@superfluid-finance/ethereum-contracts/v/1.0.0-rc.2), which includes fixes in CFA, Superfluid Host Contracts and Super Token logic contract. The governance will upgrade these contracts to the latest build, and also update token logic of existing tokens, including ETHX, and MIVA.
+After the release of [@superfluid-finance/ethereum-contracts@v1.0.0-rc2](https://www.npmjs.com/package/@superfluid-finance/ethereum-contracts/v/1.0.0-rc.2), which includes fixes in CFA, Superfluid Host Contracts and Super Token logic contract. The governance will upgrade these contracts to the latest build, and also update token logic of existing tokens including ETHx, USDCx, DAIx, WBTCx.
 
 ## Execution Logs
 
