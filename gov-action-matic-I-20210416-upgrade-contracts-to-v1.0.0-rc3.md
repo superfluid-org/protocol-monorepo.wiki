@@ -20,6 +20,7 @@ eab70d225e8f0aacc78b26994b0ebb87aa9d641a
 ```
 
 **Update Superfluid Framework**
+
 ```
 $ GOVERNANCE_TYPE=MULTISIG RELEASE_VERSION=v1 npx truffle --network matic exec scripts/deploy-framework.js
 
@@ -71,6 +72,8 @@ multis.submitTransaction: done, gas used 282045, gas price 1 Gwei
 ```
 $ for i in MATICx ETHx USDCx DAIx WBTCx;do GOVERNANCE_TYPE=MULTISIG RELEASE_VERSION=v1 npx truffle --network matic exec scripts/deploy-super-token.js : $i;done
 ```
+
+**Confirmation**
 
 Confirm all the transactions with sufficient gas limit.
 
