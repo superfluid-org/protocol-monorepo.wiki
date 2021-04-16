@@ -14,7 +14,7 @@ After the release of [@superfluid-finance/ethereum-contracts@v1.0.0-rc2](https:/
 $ git rev-parse HEAD
 ed214bf55ee0a68fa7cf1966344078aa353a4ece
 
-$ npx truffle --network xdai console
+$ npx truffle --network matic console
 
 ### Initialize
 truffle(matic)> SDK=require("../js-sdk")
