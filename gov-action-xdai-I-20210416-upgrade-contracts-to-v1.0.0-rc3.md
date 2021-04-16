@@ -1,6 +1,6 @@
 Date: 2021-04-16
 
-Network: matic
+Network: xdai
 
 Governance: Superfluid Governance I
 
