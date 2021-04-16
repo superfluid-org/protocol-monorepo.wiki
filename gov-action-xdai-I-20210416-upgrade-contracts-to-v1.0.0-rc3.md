@@ -4,7 +4,7 @@ Network: xdai
 
 Governance: Superfluid Governance I
 
-State: Resolved
+Status: Resolved
 
 # Resolution
 
