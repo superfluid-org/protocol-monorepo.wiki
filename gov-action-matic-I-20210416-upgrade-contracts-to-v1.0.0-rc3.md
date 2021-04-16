@@ -15,7 +15,7 @@ After the release of [@superfluid-finance/ethereum-contracts@v1.0.0-rc3](https:/
 **Code Revision**
 
 ```
-$ git gov
+$ git rev-parse HEAD
 eab70d225e8f0aacc78b26994b0ebb87aa9d641a
 ```
 
