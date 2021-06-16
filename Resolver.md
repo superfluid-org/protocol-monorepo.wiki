@@ -29,6 +29,8 @@ Loading sequence:
 
 ## Token Listing
 
+### Resolver keys
+
 - `tokens.${non_super_token_symbol}` - All non super tokens are stored here.
 - `supertokens.${protocol_release_version}.${super_token_symbol` - Super tokens are registered here.
 
@@ -43,6 +45,10 @@ B. Order of attempts for the names:
 B.1 Use nativeTokenSymbol (ETH/xDAI/MATIC), then ETHx/xDAIx/MATICx will be the super token key for loading.
 B.2 Use underlying token, then `TOKENx` will be the super token key for loading.
 B.3 If not registered as an underlying token (`tokens.SYMBOL` does not exist), then it is used as super token key directly.
+
+### Test if the token is listed
+
+A. Test if `superTokens.${protocol_release_version}.${super_token_symbol}` matches the super token address.
 
 # Upgrade to New Version
 
