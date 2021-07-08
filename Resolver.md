@@ -30,7 +30,9 @@ Additional addressed of the core protocol could be then discovered through the h
 
 We allow multiple instances of the framework to be registered in the resolver, in order to have testing and staging environment during contract development. They are separated through `protocol_release_version`, of which the public production version is "v1".
 
-### Initialization logic
+The Framework Loader is also implemented on-chain to use view functions to speed up loading sequence.
+
+### Initialization sequence
 
 `await sf.initialize()`
 
@@ -40,15 +42,15 @@ We allow multiple instances of the framework to be registered in the resolver, i
 - ISuperfluid.getSuperTokenFactory() - Load super token factory address.
 - Load tokens if specified... see below.
 
-### Loading Sequence
+### Token Loading Sequence
 
 `await sf.load(name_or_address)`
 
-A. If provided as address, then its symbol is loaded and go to step B.
-B. Order of attempts for the names:
-B.1 If nativeTokenSymbol (ETH/xDAI/MATIC) used, then ETHx/xDAIx/MATICx will be the super token key for loading.
-B.2 If underlying token symbol is used (`tokens.SYMBOL` exists), then `TOKENx` will be the super token key for loading.
-B.3 If not registered as an underlying token (`tokens.SYMBOL` does not exist), then it is used as super token key directly.
+- A. If provided as address, then its symbol is loaded and go to step B.
+- B. Order of attempts for the names:
+- B.1 If nativeTokenSymbol (ETH/xDAI/MATIC) used, then ETHx/xDAIx/MATICx will be the super token key for loading.
+- B.2 If underlying token symbol is used (`tokens.SYMBOL` exists), then `TOKENx` will be the super token key for loading.
+- B.3 If not registered as an underlying token (`tokens.SYMBOL` does not exist), then it is used as super token key directly.
 
 ### Listing Test
 
