@@ -6,7 +6,9 @@ The current implementation spawns of from a testing implementation called `TestR
 
 The addresses of the resolvers on each network could be found at the [Superfluid Network Directory](https://docs.superfluid.finance/superfluid/resources/networks).
 
-# Superfluid Protocol Discovery
+# Usage of Keys
+
+## Superfluid Protocol Discovery
 
 Different _protocol release versions_ of Superfluid Protocol deployment could be registered on the resolver.
 
@@ -16,13 +18,19 @@ To discover the Superfluid host contract resolver key `Superfluid.${protocol_rel
 
 Additional addressed of the core protocol could be then discovered through the host contract itself.
 
-# Use Cases
+## Non-Super Token Listing
 
-## Framework Discovering
+- `tokens.${non_super_token_symbol}` - All non super tokens are stored here.
+
+## Super Token Listing
+
+- `supertokens.${protocol_release_version}.${super_token_symbol}` - Super tokens are registered here.
+
+# Framework Loader
 
 We allow multiple instances of the framework to be registered in the resolver, in order to have testing and staging environment during contract development. They are separated through `protocol_release_version`, of which the public production version is "v1".
 
-### JS-SDK Loading Sequence
+### Initialization logic
 
 `await sf.initialize()`
 
@@ -32,19 +40,7 @@ We allow multiple instances of the framework to be registered in the resolver, i
 - ISuperfluid.getSuperTokenFactory() - Load super token factory address.
 - Load tokens if specified... see below.
 
-## Non-Super Token Listing
-
-### Keys
-
-- `tokens.${non_super_token_symbol}` - All non super tokens are stored here.
-
-## Super Token Listing
-
-### Keys
-
-- `supertokens.${protocol_release_version}.${super_token_symbol}` - Super tokens are registered here.
-
-### JS-SDK  Loading Sequence
+### Loading Sequence
 
 `await sf.load(name_or_address)`
 
