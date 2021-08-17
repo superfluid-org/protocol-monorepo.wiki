@@ -10,7 +10,7 @@
     - network: matic
     - admin type: MULTISIG
     - script: scripts/deploy-framework.js
-  - Run log: https://github.com/superfluid-finance/protocol-monorepo/runs/3353337012
+  - Run log: https://github.com/superfluid-finance/protocol-monorepo/actions/runs/1140181138
 * Protocol Admin MultiSig Transaction ID: 72
 
 ## Upgrade Token Logic
@@ -28,7 +28,7 @@
     - admin type: MULTISIG
     - script name: scripts/upgrade-super-token-logic.js
     - script parameters: `: 0x3aD736904E9e65189c3000c7DD2c8AC8bB7cD4e3 0x1305F6B6Df9Dc47159D12Eb7aC2804d4A33173c2 0xCAa7349CEA390F89641fe306D93591f87595dc1F 0x27e1e4E6BC79D93032abef01025811B7E4727e85`
-  - Run log https://github.com/superfluid-finance/protocol-monorepo/runs/3353789686
+  - Run log: https://github.com/superfluid-finance/protocol-monorepo/actions/runs/1140401208
 * Protocol Admin MultiSig Transaction ID: 73,74,75,76
 
 
