@@ -10,6 +10,7 @@
     - network: matic
     - admin type: MULTISIG
     - script: scripts/deploy-framework.js
+    - environments: `NO_NEW_GOVERNANCE=1`
   - Run log: https://github.com/superfluid-finance/protocol-monorepo/actions/runs/1140181138
 * Protocol Admin MultiSig Transaction ID: 72
 
