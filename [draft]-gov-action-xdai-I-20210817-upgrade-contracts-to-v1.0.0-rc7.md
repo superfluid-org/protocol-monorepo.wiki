@@ -20,7 +20,7 @@
   - ETHx: 0x9757d68A4273635c69D93B84ee3cdac2304DD467
 * Github Workflow "Run Ethereum Contracts Script":
   - Params:
-    - branch: improve_admin_scripts ()
+    - branch: improve_admin_scripts (a49df230acd65d905d23b4f8e41e0ac687a34eea)
     - protocol release version: v1
     - network: xdai
     - admin type: MULTISIG
