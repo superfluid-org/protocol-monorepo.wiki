@@ -9,6 +9,7 @@ An upgradable contract `SuperfluidOwnableGovernanceII` was deployed and settings
 ## Initialization
 
 ```
+> protocolAdmin = "0x8e8F05f1aD16D20e66Bd0922b510332104ddAc7B"
 > host = await ISuperfluid.at("0x2dFe937cD98Ab92e59cF3139138f18c823a4efE7")
 > oldGov = await SuperfluidOwnableGovernance.at(await host.getGovernance())
 > oldGov.address
@@ -36,15 +37,9 @@ An upgradable contract `SuperfluidOwnableGovernanceII` was deployed and settings
 > gov.setRewardAddress(host.address, "0x0000000000000000000000000000000000000000", rewardAddress)
 > gov.setCFAv1LiquidationPeriod(host.address, "0x0000000000000000000000000000000000000000", cfaLiquidationPeriod)
 
-// TODO
-> gov.enableTrustedForwarder(...) // 0x86C80a8aa58e0A4fa09A69624c31Ab2a6CAD56b8 for matic - see https://docs.biconomy.io/misc/contract-addresses
-> gov.transferOwnership(...)
+> gov.transferOwnership(protocolAdmin)
 ```
 
 ## Replace Governance
 
-```
-1. GOV ACTION 45: enable biconomy trusted forwarder for SuperfluidGovernanceII
-2. GOV ACTION 46: FAULTY ACTION, NON EXECUTED
-2. GOV ACTION 47: SuperfluidGovernanceI replace itself with SuperfluidGovernanceII
 ```
