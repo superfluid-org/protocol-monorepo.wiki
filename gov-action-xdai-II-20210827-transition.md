@@ -44,3 +44,7 @@ An upgradable contract `SuperfluidOwnableGovernanceII` was deployed and settings
 ## Replace Governance
 
 ```
+1. GOV ACTION 45: enable biconomy trusted forwarder for SuperfluidGovernanceII
+2. GOV ACTION 46: FAULTY ACTION, NON EXECUTED
+2. GOV ACTION 47: SuperfluidGovernanceI replace itself with SuperfluidGovernanceII
+```
