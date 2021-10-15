@@ -42,4 +42,4 @@ An upgradable contract `SuperfluidOwnableGovernanceII` was deployed and settings
 
 ## Replace Governance
 
-```
+The old governance contract was then replaced by protocol admin (multisig).
