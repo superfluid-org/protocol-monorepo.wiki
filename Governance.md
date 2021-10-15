@@ -24,6 +24,8 @@ Action internal reference format: `gov-action-[NETWORK_NAME]-[Governance ID]-YYM
 
 (In reverse chronological order)
 
+- [[gov-action-xdai-II-20210827-transition]]
+- [[gov-action-polygon-II-20210827-transition]]
 - [[gov-action-xdai-I-20210416-upgrade-contracts-to-v1.0.0-rc3]]
 - [[gov-action-matic-I-20210416-upgrade-contracts-to-v1.0.0-rc3]]
 - [[gov-action-matic-I-20210323-upgrade-contracts-to-v1.0.0-rc2]]
