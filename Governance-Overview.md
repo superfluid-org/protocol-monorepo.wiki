@@ -7,7 +7,7 @@ This page documents the Governance structure of the protocol, the history of the
 | Id | Contract Name | Contract Address | Owner Address | Notes |
 |----|------|---------|-------|-------|
 | 0  | Temp Governance | 0x937DF09E7d7F2FC9B3cedc1D099c27c43eB346b7 | - | - |
-| 1  | Superfluid Governance I | [0x11102d5aEf029A4B2c85a90aB1976a7b38CE574d](https://polygonscan.com/address/0x11102d5aEf029A4B2c85a90aB1976a7b38CE574d) | [0x1EB3FAA360bF1f093F5A18d21f21f13D769d044A](https://wallet.gnosis.pm/#/wallet/0x1EB3FAA360bF1f093F5A18d21f21f13D769d044A) | Owned by [Superfluid Protocol Admin (Gnosis Wallet) ](https://wallet.gnosis.pm/#/wallet/0x1EB3FAA360bF1f093F5A18d21f21f13D769d044A). |
+| 1  | Superfluid Governance I | [0x1110...574d](https://polygonscan.com/address/0x11102d5aEf029A4B2c85a90aB1976a7b38CE574d) | [0x1EB3...044A](https://wallet.gnosis.pm/#/wallet/0x1EB3FAA360bF1f093F5A18d21f21f13D769d044A) | Owned by [Superfluid Protocol Admin (Gnosis Wallet) ](https://wallet.gnosis.pm/#/wallet/0x1EB3FAA360bF1f093F5A18d21f21f13D769d044A). |
 | 2  | Superfluid Governance II | [0x3AD3f7A0965Ce6f9358AD5CCE86Bc2b05F1EE087](https://polygonscan.com/address/0x3AD3f7A0965Ce6f9358AD5CCE86Bc2b05F1EE087) | [0x1EB3FAA360bF1f093F5A18d21f21f13D769d044A](https://wallet.gnosis.pm/#/wallet/0x1EB3FAA360bF1f093F5A18d21f21f13D769d044A)  | ditto. |
 | 3 (planning) | Superfluid Governance II | [0x3AD3f7A0965Ce6f9358AD5CCE86Bc2b05F1EE087](https://polygonscan.com/address/0x3AD3f7A0965Ce6f9358AD5CCE86Bc2b05F1EE087) | - | Superfluid Protocol Admin (Gnosis Safe) |
 
