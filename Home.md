@@ -1,7 +1,9 @@
-This is the dedicated space to for:
+Welcome to the Superfluid Protocol Wiki.
 
-* developers about development process of the project,
-* community members about the Superfluid Governance updates,
-* and to the public about the protocol internal knowledge and standardisation.
+This is a dedicated space for:
 
-For technical document, references and tutorials, etc, please refer to the [docs site](http://docs.superfluid.finance/).
+* informing protocol users about the governance processes and the governance records,
+* helping contributors with development guides,
+* and documenting protocol deep dives.
+
+For SDK references and development tutorials please visit the wonderfully maintained [docs site](http://docs.superfluid.finance/) maintained by *Superfluid Finance*.
