@@ -8,10 +8,10 @@
     * [[Governance Process: Deploy to a New EVM Chain]]
 * For Contributors
     * [[Contributor Modifications Guide]]
-    * [[Deploy the Framework]]
-    * [[Deploy a New Super Token]]
-    * [[Super Token Listing]]
-    * [[Super App White-listing]]
+    * [[Framework Deployment Guide]]
+    * [[Super Token Deployment Guide]]
+    * [[Super Token Listing Guide]]
+    * [[Super App White-listing Guide]]
 * Protocol Deep Dives
     * [[About Resolver]]
     * [[About Deposit]]
