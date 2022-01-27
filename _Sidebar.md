@@ -8,7 +8,6 @@
     * [[Governance Process: Deploy to a New EVM Chain]]
 * For Contributors
     * [[Contributor Modifications Guide]]
-* For Developers
     * [[Deploy the Framework]]
     * [[Deploy a New Super Token]]
     * [[Super Token Listing]]
