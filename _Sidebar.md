@@ -12,7 +12,7 @@
     * [[Super Token Deployment Guide]]
     * [[Super Token Listing Guide]]
     * [[Super App White-listing Guide]]
-* Protocol Deep Dives
+* Protocol Technical Notes
     * [[About Resolver]]
     * [[About Deposit]]
     * [[About Owed Deposit]]
