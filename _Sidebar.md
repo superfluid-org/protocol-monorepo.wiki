@@ -1,11 +1,5 @@
-# Superfluid Protocol Wiki
+[Superfluid Protocol Wiki](Home)
 
-* [[Home]]
-* [[Resolver]]
-* [[Governance]]
-* [[Contributor-Modifications-Guide]]
-
-* [[Home]]
 * Protocol Governance
     * [[Governance Overview]]
     * [[Governance Records]]
