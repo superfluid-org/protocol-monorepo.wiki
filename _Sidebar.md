@@ -14,6 +14,7 @@
     * [[Super App White-listing Guide]]
 * Protocol Technical Notes
     * [[About Resolver]]
+    * [[About Custom Super Token]]
     * [[About Deposit]]
     * [[About Owed Deposit]]
     * [[About ERC-777]]
