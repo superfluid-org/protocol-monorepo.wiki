@@ -1,7 +1,7 @@
 Background
 ==========
 
-_Super Token_ created through the _Super Token Factory_ is also called the [["managed super tokens"|About Managed Super Tokens]]. There are two types of managed super tokens supported , one is _ERC20 Wrapper_ type, the other is _Custom Super Token_ type. _Custom Super Token_ is assumed to be of a [[Superfluid Variant😷 of UUPS proxy|About UUPS Proxy]], is initialized with the current _Super Token Logic_ contract address through the _Super Token Factory_.
+_Super Token_ created through the _Super Token Factory_ is also called the [["managed super tokens"|About Managed Super Tokens]]. There are two types of managed super tokens supported , one is _ERC20 Wrapper_ type, the other is _Custom Super Token_ type. _Custom Super Token_ is assumed to be of a [[Superfluid Variant😷 of UUPS proxy|About UUPS Proxy]], and it is initialized with the current _Super Token Logic_ contract address through the _Super Token Factory_.
 
 
 Self-call Pattern
