@@ -56,7 +56,7 @@ function _mint(
 The self-call pattern functions which we support:
 * `selfMint`
 * `selfBurn`
-* `selfApprove`
+* `selfApproveFor`
 * `selfTransferFrom`
 
 Possible Custom Features
