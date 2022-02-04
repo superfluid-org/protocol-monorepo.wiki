@@ -46,6 +46,10 @@ The current liquidation rules is dubbed as "3Ps":
 - Pleb period is then defined as when the buffer drainage has exceeded `100 (Patrician period / Liquidation period) %`.
 - Private period is then defined as when account is insolvent.
 
+## Buffer Clipping
+
+TODO...
+
 ## Minimum buffer:
 
 **!NB! Minimum buffer is still experimental, and under review**
