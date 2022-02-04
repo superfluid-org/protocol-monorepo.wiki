@@ -16,5 +16,5 @@
     * [[About Resolver]]
     * [[About Custom Super Token]]
     * [[About Buffer (Formerly Deposit)]]
-    * [[About Owed Deposit]]
     * [[About ERC-777]]
+    * [[About App Credit (Formerly Owed Deposit)]]
