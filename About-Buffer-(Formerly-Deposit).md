@@ -2,7 +2,7 @@ A [[Superfluid Agreement | About Superfluid Sgreement]] can be an open-ended rel
 
 Note: In the code base, buffer is still referred to as deposit.
 
-...ON GOING...
+... BUILD IN PROGRESS ...
 
 ## Buffer
 
