@@ -15,6 +15,6 @@
 * Protocol Technical Notes
     * [[About Resolver]]
     * [[About Custom Super Token]]
-    * [[About Deposit]]
+    * [[About Buffer (Formerly Deposit)]]
     * [[About Owed Deposit]]
     * [[About ERC-777]]
