@@ -17,5 +17,5 @@
     * [[About Custom Super Token]]
     * [[About Buffer (Formerly Deposit)]]
     * [[About ERC-777]]
-    * [[About App Credit (Formerly Owed Deposit)]]
     * [[About Placeholder Ctx]]
+    * [[About App Credit (Formerly Owed Deposit)]]
