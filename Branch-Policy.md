@@ -44,34 +44,28 @@ To merge to the `dev` branch:
 
 **Relese Branches**
 
-## release-ethereum-contracts-stable
+* **release-ethereum-contracts-stable**
+  * Detect new version required for `@superfluid-finance/ethereum-contracts@latest` package.
+  * CD Workflow: `cd.ethereum-contracts-stable.create-release-drafts.yml`
 
-* Detect new version required for `@superfluid-finance/ethereum-contracts@latest` package.
-* CD Workflow: `cd.ethereum-contracts-stable.create-release-drafts.yml`
+* **release-sdk-core-stable**
+  * Detect new version required for `@superfluid-finance/sdk-core@latest` package.
+  * CD Workflow: `cd.sdk-core-stable.create-release-drafts.yml`
 
-## release-sdk-core-stable
+* **release-sdk-redux-stable**
+  * Detect new version required for `@superfluid-finance/sdk-redux@latest` package.
+  * CD Workflow: `cd.sdk-redux-stable.create-release-drafts.yml`
 
-* Detect new version required for `@superfluid-finance/sdk-core@latest` package.
-* CD Workflow: `cd.sdk-core-stable.create-release-drafts.yml`
+* **release-js-sdk-stable**
+  * Detect new version required for `@superfluid-finance/js-sdk@latest` package.
+  * CD Workflow: `cd.js-sdk-stable.create-release-drafts.yml`
 
-## release-sdk-redux-stable
+* **release-js-sdk-lts-v0.6**
+  * Detect new version required for `@superfluid-finance/js-sdk@v0.6` npm packages.
+  * CD Workflow: `cd.js-sdk-lts-v0_6.create-release-drafts.yml`
 
-* Detect new version required for `@superfluid-finance/sdk-redux@latest` package.
-* CD Workflow: `cd.sdk-redux-stable.create-release-drafts.yml`
-
-## release-js-sdk-stable
-
-* Detect new version required for `@superfluid-finance/js-sdk@latest` package.
-* CD Workflow: `cd.js-sdk-stable.create-release-drafts.yml`
-
-## release-js-sdk-lts-v0.6
-
-* Detect new version required for `@superfluid-finance/js-sdk@v0.6` npm packages.
-* CD Workflow: `cd.js-sdk-lts-v0_6.create-release-drafts.yml`
-
-## release-subgraph-v1
-
-No workflow yet for subgraph v1.
+* **release-subgraph-v1**
+  * No workflow yet for subgraph v1.
 
 **CD Workflow: Publish Packages**
 
