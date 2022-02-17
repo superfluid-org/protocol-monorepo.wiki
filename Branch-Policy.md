@@ -72,3 +72,7 @@ To merge to the `dev` branch:
 ## release-subgraph-v1
 
 No workflow yet for subgraph v1.
+
+**CD Workflow: Publish Packages**
+
+- Once release drafts created by above steps are published, `handler.publish-release-packages.yml` is triggered.
