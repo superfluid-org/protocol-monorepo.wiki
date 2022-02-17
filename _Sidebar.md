@@ -12,6 +12,8 @@
     * [[Super Token Deployment Guide]]
     * [[Super Token Listing Guide]]
     * [[Super App White-listing Guide]]
+* Development Process
+    * [[Branch Policy]]
 * Protocol Technical Notes
     * [[About Resolver]]
     * [[About Custom Super Token]]
