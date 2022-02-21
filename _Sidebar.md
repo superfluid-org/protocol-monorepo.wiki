@@ -14,7 +14,7 @@
     * [[Super App White-listing Guide]]
 * Development Process
     * [[Branch Policy]]
-* Protocol Technical Notes
+* Protocol V1 Technical Notes
     * [[About Resolver]]
     * [[About Custom Super Token]]
     * [[About Buffer (Formerly Deposit)]]
