@@ -2,6 +2,8 @@ The branch rules setup using github are to ensure the code quality, release cycl
 
 # Feature Branch
 
+Any branches other than `dev` and `release-*` are considered feature branches, and there is no merge requirements to them.
+
 **CI**
 
 `ci.feature.yml`
