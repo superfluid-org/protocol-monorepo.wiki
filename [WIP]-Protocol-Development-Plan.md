@@ -1,0 +1,89 @@
+Superfluid Protocol V1
+======================
+
+## Goals
+
+- Security: additional code reviews and auditing.
+- LTS: consolidated code base that is future-proof for at least 2 years support.
+- Minimum additional features: 3Ps rule, minimum deposit, stream-close ACL.
+
+## Core
+
+**Must**
+
+* Migrate to solidity 0.8, and make superfluid interface files compatible with solidity >= 0.7
+* Independent custom super token code base
+* 3Ps rule
+* Minimum deposit
+* Stream-close ACL support in CFA
+
+**Maybe, Needs Investigation**
+
+* Improve upgrade dependencies of superfluid logic contracts
+* batchCall EIP-712 transactions
+
+## Peripherals
+
+* Test data visualization tool
+* Improved Token Listing Process: https://github.com/superfluid-finance/superfluid-stories/issues/80
+* Custom Token Wizard
+* Stream liquidation helper public site
+
+# Superfluid Protocol V2
+
+## Goals
+
+* Transition from OOP to functional style to allow easier formal verification tooling integrations symbolic testing.
+* Estimate-able fees.
+* Full set of Superfluid agreements: TBA, CFA, GDA
+* Opt-in-only-experimental Superfluid agreements: FSA
+
+## Architecture Choices
+
+* Token-centric interface.
+* Functional agreements.
+* Functional super apps.
+
+## Development Tooling
+
+* solidity >= 0.8
+* hardhat as development framework
+  * compilation
+  * functional testing
+  * fuzzing testing (?)
+  * scripts
+  * local debugging
+  * live debugging (forking)
+  * profiling
+  * contract verification
+* dapptools?
+  * seth as a nice command line utilities
+  * fuzzing testing (?)
+  * symbolic/concolic execution assisted testing (?)
+* Other security tools:
+  * Slither
+  * Mythril
+  * Echidna, fuzzing test (?)
+  * Ref: https://github.com/crytic/awesome-ethereum-security
+
+## Functional Testing Strategy
+
+https://drive.google.com/file/d/1g-WZsUwj8lWxCRxH4b1sOKfuz2Fms_-4/view?usp=sharing
+
+## Fuzzing Testing
+
+* Echidna
+* dapptool
+* hardhat?
+
+
+## Formal Verification
+
+Need to evaluate a symbolic execution solution:
+
+* dapptool hevm
+* KEVM
+* trailofbits/manticore
+* certora
+
+
