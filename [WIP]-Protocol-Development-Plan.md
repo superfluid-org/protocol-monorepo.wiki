@@ -5,38 +5,39 @@ Superfluid Protocol V1
 
 - Security: additional code reviews and auditing.
 - LTS: consolidated code base that is future-proof for at least 2 years support.
-- Minimum additional features: 3Ps rule, minimum deposit, stream-close ACL.
+- Minimum additional features: 3Ps rule, minimum deposit, stream-close ACL in CFA.
 
 ## Core
 
 **Must**
 
-* Migrate to solidity 0.8, and make superfluid interface files compatible with solidity >= 0.7
-* Independent custom super token code base
-* 3Ps rule
-* Minimum deposit
-* Stream-close ACL support in CFA
+* Migrate to solidity 0.8, and make superfluid interface files compatible with solidity >= 0.7.
+* Independent custom super token code base.
+* 3Ps rule.
+* Minimum deposit.
+* Stream-close ACL support in CFA.
 
 **Maybe, Needs Investigation**
 
-* Improve upgrade dependencies of superfluid logic contracts
-* batchCall EIP-712 transactions
+* Improve upgrade dependencies of superfluid logic contracts.
+* batchCall EIP-712 transactions.
 
 ## Peripherals
 
-* Test data visualization tool
-* Improved Token Listing Process: https://github.com/superfluid-finance/superfluid-stories/issues/80
-* Custom Token Wizard
-* Stream liquidation helper public site
+* Test data visualization tool.
+* Improved token listing process: multisig approval vs. github pull-request process.
+* Custom token wizard.
+* Stream liquidation helper public http endpoint.
 
 # Superfluid Protocol V2
 
 ## Goals
 
-* Transition from OOP to functional style to allow easier formal verification tooling integrations symbolic testing.
-* Estimate-able fees.
-* Full set of Superfluid agreements: TBA, CFA, GDA
-* Opt-in-only-experimental Superfluid agreements: FSA
+* Transition from OOP(Object-Oriented Programming) to functional style to allow easier formal verification tooling integrations symbolic testing.
+* Estimate-able buffer.
+* Full set of Superfluid agreements: TBA, CFA, GDA.
+* Opt-in-only-experimental Superfluid agreements: FSA (Flow-swap agreement), etc...
+* Standardization?
 
 ## Architecture Choices
 
@@ -47,19 +48,25 @@ Superfluid Protocol V1
 ## Development Tooling
 
 * solidity >= 0.8
-* hardhat as development framework
+* hardhat as development framework:
   * compilation
-  * functional testing
+  * functional requirement testing
   * fuzzing testing (?)
   * scripts
-  * local debugging
+  * deployment
+  * local debugging (console log, interactive debugging, etc.)
   * live debugging (forking)
-  * profiling
+  * profiling (gas usage, code size)
+  * coverage testing (sol-colverage plugin)
   * contract verification
-* dapptools?
+* dapptools
   * seth as a nice command line utilities
   * fuzzing testing (?)
   * symbolic/concolic execution assisted testing (?)
+* foundry?
+  * ...
+* brownie
+  * no one else likes, only vitalik :/
 * Other security tools:
   * Slither
   * Mythril
@@ -76,14 +83,16 @@ https://drive.google.com/file/d/1g-WZsUwj8lWxCRxH4b1sOKfuz2Fms_-4/view?usp=shari
 * dapptool
 * hardhat?
 
-
 ## Formal Verification
 
-Need to evaluate a symbolic execution solution:
+Need to evaluate these symbolic execution solutions:
+
+With support:
+
+* certora
+* trailofbits/manticore
+
+Self-service:
 
 * dapptool hevm
 * KEVM
-* trailofbits/manticore
-* certora
-
-
