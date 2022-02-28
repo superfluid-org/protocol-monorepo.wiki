@@ -17,5 +17,4 @@ Below are the invariants we are validating in our Subgraph Data Integrity script
   * AUM: `underlyingToken.balanceOf(superToken address)`
 * G.1: CFA total net flow === zero
 * G.2: IDA total subscriber units === total index units
-* G.3: SuperTokens w/ underlying Token, underlying Token supply >= sum RTB of token
-* G.4: CFA/IDA on-chain events matching subgraph events
+* G.3: CFA/IDA on-chain events matching subgraph events
