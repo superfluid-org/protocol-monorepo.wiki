@@ -18,4 +18,4 @@ Below are the invariants we are validating in our Subgraph Data Integrity script
 * G.1: CFA total net flow === zero
 * G.2: IDA total subscriber units === total index units
 * G.3: SuperTokens w/ underlying Token, underlying Token supply >= sum RTB of token
-* G.4: Subgraph CFA/IDA events length === on chain CFA/IDA events length AND properties are matching
+* G.4: Subgraph CFA/IDA events length === on-chain CFA/IDA events length AND properties are matching
