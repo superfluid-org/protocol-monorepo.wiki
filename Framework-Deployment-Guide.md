@@ -1,6 +1,6 @@
 # Deploy the Superfluid Protocol
 
-**Prerequisites**: you need nodejs v14 and npm installed. 
+**Prerequisites**: you need nodejs v16 and npm installed. 
 
 Then follow this instructions:
 
@@ -33,22 +33,25 @@ wget https://raw.githubusercontent.com/superfluid-finance/protocol-monorepo/dev/
 
 5. Set the needed parameters for web3 provider (rpc) and account.  
 If using the provided truffle-config.js, you can do so by creating a file `.env` with the relevant variables set. For reference, see [this template](https://github.com/superfluid-finance/protocol-monorepo/blob/dev/packages/ethereum-contracts/.env.template).  
-
-6. Additionally, set the following environment variables in your shell:
-
+Additionally, you also need to set the following environment variables in your shell:
 ```bash
 export RELEASE_VERSION=v1
+```
+
+6. Prepare and test the contract binaries:
+
+```bash
 cp -a node_modules/@superfluid-finance/ethereum-contracts/build .
 ```
 
-Now you should be ready to go!  
+Now you are ready to go!  
 You may want to do a sanity check by inspecting a protocol already deployed, e.g. for Polygon mainnet:
 
 ```bash
-POLYGON_MAINNET_PROVIDER_URL=https://polygon-rpc.com npx truffle --network polygon-mainnet exec node_modules/@superfluid-finance/ethereum-contracts/scripts/info-show-protocol.js
+POLYGON_MAINNET_PROVIDER_URL=https://polygon-rpc.com npx truffle --network polygon-mainnet exec node_modules/@superfluid-finance/ethereum-contracts/scripts/info-print-contract-addresses.js : >(cat)
 ```
 
-This should print the configuration (protocol contract addresses) of the Superfluid deployment on Polygon and a list of related Super Tokens.
+This should print the protocol v1 contract addresses of the Superfluid deployment on Polygon.
 
 Before going on with the actual deployment, make sure the deployer account has enough funds for the transaction fees.  
 The deployment of the whole framework involves approximately 20 transactions of varying size. To get an idea: on a typical EVM chain, the overall gas consumed for a protocol deployment is currently approximately 20M gas. (Note that this value may not be comparable for all EVM chains, e.g. on Arbitrum the gas pricing differs considerably and values are typically more than an order of magnitude larger.)  
@@ -56,7 +59,7 @@ If you multiply that number with the gas price typical for your network of choic
 
 Also make sure you're using an RPC node without tight rate limits. Public RPC nodes may start rejecting requests halfway through the deployment, making it fail.
 
-7. Deploy superfluid framework (replace *<network>* with the name of the network you want to deploy to, e.g. with *optimism-kovan*)
+7. Deploy superfluid framework (replace *<network>* with the name of the network you want to deploy to, e.g. with *optimism-kovan* or *arbitrum-one* or *avalanche-C*):
 
 ```bash
 CREATE_NEW_RESOLVER=1 npx truffle --network <network> exec node_modules/@superfluid-finance/ethereum-contracts/scripts/deploy-framework.js
@@ -82,14 +85,13 @@ You need to always have this env variable set for further interaction with the n
 
 After deployment, the protocol governance initially belongs to the deployer contract. 
 
-9. In order to hand governance privileges over to a different account, do
+9. In order to hand governance over to the community, do
 
 ```bash
-npx truffle --network <network> exec node_modules/@superfluid-finance/ethereum-contracts/scripts/gov-transfer-framework-ownership.js : <new gov owner> <new resolver admin>
+npx truffle --network <network> exec node_modules/@superfluid-finance/ethereum-contracts/scripts/gov-transfer-framework-ownership.js : 0xCcA090FD60d405a10b786559933daEEc4e2053Af 0xCcA090FD60d405a10b786559933daEEc4e2053Af
 ```
-_<new gov owner>_ needs to be replaced with the account address you want governance to hand over to.  
-_<new resolver adming> needs to be replaced with the account address you want to make the new resolver admin.
-    
+This transfers admin privileges for protocol governance and the resolver contract to a handover account which will then forward them to network specific accounts managed by the community.  
+
 That’s it, the protocol is deployed and ready to be used.
 
 
