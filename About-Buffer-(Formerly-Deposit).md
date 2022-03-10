@@ -4,7 +4,7 @@ For the solvency network to have enough time to handle `critical` accounts and p
 
 Terms:
 - `critical`: when the `availableBalance` of the user is below 0.
-- `insolvent`: when the `availableBalance` and sum of deposits 
+- `insolvent`: when the `availableBalance` and sum of deposits is below 0 or Buffer drainage (below) is below 0.
 
 > Note: In the code base, buffer is still referred to as deposit.
 
