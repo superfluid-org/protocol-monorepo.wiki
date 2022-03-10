@@ -1,6 +1,10 @@
-A [[Superfluid Agreement | About Superfluid Sgreement]] can be an open-ended relationships between parties, e.g. [[ConstantFlowAgreement | About ConstantFlowAgreement]] allows a open-ended constant flow between Bob and Alice. But Bob can run out of liquidity to sustain the flow, that's where [[Solvency Network | About Solvency Network]] comes in place to protect the network from insolvent accounts.
+A [[Superfluid Agreement | About Superfluid Agreement]] can be an open-ended relationships between parties, e.g. [[ConstantFlowAgreement | About ConstantFlowAgreement]] allows an open-ended constant flow between Bob and Alice. But Bob can run out of liquidity to sustain the flow, that's where [[Solvency Network | About Solvency Network]] comes in place to protect the network from insolvent accounts.
 
-For solvency network to have enough time to handle insolvent accounts, the concept of "Buffer" is introduced, so that an Superfluid Agreement can take amount of tokens as buffer from an user whereby if user may lose them if they don't fulfill certain obligations, e.g. delete his flow before he runs out of liquidity.
+For the solvency network to have enough time to handle `critical` accounts and prevent them from becoming `insolvent`, the concept of "Buffer" is introduced. In order to do this, the Superfluid Agreement can take a deterministic amount of tokens as buffer (set by a governance parameter) from an user whereby the user may lose them if they don't fulfill certain obligations, e.g. delete his flow before he runs out of liquidity.
+
+Terms:
+- `critical`: when the `availableBalance` of the user is below 0.
+- `insolvent`: when the `availableBalance` and sum of deposits 
 
 > Note: In the code base, buffer is still referred to as deposit.
 
@@ -10,7 +14,7 @@ For solvency network to have enough time to handle insolvent accounts, the conce
 
 Current design:
 
-- A Governance parameter: `SuperfluidGovernanceConfigs.CFAv1_LIQUIDATION_PERIOD_CONFIG_KEY | CFAv1_3PS_CONFIG_KEY `.
+- A Governance parameter: `CFAV1_PPP_CONFIG_KEY`.
 - Buffer is paid in the same token as the flow.
 - Testnet: 1 hour; Mainnet: 4 hours.
 
@@ -30,20 +34,20 @@ The speed of the CFA Buffer drainage is a function of net flow rate of an accoun
 - when the buffer runs out, the account is "insolvent",
 - otherwise the account is "solvent", and "normal".
 
-Buffer drainage is defined as `100 (CFA Buffer remaining of the account / Total CFA buffer of the account) %`.
+Buffer drainage is defined as `100 * (CFA Buffer remaining of the account / Total CFA buffer of the account) %`.
 
-## 3Ps Liquidation Rules
+## PPP Liquidation Rules
 
 The rule that determines who should get the remaining buffer of an account is called the "liquidation rules".
 
-The current liquidation rules is dubbed as "3Ps":
+The current liquidation rules is dubbed as "PPP" or "3Ps":
 
-> "3Ps: Patrician, Pleb, Pirate", but in the long run they are all dead pepes.
+> "PPP: Patrician, Pleb, Pirate", but in the long run they are all dead Pepes.
 
-- Liquidation period is configured in `SuperfluidGovernanceConfigs.CFAv1_3PS_CONFIG_KEY` instead.
+- Liquidation period is configured in `SuperfluidGovernanceConfigs.CFAV1_PPP_CONFIG_KEY` instead.
 - Patrician is configured in `SuperfluidGovernanceConfigs.SUPERFLUID_REWARD_ADDRESS_CONFIG_KEY`.
-- Patrician period_ is also configured in `SuperfluidGovernanceConfigs.CFAv1_3PS_CONFIG_KEY`.
-- Pleb period is then defined as when the buffer drainage has exceeded `100 (Patrician period / Liquidation period) %`.
+- Patrician period is also configured in `SuperfluidGovernanceConfigs.CFAV1_PPP_CONFIG_KEY`.
+- Pleb period is then defined as when the buffer drainage has exceeded `100 (Patrician period / Liquidation period) %`: when the account is in an `insolvent` state.
 - Private period is then defined as when account is insolvent.
 
 ## Buffer Clipping
@@ -64,7 +68,7 @@ TODO...
     - In order to cover minimum gas cost for sentinel.
     - Governance configuration per super token (default is 0).
     - Some sort of dynamic configuration is not yet in current implementation.
-- 3Ps (Patrician/TOGA PIG, Pleb, Pirate) Rules
+- PPP (Patrician/TOGA PIG, Pleb, Pirate) Rules
     - Simple: one outgoing stream account: 1 per hour outgoing = netflow -1 per hour; buffer is 4
         - it takes 4 hours to drain the deposit.
         - after the account becoming negative:
