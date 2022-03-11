@@ -66,19 +66,21 @@ CREATE_NEW_RESOLVER=1 npx truffle --network <network> exec node_modules/@superfl
 ```
 
 This will take a few minutes, depending on the speed of the network.  
+(Note: If the process is interrupted, e.g. due to an RPC timeout, you should be able to resume by running the same command again, but with the flag `CREATE_NEW_RESOLVER=1` **not** set and an env var `RESOLVER_ADDRESS=0x...` set instead, the value being the newly deployed resolver address logged during the previous run. If the process failed before that step, meaning no resolver was deployed yet, run the initial command again.)
+
 If the process succeeds, you should get output like this at the end:
 ```bash=
 ======== Superfluid framework deployed ========
 =============== TEST ENVIRONMENT RESOLVER ======================
-export RESOLVER_ADDRESS=0x12345...
+export RESOLVER_ADDRESS=0x...
 ```
 
 Congratulations, you successfully deployed the framework!
 
-8. Next you need to set the new resolver address in your environment (replace _0x12345..._ with the actual address shown in your deployment log) and do
+8. Next you need to set the new resolver address in your environment (replace _0x..._ with the actual address shown in your deployment log) and do
 
 ```bash
-export RESOLVER_ADDRESS=0x12345...
+export RESOLVER_ADDRESS=0x...
 ```
 
 You need to always have this env variable set for further interaction with the newly deployed protocol - as long as this deployment isn't included in a distribution of the Superfluid SDK.
