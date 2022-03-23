@@ -3,19 +3,24 @@ Superfluid Protocol V1
 
 ## Goals
 
-- Security: additional code reviews and auditing.
-- LTS: consolidated code base that is future-proof for at least 2 years support.
-- Minimum additional features: 3Ps rule, minimum deposit, stream-close ACL in CFA.
+- Security: additional code reviews, refactoring and auditing.
+- LTS (Long-Term Support): consolidated code base that is future-proof for at least 2 years of support.
+- Minimum additional features: 3Ps rule, minimum deposit, stream-close ACL in CFA, Token-centric API design.
 
 ## Core
 
 **Must**
 
-* Migrate to solidity 0.8, and make superfluid interface files compatible with solidity >= 0.7.
-* Independent custom super token code base.
-* 3Ps rule.
-* Minimum deposit.
-* Stream-close ACL support in CFA.
+* [x] Migrate to solidity 0.8, and make superfluid interface files compatible with solidity >= 0.7.
+* [x] 3Ps liquidation rule.
+* [ ] Stream-close ACL support in CFA.
+* [ ] Minimum deposit. WIP, currently in experimental phase.
+* [ ] Token-centric API design.
+
+**Tech Debt**
+
+* [ ] Migrate to hardhat as the TDD environment
+* [ ] Test data visualization tool.
 
 **Maybe, Needs Investigation**
 
@@ -24,9 +29,9 @@ Superfluid Protocol V1
 
 ## Peripherals
 
-* Test data visualization tool.
-* Improved token listing process: multisig approval vs. github pull-request process.
 * Custom token wizard.
+  * Independent custom super token code base.
+* Improved token listing process: multisig approval vs. github pull-request process.
 * Stream liquidation helper public http endpoint.
 
 # Superfluid Protocol V2
