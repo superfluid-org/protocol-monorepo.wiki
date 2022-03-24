@@ -46,11 +46,13 @@ Superfluid Protocol Technical Report
   * Formalizes the concepts of Superfluid Money.
   * Formalizes the known Superfluid agreements: TBA, CFA, GDA.
   * Formalizes various accounting models: UTXO vs AccountToken.
-  * Formalizes various solvency models: BufferBasedSolvency(BBS), TimeSyncSolvency(TSS).
-  * Provides a solid platform for fast iteration of experimental concepts, especially agreements.
+  * Formalizes various solvency models: BufferBasedSolvency (BBS), TimeSyncSolvency (TSS).
+  * Formalizes composability models: callback vs state-syncing.
+  * Provides a solid platform for fast iteration of experimental concepts, especially agreements (FSA, etc.).
   * By being not opinionated in design decisions in the specification, it increases the reach of Superfluid protocol sphere and invite
     different implementation groups into the discussion and advances the development of the philosophy behind the Superfluid Protocol.
   * By using haskell, the specification is lean, and focused on logic instead of implementation details.
+
 * Development guide for EVM Superfluid Protocol V2.
 * An EIP for EVM Superfluid Protocol V2.
 
