@@ -23,11 +23,12 @@ Superfluid Protocol V1
 * [ ] Refactor: Split storage details out of CFA and IDA.
 * [ ] Testing: Test data visualization tool.
 
-**Maybe, Needs Investigation**
+**Technical Challenges. Needs Investigation**
 
 * Improve upgrade dependencies of superfluid logic contracts.
 * batchCall EIP-712 transactions.
 * As part of token-centric migration, check the possibility of `delegateCall` to CFA/IDA
+* Estimate-able buffer.
 
 ## Peripherals
 
@@ -36,16 +37,18 @@ Superfluid Protocol V1
 * Improved token listing process: multisig approval vs. github pull-request process.
 * Stream liquidation helper public http endpoint.
 
-Superfluid Protocol V2
-======================
+Superfluid Protocol Technical Report
+====================================
 
 ## Goals
 
-* Transition from OOP(Object-Oriented Programming) to functional style to allow easier component-level testings using both fuzzing and formal verification tooling.
-* Estimate-able buffer.
-* Full set of Superfluid agreements: TBA, CFA, GDA.
-* Opt-in-only-experimental Superfluid agreements: FSA (Flow-swap agreement), etc...
-* Standardization?
+* A specification written in haskell that:
+  * Formalizes the concepts of Superfluid Money.
+  * Defines full set of known Superfluid agreements: TBA, CFA, GDA.
+  * Defines alternative accounting models: UTXOModel vs TokenAccountModel.
+  * Fast iteration of new Superfluid agreements: FSA (Flow-swap agreement), etc...
+* An EIP for guiding the EVM Superfluid Protocol V2 implementation.
+* 
 
 ## Architecture Choices
 
