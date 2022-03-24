@@ -1,5 +1,5 @@
-Superfluid Protocol V1
-======================
+EVM Superfluid Protocol V1
+==========================
 
 ## Goals
 
@@ -14,7 +14,7 @@ Superfluid Protocol V1
 * [x] Migrate to solidity 0.8, and make superfluid interface files compatible with solidity >= 0.7.
 * [x] 3Ps liquidation rule.
 * [ ] Stream-close ACL support in CFA.
-* [ ] Minimum deposit. WIP, currently in experimental phase.
+* [ ] Minimum deposit. (WIP, currently in experimental phase)
 * [ ] Token-centric API design.
 
 **Tech Debt**
@@ -44,11 +44,18 @@ Superfluid Protocol Technical Report
 
 * A specification written in haskell that:
   * Formalizes the concepts of Superfluid Money.
-  * Defines full set of known Superfluid agreements: TBA, CFA, GDA.
-  * Defines alternative accounting models: UTXOModel vs TokenAccountModel.
-  * Fast iteration of new Superfluid agreements: FSA (Flow-swap agreement), etc...
-* An EIP for guiding the EVM Superfluid Protocol V2 implementation.
-* 
+  * Formalizes the known Superfluid agreements: TBA, CFA, GDA.
+  * Formalizes various accounting models: UTXO vs AccountToken.
+  * Formalizes various solvency models: BufferBasedSolvency(BBS), TimeSyncSolvency(TSS).
+  * Provides a solid platform for fast iteration of experimental concepts, especially agreements.
+  * By being not opinionated in design decisions in the specification, it increases the reach of Superfluid protocol sphere and invite
+    different implementation groups into the discussion and advances the development of the philosophy behind the Superfluid Protocol.
+  * By using haskell, the specification is lean, and focused on logic instead of implementation details.
+* Development guide for EVM Superfluid Protocol V2.
+* An EIP for EVM Superfluid Protocol V2.
+
+EVM Superfluid Protocol V2
+==========================
 
 ## Architecture Choices
 
@@ -56,9 +63,7 @@ Superfluid Protocol Technical Report
 * Functional agreements.
 * Functional super apps.
 
-## EVM Ecosystem
-
-### Development Tooling Overview
+## Development Tooling Overview
 
 * solidity >= 0.8
 * hardhat as development framework:
@@ -87,17 +92,17 @@ Superfluid Protocol Technical Report
   * Mythril
   * Ref: https://github.com/crytic/awesome-ethereum-security
 
-### Functional Testing Strategy
+## Functional Testing Strategy
 
 https://drive.google.com/file/d/1g-WZsUwj8lWxCRxH4b1sOKfuz2Fms_-4/view?usp=sharing
 
-### Fuzzing Testing
+## Fuzzing Testing
 
 * Echidna
 * dapptool
 * hardhat?
 
-### Formal Verification
+## Formal Verification
 
 Need to evaluate these symbolic execution solutions:
 
