@@ -13,15 +13,18 @@ EVM Superfluid Protocol V1
 
 * [x] Migrate to solidity 0.8, and make superfluid interface files compatible with solidity >= 0.7.
 * [x] 3Ps liquidation rule.
-* [ ] Stream-close ACL support in CFA.
-* [ ] Minimum deposit. (WIP, currently in experimental phase)
+* [ ] ACL support in CFA.
+* [ ] Minimum deposit.
 * [ ] Token-centric API design.
 
 **Tech Debt**
 
 * [ ] Migrate to hardhat as the TDD environment.
 * [ ] Refactor: Split storage details out of CFA and IDA.
-* [ ] Testing: Test data visualization tool.
+
+**Testing**
+
+* [ ] Test data visualization tool.
 
 **Technical Challenges. Needs Investigation**
 
