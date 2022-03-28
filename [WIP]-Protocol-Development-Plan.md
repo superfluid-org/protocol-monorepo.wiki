@@ -21,17 +21,7 @@ EVM Superfluid Protocol V1
 
 * [ ] Migrate to hardhat as the TDD environment.
 * [ ] Refactor: Split storage details out of CFA and IDA.
-
-**Testing**
-
 * [ ] Test data visualization tool.
-
-**Technical Challenges. Needs Investigation**
-
-* Improve upgrade dependencies of superfluid logic contracts.
-* batchCall EIP-712 transactions.
-* As part of token-centric migration, check the possibility of `delegateCall` to CFA/IDA
-* Estimate-able buffer.
 
 ## Peripherals
 
@@ -59,16 +49,18 @@ Superfluid Protocol Technical Report
 * Development guide for EVM Superfluid Protocol V2.
 * An EIP for EVM Superfluid Protocol V2.
 
-EVM Superfluid Protocol V2
-==========================
+EVM Technical Topics
+====================
 
-## Architecture Choices
+* Improve upgrade dependencies of superfluid logic contracts.
+* batchCall EIP-712 transactions.
+* As part of token-centric migration, check the possibility of `delegateCall` to CFA/IDA
+* Estimate-able buffer.
 
-* Token-centric interface.
-* Functional agreements.
-* Functional super apps.
+EVM Development Recommendations
+===============================
 
-## Development Tooling Overview
+## Tooling
 
 * solidity >= 0.8
 * hardhat as development framework:
