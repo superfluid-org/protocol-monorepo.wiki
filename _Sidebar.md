@@ -15,10 +15,14 @@
 * Development Process
     * [[Branch Policy]]
 * Protocol V1 Technical Notes
-    * [[About Resolver]]
-    * [[About Custom Super Token]]
-    * [[About Buffer (Formerly Deposit)]]
-    * [[About ERC-777]]
-    * [[About Placeholder Ctx]]
-    * [[About App Credit (Formerly Owed Deposit)]]
-    * [[About CFA ACL Feature]]
+    * [[Superfluid Host Overview]]
+       * [[About Placeholder Ctx]]
+       * [[About App Credit (Formerly Owed Deposit)]]
+    * [[Super Token Overview]]
+      * [[About Custom Super Token]]
+      * [[About ERC-777]]
+    * [[CFA Overview]]
+      * [[About CFA ACL Feature]]
+      * [[About Buffer (Formerly Deposit)]]
+    * Other Topics
+      * [[About Resolver]]
