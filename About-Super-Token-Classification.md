@@ -23,7 +23,7 @@ Combinations:
 
 | Token Type | Has Underlying? | Custom Logic Exntensions | Examples |
 |------------|-----------------|--------------------------|----------|
-|Wrapped-ERC20 Super Token	|ERC20		|USDCx, ETHx(matic), ETHx(xDAI), ”Wrapper Super Token” → Wrapped-ERC20 Super Token |
+|Wrapped-ERC20 Super Token	|ERC20		| |USDCx, ETHx(matic), ETHx(xDAI), ”Wrapper Super Token” → Wrapped-ERC20 Super Token |
 |Custom Wrapped-Coin Super Token|	Native Asset|	SETH	|ETHx(goerli), MATICx, xDAIx, ”Native-Asset Super Token” |
 |Custom Super Token Features	|No	|Burnable,Capped,Mintable,Pre-minted	|MIVA - Custom Pre-minted Super Token, ”Native Super Token” -> Old, name for "Custom pre-minted Super Token",Tentative new name: “Pure Super Token”|
 |Unsupported Custom Super Token Features	|No	|Blacklist-able,Pausable|
