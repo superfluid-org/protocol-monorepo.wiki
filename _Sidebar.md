@@ -19,6 +19,7 @@
        * [[About Placeholder Ctx]]
        * [[About App Credit (Formerly Owed Deposit)]]
     * [[Super Token Overview]]
+      * [[About Super Token Classification]]
       * [[About Custom Super Token]]
       * [[About ERC-777]]
     * [[CFA Overview]]
