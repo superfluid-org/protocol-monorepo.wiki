@@ -21,7 +21,7 @@ Combinations:
 
 ## Adjective 3: Token type
 
-| Token Type | Has Underlying? | Custom Logic Exntensions | Examples |
+| Token Type | Has Underlying? | Custom Logic Extensions | Examples |
 |------------|-----------------|--------------------------|----------|
 |Wrapped-ERC20 Super Token	|ERC20		| N/A |USDCx, ETHx(matic), ETHx(xDAI), ”Wrapper Super Token” → Wrapped-ERC20 Super Token |
 |Custom Wrapped-Coin Super Token|	Native Asset|	SETH	|ETHx(goerli), MATICx, xDAIx, ”Native-Asset Super Token” |
