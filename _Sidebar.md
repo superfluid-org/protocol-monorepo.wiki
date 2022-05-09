@@ -17,7 +17,7 @@
 * Protocol V1 Technical Notes
   * [[Superfluid Host Overview]]
     * [[About Placeholder Ctx]]
-    * [[About App Credit (Formerly Owed Deposit)]]
+    * [[About App Credit]]
   * [[Super Token Overview]]
 	* [[About Real-time Balance]]
     * [[About Super Token Classification]]
@@ -25,6 +25,6 @@
     * [[About ERC-777]]
   * [[CFA Overview]]
     * [[About CFA ACL Feature]]
-    * [[About Buffer (Formerly Deposit)]]
+    * [[About Buffer]]
   * Other Topics
 	* [[About Resolver]]
