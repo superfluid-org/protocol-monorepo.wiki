@@ -8,7 +8,7 @@ Deployment of a generic ERC20 Wrapper can be done with a single contract call to
 This deploys a new [UUPSProxy](https://github.com/superfluid-finance/protocol-monorepo/blob/dev/packages/ethereum-contracts/contracts/upgradability/UUPSProxy.sol) contract for the token and sets its implementation address to the canonical [SuperToken logic contract](https://github.com/superfluid-finance/protocol-monorepo/blob/dev/packages/ethereum-contracts/contracts/superfluid/SuperToken.sol).
 
 The deployment process for a Custom Super Token depends on the type of customization.  
-Two notable implementations currently in use are [NativeSuperToken](https://github.com/superfluid-finance/protocol-monorepo/blob/dev/packages/ethereum-contracts/contracts/tokens/NativeSuperToken.sol) and [SETH](https://github.com/superfluid-finance/protocol-monorepo/blob/dev/packages/ethereum-contracts/contracts/tokens/SETH.sol). They contain some logic in the proxy contract itself.  
+Two notable implementations currently in use are [PureSuperToken](https://github.com/superfluid-finance/protocol-monorepo/blob/dev/packages/ethereum-contracts/contracts/tokens/PureSuperToken.sol) and [SETH](https://github.com/superfluid-finance/protocol-monorepo/blob/dev/packages/ethereum-contracts/contracts/tokens/SETH.sol). They contain some logic in the proxy contract itself.  
 After deploying such a customized proxy contract, it can be wired to the canonical SuperToken logic by calling [SuperTokenFactory.initializedCustomSuperToken()](https://github.com/superfluid-finance/protocol-monorepo/blob/dev/packages/ethereum-contracts/contracts/superfluid/SuperTokenFactory.sol#L140).
 
 For a more comprehensive explanation, refer to the [Super Token docs](https://docs.superfluid.finance/superfluid/protocol-developers/guides/super-tokens).
@@ -28,7 +28,7 @@ Check the [Networks Directory](https://docs.superfluid.finance/superfluid/networ
 ### Provided scripts
 
 In [ethereum-contracts/scripts](https://github.com/superfluid-finance/protocol-monorepo/tree/dev/packages/ethereum-contracts/scripts), you can find scripts facilitating the deployment of Super Tokens. Those are especially helpful for deploying Custom Super Tokens.  
-E.g. in order to deploy a Native Super Token, you can use the script [deploy-unlisted-native-super-token.js]([ethereum-contracts/scripts](https://github.com/superfluid-finance/protocol-monorepo/tree/dev/packages/ethereum-contracts/scripts/deploy-unlisted-native-super-token.js)).  
+E.g. in order to deploy a Pure Super Token, you can use the script [deploy-unlisted-pure-super-token.js](https://github.com/superfluid-finance/protocol-monorepo/tree/dev/packages/ethereum-contracts/scripts/deploy-unlisted-pure-super-token.js).  
 First, set up a local instance of the protocol repository (if not yet the case):
 ```bash
 git clone https://github.com/superfluid-finance/protocol-monorepo/
@@ -40,7 +40,7 @@ cp .env.template .env
 ```
 Then you can run the deploy script like this:
 ```bash
-RELEASE_VERSION=v1 npx truffle --network kovan exec scripts/deploy-unlisted-native-super-token.js : "My Super Token" "MST" 1000
+RELEASE_VERSION=v1 npx truffle --network kovan exec scripts/deploy-unlisted-pure-super-token.js : "My Super Token" "MST" 1000
 ```
 
 Note that some of the deploy scripts will also try to _list_ the newly deployed token in a Resolver contract.  
