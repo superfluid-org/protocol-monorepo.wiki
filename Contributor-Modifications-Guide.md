@@ -14,7 +14,7 @@
 ### SDK-Core
 
 1. Now, we need to update the `sdk-core/src/subgraph/schema.graphql` file. 
-- IF the feature-goerli endpoint has this:
+- IF the feature-goerli endpoint has the desired schema deployed:
   - run `yarn generate-graphql-schema` inside the `packages/sdk-core` directory
 - IF you only have this schema locally:
   - Spin up and deploy a local instance of the subgraph and use the local endpoint with this command: `npx get-graphql-schema http://localhost:8000/subgraphs/name/superfluid-test > src/subgraph/schema.graphql` in the `packages/sdk-core` directory.
