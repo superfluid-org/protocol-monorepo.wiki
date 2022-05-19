@@ -4,16 +4,17 @@
 #+Email: miao@superfluid.finance
 #+Date: 2022-05-19
 #+OPTIONS: num:nil toc:nil timestamp:nil
-#+REVEAL_THEME: white
+#+REVEAL_THEME: night
 #+REVEAL_TRANS: Concave
 #+REVEAL_EXTRA_CSS: css/sf-slide1.css
-#+REVEAL_TITLE_SLIDE_BACKGROUND: ./images/sf-slide-title1.png
-#+REVEAL_DEFAULT_SLIDE_BACKGROUND: ./images/sf-slide-bg1.png
+#+REVEAL_TITLE_SLIDE_BACKGROUND: ./images/sf-slide-bg2.png
+# ./images/sf-slide-title1.png
+#+REVEAL_DEFAULT_SLIDE_BACKGROUND: ./images/sf-slide-bg2.png
 
 
 * Why You Want It
 ** Your Existing Test Strategies
-*** Testing In Production :peace:
+*** Testing In Production ☮
 *** Functional Test Cases
 - Thinking about what to test.
 - Write isolated test cases.
@@ -22,13 +23,14 @@
 - Randomize input values.
 - Run *fixed* test sequence against invariances (expected behavior).
 ** Another Testing strategy:
-- Randomize the test sequence too.
-- Discover complex sequence that may lead to exploits.
-- Run as long as you can afford to.
+- *GENERATIVE* - Randomize the test sequence too.
+- *DECLARATIVE* - Define what's possible and what's expected.
+- *INTELLIGENT* - Discover complex sequence that may lead to exploits.
+- *UNLIMITED* - Run as long as you can afford to.
 * Hot Fuzz is Here
 - Testing Superfluid Applications(inc. Super Apps)
 - Like THE Pro:
--
+  [[https://github.com/superfluid-finance/protocol-monorepo/raw/dev/packages/hot-fuzz/hot-fuzz-simon.jpg]]
 * Behind The Scene
 - Basically crytic/echidna (trailofbits)
 - Additional Superfluid Testing boiler plates, helpers and workarounds
