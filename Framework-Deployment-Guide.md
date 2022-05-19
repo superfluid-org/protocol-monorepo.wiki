@@ -85,9 +85,22 @@ export RESOLVER_ADDRESS=0x...
 
 You need to always have this env variable set for further interaction with the newly deployed protocol - as long as this deployment isn't included in a distribution of the Superfluid SDK.
 
-After deployment, the protocol governance initially belongs to the deployer contract. 
+9. Deploy Native-Asset Super Token
 
-9. In order to hand governance over to the community, do
+In order to use the protocol, we need Super Tokens.  
+Any ERC20 token on the network can be wrapped into a Super Token (see [Super Token Classification](https://github.com/superfluid-finance/protocol-monorepo/wiki/About-Super-Token-Classification), [deployment instructions](https://github.com/superfluid-finance/protocol-monorepo/wiki/Super-Token-Deployment-Guide)) anytime later.  
+
+The native asset of the chain (e.g. ETH on Ethereum and its L2's) requires a different Super Token contract. In order to deploy it, do
+
+```bash
+# optional: provide native token symbol via ENV var if not yet known the the framework
+# export NATIVE_TOKEN_SYMBOL="XYZ"
+npx truffle --network <network> exec node_modules/@superfluid-finance/ethereum-contracts/scripts/deploy-super-token.js : 0x0000000000000000000000000000000000000000
+```
+
+10. Hand over protocol governance to the community
+
+After deployment, the protocol governance initially belongs to the deployer contract. In order to hand it over, do
 
 ```bash
 npx truffle --network <network> exec node_modules/@superfluid-finance/ethereum-contracts/scripts/gov-transfer-framework-ownership.js : 0xCcA090FD60d405a10b786559933daEEc4e2053Af 0xCcA090FD60d405a10b786559933daEEc4e2053Af
