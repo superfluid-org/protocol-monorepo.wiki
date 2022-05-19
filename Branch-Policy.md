@@ -42,15 +42,17 @@ To merge to the `dev` branch:
 - Only designated release managers can push the the branch.
 - Require signed commits.
 - Approvals from relevant code owners are required.
-- Dev branch CD "Publish canary pakcages to registries" must pass, this imply that release branch should sync with "dev" branch.
+- Pull request must must be made prior 
 
-**Relese Branches**
+**Release Branches**
 
 * **release-ethereum-contracts-stable**
   * Detect new version required for `@superfluid-finance/ethereum-contracts@latest` package.
   * CD Workflow: `cd.ethereum-contracts-stable.create-release-drafts.yml`
 
 * **release-sdk-core-stable**
+  * Prerequisite: Subgraph is deployed and indexed on all V1 endpoints.
+  * PR is made to `release-sdk-core-stable` and CI is run: `ci.pre-release-draft-test-sdk-core-subgraph-integration.yml` to ensure sdk-core/subgraph compatibility locally then tested against V1 endpoint. If this second test passes, we know that sdk-core is at most in sync with the subgraph, and possibly behind.
   * Detect new version required for `@superfluid-finance/sdk-core@latest` package.
   * CD Workflow: `cd.sdk-core-stable.create-release-drafts.yml`
 
@@ -67,7 +69,9 @@ To merge to the `dev` branch:
   * CD Workflow: `cd.js-sdk-lts-v0_6.create-release-drafts.yml`
 
 * **release-subgraph-v1**
-  * No workflow yet for subgraph v1.
+  * PR is made to `release-subgraph-v1` and CI is run: `ci.pre-release-draft-test-sdk-core-subgraph-integration.yml` to ensure sdk-core/subgraph compatibility locally and new subgraph backwards compatibility.
+  * Detect new version required for `@superfluid-finance/sdk-core`
+  * CD Workflow: `cd.subgraph-stable.create-release-drafts.yml`
 
 **CD Workflow: Publish Packages**
 
