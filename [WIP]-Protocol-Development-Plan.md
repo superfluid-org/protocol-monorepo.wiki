@@ -3,34 +3,34 @@ EVM Superfluid Protocol V1
 
 ## Goals
 
-- Security: additional code reviews and auditing.
-- LTS (Long-Term Support): consolidated code base that is future-proof for at least 2 years of support.
-- Minimum additional features: 3Ps rule, minimum deposit, stream-close ACL in CFA, Token-centric API design.
-
 ## Core
 
 **Must**
 
 * [x] Migrate to solidity 0.8, and make superfluid interface files compatible with solidity >= 0.7.
 * [x] 3Ps liquidation rule.
-* [ ] ACL support in CFA.
+* [x] ACL support in CFA.
+
 * [ ] Minimum deposit.
 * [ ] Token-centric API design.
 
 **Tech Debt**
 
-* [ ] Migrate to hardhat as the TDD environment.
+* [x] Migrate to hardhat as the TDD environment.
 * [ ] Refactor: Split storage details out of CFA and IDA.
 * [ ] Test data visualization tool.
 
+## Protocol Operations
+
+* Improved token listing process: multisig approval vs. github pull-request process.
+
 ## Peripherals
 
+* Independent custom super token code base.
 * Custom token wizard.
-  * Independent custom super token code base.
-* Improved token listing process: multisig approval vs. github pull-request process.
 * Stream liquidation helper public http endpoint.
 
-Superfluid Protocol Technical Report
+Superfluid Protocol Yellow Paper
 ====================================
 
 ## Goals
@@ -87,7 +87,8 @@ EVM Development Recommendations
 * Other security tools:
   * Slither
   * Mythril
-  * Ref: https://github.com/crytic/awesome-ethereum-security
+* References
+  * https://github.com/crytic/awesome-ethereum-security
 
 ## Functional Testing Strategy
 
@@ -97,6 +98,7 @@ https://drive.google.com/file/d/1g-WZsUwj8lWxCRxH4b1sOKfuz2Fms_-4/view?usp=shari
 
 * Echidna
 * dapptool
+* foundry
 * hardhat?
 
 ## Formal Verification

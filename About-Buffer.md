@@ -26,7 +26,7 @@ Ideas:
   - use “gas tank”,
   - or “payable” function everywhere to pay for them.
 
-## Buffer Drainage 
+## Buffer Drainage
 
 The speed of the CFA Buffer drainage is a function of net flow rate of an account:
 
@@ -34,7 +34,7 @@ The speed of the CFA Buffer drainage is a function of net flow rate of an accoun
 - when the buffer runs out, the account is "insolvent",
 - otherwise the account is "solvent", and "normal".
 
-Buffer drainage is defined as `100 * (CFA Buffer remaining of the account / Total CFA buffer of the account) %`.
+Buffer drainage RBis defined as `100 * (CFA Buffer remaining of the account / Total CFA buffer of the account) %`.
 
 ## PPP Liquidation Rules
 
