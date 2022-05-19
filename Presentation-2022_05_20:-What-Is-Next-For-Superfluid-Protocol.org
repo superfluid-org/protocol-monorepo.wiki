@@ -1,15 +1,13 @@
-#+REVEAL_TRANS: Concave
-#+REVEAL_THEME: white
 #+Title: What's Next to Superfluid Protocol
 #+Subtitle: An Update at the Superfluid Reactor Summit 2022
 #+Author: Miao, ZhiCheng (hellwolf)
 #+Email: miao@superfluid.finance
-#+Date: 2022-05-19
+#+Date: 2022-05-20
 #+OPTIONS: num:nil toc:nil timestamp:nil
+#+REVEAL_THEME: white
+#+REVEAL_TRANS: Concave
 #+REVEAL_EXTRA_CSS: css/sf-slide1.css
-
 #+REVEAL_TITLE_SLIDE_BACKGROUND: ./images/sf-slide-title1.png
-
 #+REVEAL_DEFAULT_SLIDE_BACKGROUND: ./images/sf-slide-bg1.png
 
 * H1 - Hello??
