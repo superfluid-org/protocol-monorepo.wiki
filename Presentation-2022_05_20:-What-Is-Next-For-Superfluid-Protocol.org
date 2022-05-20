@@ -10,7 +10,6 @@
 #+REVEAL_TITLE_SLIDE_BACKGROUND: ./images/sf-slide-dark2022-bg1.png
 #+REVEAL_DEFAULT_SLIDE_BACKGROUND: ./images/sf-slide-dark2022-bg1.png
 
-
 * *Superfluid in Rear View Mirror*
 [[./Presentation-2022_05_20/pepe-rearview.png]]
 * How It Was Started
@@ -91,15 +90,16 @@
 ** Yellow Paper
 *** Citing Existing Papers
 #+ATTR_REVEAL: :frag (appear)
-- Superfluid money extends existing ideas
+- Superfluid money extends existing ideas:
   - /Buldas, Ahto, Märt Saarepera, Jamie Steiner, and Dirk Draheim. "A Unifying Theory of Electronic Money and Payment
     Systems." TechRxiv. Preprint 2021 (2021)./
   - /EIP-1620 - Money Streaming/.
   - /EIP-2100 - Proposal for Streaming Token Standard/.
-- High standard of intellectual honesty
+- High standard of intellectual honesty:
   - Reusing existing terminologies.
   - Trying to generalizing existing framework if possible.
   - Not just stick a flag in it: your idea vs my idea.
+- Highlight the original idea and contribution from Superfluid Money.
 *** Embedded Specification Using Literate Haskell
 #+BEGIN_SRC haskell
 data SuperfluidTypes sft => DFAAccountData sft = DFAAccountData
