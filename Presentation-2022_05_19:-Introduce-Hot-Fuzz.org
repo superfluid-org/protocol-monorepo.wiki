@@ -6,10 +6,11 @@
 #+OPTIONS: num:nil toc:nil timestamp:nil
 #+REVEAL_THEME: night
 #+REVEAL_TRANS: Concave
-#+REVEAL_EXTRA_CSS: css/sf-slide1.css
-#+REVEAL_TITLE_SLIDE_BACKGROUND: ./images/sf-slide-bg2.png
-# ./images/sf-slide-title1.png
-#+REVEAL_DEFAULT_SLIDE_BACKGROUND: ./images/sf-slide-bg2.png
+#+REVEAL_EXTRA_CSS: css/sf-slide-dark2022.css
+#+REVEAL_TITLE_SLIDE_BACKGROUND: ./images/sf-slide-dark2022-bg1.png
+#+REVEAL_DEFAULT_SLIDE_BACKGROUND: ./images/sf-slide-dark2022-bg1.png
+# TODO customize title theme with differnt background
+#      e.g. white + ./images/sf-slide-title1.png
 
 
 * Why You Want It

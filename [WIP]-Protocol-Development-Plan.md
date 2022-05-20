@@ -45,7 +45,6 @@ Superfluid Protocol Yellow Paper
   * By being not opinionated in design decisions in the specification, it increases the reach of Superfluid protocol sphere and invite
     different implementation groups into the discussion and advances the development of the philosophy behind the Superfluid Protocol.
   * By using haskell, the specification is lean, and focused on logic instead of implementation details.
-
 * Development guide for EVM Superfluid Protocol V2.
 * An EIP for EVM Superfluid Protocol V2.
 
