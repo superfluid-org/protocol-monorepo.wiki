@@ -51,3 +51,7 @@ This will fail if msg.sender doesn't have permission to write to that Resolver c
 You can directly interact with the protocol contracts from a web3 console (e.g. truffle or hardhat), using the aforementioned Super Token Factory.  
 For a more complex process (usually Custom Super Token) and/or repeatability, you may also write a custom script. See [ethereum-contracts/scripts](https://github.com/superfluid-finance/protocol-monorepo/tree/dev/packages/ethereum-contracts/scripts) for a reference.
 
+## What next?
+
+Once a Super Token is deployed, it can immediately be used on the protocol level.  
+In order to also interact with it through the [Superfluid Dashboard](https://app.superfluid.finance/), it needs to be _listed_, see [Super Token Listing Guide](https://github.com/superfluid-finance/protocol-monorepo/wiki/Super-Token-Listing-Guide).
