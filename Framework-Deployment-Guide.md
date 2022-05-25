@@ -59,7 +59,7 @@ If you multiply that number with the gas price typical for your network of choic
 
 Also make sure you're using an RPC node without tight rate limits. Public RPC nodes may start rejecting requests halfway through the deployment, making it fail.
 
-7. Deploy superfluid framework (replace *<network>* with the name of the network you want to deploy to, e.g. with *optimism-kovan* or *arbitrum-one* or *avalanche-C*):
+7. Deploy superfluid framework (replace *<network>* with the name of the network you want to deploy to, e.g. with *optimism-kovan* or *arbitrum-one* or *avalanche-c*):
 
 ```bash
 CREATE_NEW_RESOLVER=1 npx truffle --network <network> exec node_modules/@superfluid-finance/ethereum-contracts/scripts/deploy-framework.js
