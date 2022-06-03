@@ -52,7 +52,10 @@ To merge to the `dev` branch:
 
 # Release Branches
 
-## Generally
+## ETHEREUM-CONTRACTS Pre-Release Policy
+
+- Checklist
+- TODO
 
 **Merge Requirements**
 
@@ -89,9 +92,19 @@ Checklist:
   * Detect new version required for `@superfluid-finance/sdk-core@latest` package.
   * CD Workflow: `cd.sdk-core-stable.create-release-drafts.yml`
 
+## SDK-CORE Pre-Release Policy
+
+Checklist:
+- TODO
+
 * **release-sdk-redux-stable**
   * Detect new version required for `@superfluid-finance/sdk-redux@latest` package.
   * CD Workflow: `cd.sdk-redux-stable.create-release-drafts.yml`
+
+## JS-SDK Pre-Release Policy
+
+Checklist:
+- TODO
 
 * **release-js-sdk-stable**
   * Detect new version required for `@superfluid-finance/js-sdk@latest` package.
@@ -117,6 +130,8 @@ Checklist:
   * PR is made to `release-subgraph-v1` and CI is run: `ci.pre-release-draft-test-sdk-core-subgraph-integration.yml` to ensure sdk-core/subgraph compatibility locally and new subgraph backwards compatibility.
   * Detect new version required for `@superfluid-finance/sdk-core`
   * CD Workflow: `cd.subgraph-stable.create-release-drafts.yml`
+
+## Package Publishing Workflow
 
 **CD Workflow: Publish Packages**
 
