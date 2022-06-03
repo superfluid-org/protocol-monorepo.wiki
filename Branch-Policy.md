@@ -64,10 +64,6 @@ To merge to the `dev` branch:
   * Detect new version required for `@superfluid-finance/js-sdk@latest` package.
   * CD Workflow: `cd.js-sdk-stable.create-release-drafts.yml`
 
-* **release-js-sdk-lts-v0.6**
-  * Detect new version required for `@superfluid-finance/js-sdk@v0.6` npm packages.
-  * CD Workflow: `cd.js-sdk-lts-v0_6.create-release-drafts.yml`
-
 * **release-subgraph-v1**
   * PR is made to `release-subgraph-v1` and CI is run: `ci.pre-release-draft-test-sdk-core-subgraph-integration.yml` to ensure sdk-core/subgraph compatibility locally and new subgraph backwards compatibility.
   * Detect new version required for `@superfluid-finance/sdk-core`
