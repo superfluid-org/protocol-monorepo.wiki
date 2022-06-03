@@ -179,7 +179,7 @@ Stream sender must always be able to close the stream.
 - https://blog.aragon.org/what-is-composality/
 - https://thenewstack.io/ceramics-web3-composability-resurrects-web-2-0-mashups/
 ** Conceptual Interoperability Model
-[[./Presentation-compoextreme/The-Levels-of-Conceptual-Interoperability-Model.png]]
+[[file:Presentation-compoextreme/The-Levels-of-Conceptual-Interoperability-Model.png]]
 ** Integratability (L1 Technical, L2 Syntactic)
 - EVM opcodes for interacting with contract codes:
   - ~staticcall~ - readonly/view calls, getter, query, etc.
@@ -218,6 +218,7 @@ Stream sender must always be able to close the stream.
 title Actual Superfluid Control Flow - createFlow to a Super App
 skinparam backgroundColor #EEEBDC
 skinparam handwritten true
+skinparam dpi 80
 
 autoactivate on
 actor Alice
@@ -249,18 +250,21 @@ return
 
 #+RESULTS:
 [[file:Presentation-compoextreme/actual-control-flow.png]]
-** Token Centric Control Flow
-Token becomes what Alice would face directly:
+** Functional Agreement and Token Centric Control Flow
+*** Advantages
+- Token becomes what Alice interacts first:
 - More natural API:
   - ~token.transfer~
   - ~token.createFlow/updateFlow/deleteFlow~
   - ~token.createIndex/distributeToIndex/updateIndexFlow/subcribeToIndex~
 - Functional composition, restraining side effects
-
+*** How It Looks Like
 #+begin_src plantuml :file Presentation-compoextreme/independent-composer.png
 title Token Centric Control Flow
 skinparam backgroundColor #EEEBDC
 skinparam handwritten true
+skinparam defaultFontName Impact
+skinparam dpi 80
 
 autoactivate on
 actor Alice
@@ -289,6 +293,13 @@ return
 
 #+RESULTS:
 [[file:Presentation-compoextreme/independent-composer.png]]
-
-** Asynchronous State Machines
-TODO
+* Conclusion
+- Composability is powerful, and worth the efforts.
+- Composability is not a new problem, we should draw insights and lessons from the past.
+- There is more than one way to achieve composability.
+* Thank You
+- Join Superfluid: http://jobs.superfluid.finance/
+- Check our bug bounty: https://bugs.immunefi.com/
+- Start hacking Superlfuid money: https://github.com/superfluid-finance/protocol-monorepo/
+- Presentation source code (org-mode + org-reveal):
+  https://github.com/superfluid-finance/protocol-monorepo/wiki/Presentation:Composability-Extremists
