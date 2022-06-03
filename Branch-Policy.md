@@ -4,6 +4,21 @@ The branch rules setup using github are to ensure the code quality, release cycl
 
 Any branches other than `dev` and `release-*` are considered feature branches, and there is no merge requirements to them.
 
+## Subgraph Feature Branch Policy
+
+### 3 cases re breaking changes:
+  - major breaking change, bump subgraph major version.
+  - partial breaking change, use @deprecated field to annotate fields to be removed.
+  - no breaking change.
+
+### for non-major breaking change
+
+- feature should be tested in subgraph testsuite.
+- update subgraph feature endpoint
+- testing feature branch against at least the latest sdk-core
+- all passes -> merge to dev branch.
+
+## Workflow Files
 **CI**
 
 `ci.feature.yml`
@@ -37,18 +52,36 @@ To merge to the `dev` branch:
 
 # Release Branches
 
+## Generally
+
 **Merge Requirements**
 
 - Only designated release managers can push the the branch.
 - Require signed commits.
 - Approvals from relevant code owners are required.
-- Pull request must must be made prior 
+- Pull request must must be made prior.
 
 **Release Branches**
 
 * **release-ethereum-contracts-stable**
   * Detect new version required for `@superfluid-finance/ethereum-contracts@latest` package.
   * CD Workflow: `cd.ethereum-contracts-stable.create-release-drafts.yml`
+
+## SDK-CORE Pre-Release Policy
+
+Checklist:
+
+- [ ] (manual) dev subgraph endpoints are up to date (the most relevant latest "dev" branch commit)
+- [ ] (automated tests + manually reported):
+
+| subgraph endpoint \ sdk-core | NEW-VERSION |
+|--|--|
+| v1 | 👍 |
+| dev | 👍 |
+
+- 👍 always works
+- ⛔ always fail **AND THIS IS A NG for the release**
+- ℹ️ conditional, in certain breaking-change case it's broken (impact analysis needed, and to be documented in README/CHANGELOG).
 
 * **release-sdk-core-stable**
   * Prerequisite: Subgraph is deployed and indexed on all V1 endpoints.
@@ -63,6 +96,22 @@ To merge to the `dev` branch:
 * **release-js-sdk-stable**
   * Detect new version required for `@superfluid-finance/js-sdk@latest` package.
   * CD Workflow: `cd.js-sdk-stable.create-release-drafts.yml`
+
+## Subgraph Pre-Release Policy
+
+Checklist:
+
+- [ ] (manual) dev subgraph endpoints are up to date (the most relevant latest "dev" branch commit)
+- [ ] (automated tests + manually reported):
+
+| subgraph endpoint \ sdk-core | < NEW-VERSION | NEW-VERSION |
+|--|--|--|
+| dev | 👍 or ℹ️ | 👍 (a) |
+
+- 👍 always works
+- ⛔ always fail **AND THIS IS A NG for the release**
+- ℹ️ conditional, in certain breaking-change case it's broken (impact analysis needed, and to be documented in README/CHANGELOG).
+- (b) This is important, since it tells that new-version is fully working with dev endpoint.
 
 * **release-subgraph-v1**
   * PR is made to `release-subgraph-v1` and CI is run: `ci.pre-release-draft-test-sdk-core-subgraph-integration.yml` to ensure sdk-core/subgraph compatibility locally and new subgraph backwards compatibility.
