@@ -4,9 +4,9 @@
 #+OPTIONS: num:nil toc:nil timestamp:nil
 #+REVEAL_THEME: night
 #+REVEAL_TRANS: Concave
-#+REVEAL_EXTRA_CSS: css/sf-slide-dark2022.css
-#+REVEAL_TITLE_SLIDE_BACKGROUND: ./images/sf-slide-dark2022-bg1.png
-#+REVEAL_DEFAULT_SLIDE_BACKGROUND: ./images/sf-slide-dark2022-bg1.png
+#+REVEAL_EXTRA_CSS: ../css/sf-slide-dark2022.css
+#+REVEAL_TITLE_SLIDE_BACKGROUND: ../images/sf-slide-dark2022-bg1.png
+#+REVEAL_DEFAULT_SLIDE_BACKGROUND: ../images/sf-slide-dark2022-bg1.png
 
 # REVISIONS:
 # - Presented on: 2022-06-10 ETH Prague
@@ -48,7 +48,7 @@ function tokensReceived(
 ** History of ERC-777
 #+ATTR_ORG: :width 480
 #+ATTR_HTML: :width 30% :height 30%
-[[./Presentation-compoextreme/erc777-history.png]]
+[[Presentation-compoextreme/erc777-history.png]]
 
 More details at
 https://github.com/superfluid-finance/protocol-monorepo/wiki/About-ERC-777 §Reference
@@ -88,7 +88,7 @@ balanceOfAccountAt holderAccount t = foldr -- (js) reduce
 Many want to invest every day some USDC for BTC.
 #+end_quote
 
-#+begin_src plantuml :file Presentation-compoextreme/DCA.png
+#+begin_src plantuml :file DCA.png
 title Dollar Cost Averaging
 skinparam backgroundColor #EEEBDC
 skinparam handwritten true
@@ -116,14 +116,14 @@ Bob <-- Index: Receives WBTC
 #+end_src
 
 #+RESULTS:
-[[file:Presentation-compoextreme/DCA.png]]
+[[Presentation-compoextreme/DCA.png]]
 
 *** Super App Example 2: Referral Link App
 #+begin_quote
 Marketer gets commission paid the moment referral link is used.
 #+end_quote
 
-#+begin_src plantuml :file Presentation-compoextreme/referral-link-app.png
+#+begin_src plantuml :file referral-link-app.png
 title Referral Link App
 skinparam backgroundColor #EEEBDC
 skinparam handwritten true
@@ -146,7 +146,7 @@ App -up-> Merchant: 90% money
 #+end_src
 
 #+RESULTS:
-[[file:Presentation-compoextreme/referral-link-app.png]]
+[[Presentation-compoextreme/referral-link-app.png]]
 * What Are the Problems?
 ** Callbacks Are Scary:
 - Callbacks /can (but not necessarily)/ introduce re-entrance issue,
@@ -179,7 +179,7 @@ Stream sender must always be able to close the stream.
 - https://blog.aragon.org/what-is-composality/
 - https://thenewstack.io/ceramics-web3-composability-resurrects-web-2-0-mashups/
 ** Conceptual Interoperability Model
-[[file:Presentation-compoextreme/The-Levels-of-Conceptual-Interoperability-Model.png]]
+[[Presentation-compoextreme/The-Levels-of-Conceptual-Interoperability-Model.png]]
 ** Integratability (L1 Technical, L2 Syntactic)
 - EVM opcodes for interacting with contract codes:
   - ~staticcall~ - readonly/view calls, getter, query, etc.
@@ -214,7 +214,7 @@ Stream sender must always be able to close the stream.
 - Certain Super App: DCA, Stream Swap, Transferable Cash Flow etc.
 * Different Control Flows
 ** Actual Control Flow
-#+begin_src plantuml :file Presentation-compoextreme/actual-control-flow.png
+#+begin_src plantuml :file actual-control-flow.png
 title Actual Superfluid Control Flow - createFlow to a Super App
 skinparam backgroundColor #EEEBDC
 skinparam handwritten true
@@ -249,7 +249,7 @@ return
 #+end_src
 
 #+RESULTS:
-[[file:Presentation-compoextreme/actual-control-flow.png]]
+[[Presentation-compoextreme/actual-control-flow.png]]
 ** Functional Agreement and Token Centric Control Flow
 *** Advantages
 - Token becomes what Alice interacts first:
@@ -259,7 +259,7 @@ return
   - ~token.createIndex/distributeToIndex/updateIndexFlow/subcribeToIndex~
 - Functional composition, restraining side effects
 *** How It Looks Like
-#+begin_src plantuml :file Presentation-compoextreme/independent-composer.png
+#+begin_src plantuml :file independent-composer.png
 title Token Centric Control Flow
 skinparam backgroundColor #EEEBDC
 skinparam handwritten true
@@ -292,7 +292,7 @@ return
 #+end_src
 
 #+RESULTS:
-[[file:Presentation-compoextreme/independent-composer.png]]
+[[Presentation-compoextreme/independent-composer.png]]
 * Conclusion
 - Composability is powerful, and worth the efforts.
 - Composability is not a new problem, we should draw insights and lessons from the past.

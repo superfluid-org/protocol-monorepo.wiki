@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Composability Extreminists: Callback or No-Callbacks?</title>
+<meta name="author" content="Miao, ZhiCheng (hellwolf)"/>
+<meta name="description" content=""/>
+<meta name="keywords" content=""/>
+<style type="text/css">
+.underline { text-decoration: underline; }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reveal.css"/>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/theme/night.css" id="theme"/>
+
+<link rel="stylesheet" href="../css/sf-slide-dark2022.css"/>
+
+<!-- If the query includes 'print-pdf', include the PDF print sheet -->
+<script>
+    if( window.location.search.match( /print-pdf/gi ) ) {
+        var link = document.createElement( 'link' );
+        link.rel = 'stylesheet';
+        link.type = 'text/css';
+        link.href = 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/css/print/pdf.css';
+        document.getElementsByTagName( 'head' )[0].appendChild( link );
+    }
+</script>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+<section id="sec-title-slide" data-background="../images/sf-slide-dark2022-bg1.png"><h1 class="title">Composability Extreminists: Callback or No-Callbacks?</h1><p class="subtitle"></p>
+<h2 class="author">Miao, ZhiCheng (hellwolf)</h2>
+</section>
+
+<section>
+<section id="slide-org4ea9c8d" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org4ea9c8d">What We Have Got Today?</h2>
+<div class="outline-text-2" id="text-org4ea9c8d">
+</div>
+</section>
+<section id="slide-org657f90f" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org657f90f">ERC-777 Transaction Event Hooks</h3>
+<div class="outline-text-3" id="text-org657f90f">
+</div>
+</section>
+<section id="slide-org3ed93ba" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org3ed93ba">Good Idea: single tx of <code>send+tokensReceived</code></h4>
+<div class="org-src-container">
+
+<pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">tokensReceived</span>(
+    <span style="color: #8cc4ff;">address</span> operator,
+    <span style="color: #8cc4ff;">address</span> from,
+    <span style="color: #8cc4ff;">address</span> to,
+    <span style="color: #8cc4ff;">uint256</span> amount,
+    <span style="color: #8cc4ff;">bytes</span> <span style="color: #b4fa70;">calldata</span> data,
+    <span style="color: #8cc4ff;">bytes</span> <span style="color: #b4fa70;">calldata</span> operatorData
+) <span style="color: #b4fa70;">external</span>
+</code></pre>
+</div>
+</section>
+<section id="slide-orge2afb75" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orge2afb75">Bad Idea: Change the Semantics of <code>ERC20.transfer</code></h4>
+<ul>
+<li>First Uniswap V1 (~300k $ drained)</li>
+<li>Then lendf.me (defunct) (~24m $ drained)</li>
+
+</ul>
+</section>
+<section id="slide-orgc30cd6e" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgc30cd6e">Reality: We Are Stuck With <code>approve/transferFrom</code></h4>
+<div class="org-src-container">
+
+<pre  class="src src-solidity"   ><code trim>  <span style="color: #73d216;">// </span><span style="color: #73d216;">Two ransactions from the EOA</span>
+  token1.approve(exchange, amount);
+  exchange.doSomeExchangeOp();
+
+  <span style="color: #73d216;">// </span><span style="color: #73d216;">in Exchange contract:</span>
+  <span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">doSomeExchangeOp</span>(<span style="color: #8cc4ff;">uint</span> amount) <span style="color: #b4fa70;">external</span> {
+      token1.transferFrom(<span style="color: #e090d7;">msg</span>.sender, amount);
+      swapSomeToken1ForToken2(amount);
+      token2.transfer(<span style="color: #e090d7;">msg</span>.sender, amount);
+  }
+</code></pre>
+</div>
+</section>
+<section id="slide-orgbd4cd4c" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgbd4cd4c">Super Token "Dialect"</h4>
+<ul>
+<li>Supports ERC-777 interface.</li>
+<li>But only invoking <code>tokensReceived</code> callback in <code>ERC777.send</code>.</li>
+<li>Supports more callbacks&#x2026;</li>
+
+</ul>
+</section>
+<section id="slide-org5f4c526" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org5f4c526">History of ERC-777</h3>
+
+<div class="figure">
+<p><img src="./erc777-history.png" alt="erc777-history.png" width="30%" height="30%" />
+</p>
+</div>
+
+<p>
+More details at
+<a href="https://github.com/superfluid-finance/protocol-monorepo/wiki/About-ERC-777">https://github.com/superfluid-finance/protocol-monorepo/wiki/About-ERC-777</a> §Reference
+(Kudos to Didi/@d10r)
+</p>
+</section>
+<section id="slide-org9180bd4" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org9180bd4">Super Token Agreement Life Cycle Events Hooks</h3>
+<div class="outline-text-3" id="text-org9180bd4">
+</div>
+</section>
+<section id="slide-org7ef935b" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org7ef935b">Superfluid Agreements</h4>
+<ul>
+<li>Representing <b>ongoing</b> relationships between accounts.</li>
+<li><p>
+Providing <b>real time balances</b> to related accounts.
+</p>
+<div class="org-src-container">
+
+<pre  class="src src-haskell"   ><code trim><span style="color: #fce94f;">balanceOfAccountAt</span> holderAccount t <span style="color: #fcaf3e;">=</span> foldr <span style="color: #73d216;">-- </span><span style="color: #73d216;">(js) reduce</span>
+    ((<span style="color: #fcaf3e;">+</span>) <span style="color: #fcaf3e;">.</span> (<span style="color: #fcaf3e;">`providedBalanceOfAnyAgreement`</span> t))
+    def <span style="color: #73d216;">-- </span><span style="color: #73d216;">initial balance: def(ault) value/zero</span>
+    (agreementsOfAccount holderAccount)
+</code></pre>
+</div></li>
+<li>Implemented agreements:
+<ul>
+<li>Constant Flow Agreement (CFA) - Streaming money every block.</li>
+<li>Instant Distribution Agreement (IDA) - Money Fan-out on steroids.</li>
+
+</ul></li>
+<li>To be introduced:
+<ul>
+<li>Transferable Balance Agreement (TBA) - ERC20 "baptized".</li>
+<li>Decaying Flow Agreement.</li>
+<li>General Distribution Agreement (GDA).</li>
+
+</ul></li>
+
+</ul>
+</section>
+<section id="slide-org6b86e01" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org6b86e01">CFA Life Cycle Events</h4>
+<div class="org-src-container">
+
+<pre  class="src src-solidity"   ><code trim>    <span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">beforeAgreementCreated</span>;
+    <span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">afterAgreementCreated</span>;
+    <span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">beforeAgreementUpdated</span>;
+    <span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">afterAgreementUpdated</span>;
+    <span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">beforeAgreementTerminated</span>;
+    <span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">afterAgreementTerminated</span>;
+</code></pre>
+</div>
+</section>
+<section id="slide-org11c0941" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org11c0941">Become a Composability Extremist</h4>
+<ul>
+<li>Super App, the contract that implemented the agreement life cycle hooks.</li>
+<li>It enables atomic/transactional composable agreements.</li>
+<li>Let's see some examples&#x2026;</li>
+
+</ul>
+</section>
+<section id="slide-org214c0be" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org214c0be">Super App Example 1: DCA</h4>
+<blockquote >
+<p>
+Many want to invest every day some USDC for BTC.
+</p>
+</blockquote>
+
+
+<div class="figure">
+<p><img src="DCA.png" alt="DCA.png" />
+</p>
+</div>
+
+</section>
+<section id="slide-org19122da" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org19122da">Super App Example 2: Referral Link App</h4>
+<blockquote >
+<p>
+Marketer gets commission paid the moment referral link is used.
+</p>
+</blockquote>
+
+
+<div class="figure">
+<p><img src="referral-link-app.png" alt="referral-link-app.png" />
+</p>
+</div>
+</section>
+</section>
+<section>
+<section id="slide-org87f12e0" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org87f12e0">What Are the Problems?</h2>
+<div class="outline-text-2" id="text-org87f12e0">
+</div>
+</section>
+<section id="slide-orge074c6d" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orge074c6d">Callbacks Are Scary:</h3>
+<ul>
+<li>Callbacks <i>can (but not necessarily)</i> introduce re-entrance issue,</li>
+<li>in additional to the bad design of breaking change of <code>ERC-777.transfer</code>,</li>
+<li>the list of EVM related exploits are wrought with re-entrance issues.</li>
+
+</ul>
+</section>
+<section id="slide-org9f4bfb6" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org9f4bfb6">Solutions to Callback Problems:</h3>
+<ul>
+<li>Avoidance (not really a solution).</li>
+<li>Idiomatic programming patterns:
+<ul>
+<li>Checks-effects-interactions.</li>
+<li>Mutex/Re-entrance lock.</li>
+
+</ul></li>
+<li>Use different account model (e.g. EUTXO), which curbs the bad habit of introducing side effects in callbacks without
+easy way of reasoning the effects.</li>
+
+</ul>
+</section>
+<section id="slide-org7260425" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org7260425">Agreement Exit Guarantee</h3>
+<blockquote >
+<p>
+Stream sender must always be able to close the stream.
+</p>
+</blockquote>
+
+<p>
+<b>Problem</b>: <i>agreement deleted</i> event hook can fail or enter a dead-loop.
+</p>
+
+<p>
+<b>App Jail System</b>
+</p>
+<ul>
+<li>Triggers in a <i>agreement deleted</i> event hook:
+<ul>
+<li>reverts,</li>
+<li>out of <i>callback gas budget</i>,</li>
+<li>etc.</li>
+
+</ul></li>
+<li>Rationale: If an app can fail once, it's like can fail again</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-org346cd7a" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org346cd7a">Slow Down. What is Composability?</h2>
+<div class="outline-text-2" id="text-org346cd7a">
+</div>
+</section>
+<section id="slide-org83c14b6" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org83c14b6">What Do Some Web3 People Have to Say</h3>
+<ul>
+<li><a href="https://multicoin.capital/2022/02/16/composable-web3-compute/">https://multicoin.capital/2022/02/16/composable-web3-compute/</a></li>
+<li><a href="https://future.com/how-composability-unlocks-crypto-and-everything-else/">https://future.com/how-composability-unlocks-crypto-and-everything-else/</a></li>
+<li><a href="https://blog.aragon.org/what-is-composality/">https://blog.aragon.org/what-is-composality/</a></li>
+<li><a href="https://thenewstack.io/ceramics-web3-composability-resurrects-web-2-0-mashups/">https://thenewstack.io/ceramics-web3-composability-resurrects-web-2-0-mashups/</a></li>
+
+</ul>
+</section>
+<section id="slide-orgf86a3bb" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgf86a3bb">Conceptual Interoperability Model</h3>
+
+<div class="figure">
+<p><img src="The-Levels-of-Conceptual-Interoperability-Model.png" alt="The-Levels-of-Conceptual-Interoperability-Model.png" />
+</p>
+</div>
+</section>
+<section id="slide-org2e205db" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org2e205db">Integratability (L1 Technical, L2 Syntactic)</h3>
+<ul>
+<li>EVM opcodes for interacting with contract codes:
+<ul>
+<li><code>staticcall</code> - readonly/view calls, getter, query, etc.</li>
+<li><code>delegatecall</code> (deprecating <code>callcode</code>) - let other code manage caller's storage, proxy contract</li>
+<li><code>call</code> - internal transaction.</li>
+
+</ul></li>
+<li>EVM transaction supports roll-backs.</li>
+
+</ul>
+</section>
+<section id="slide-org965e9d4" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org965e9d4">Interoperability (L3 Semantic, L4 Pragmatic)</h3>
+<ul>
+<li>Solidity ABI Contract Specification.</li>
+<li>⚠ ATTN! Non-Solidity Contract ABI interaction with contract code is always possible.
+<ul>
+<li>Exploit of Solidty Contract ABI decoder bug.</li>
+<li>Under the radar transactions.</li>
+
+</ul></li>
+
+</ul>
+</section>
+<section id="slide-orga0957e2" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orga0957e2">Composability (L5 Dynamic, L6 Conceptual)</h3>
+<ul>
+<li>Modular:
+<ul>
+<li>Distribute your concepts through open-sourced solidity interface files.</li>
+
+</ul></li>
+<li>Autonomous:
+<ul>
+<li>Permission-less.</li>
+
+</ul></li>
+<li>Discoverable:
+<ul>
+<li>Provide example codes helping others to integrate.</li>
+<li>Self-documented contracts? (Example in other domains: WSDL)</li>
+
+</ul></li>
+
+</ul>
+</section>
+<section id="slide-org6ed528e" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org6ed528e">Composability Patterns &amp; Examples:</h3>
+<div class="outline-text-3" id="text-org6ed528e">
+</div>
+</section>
+<section id="slide-org7d95ae3" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org7d95ae3">Plugins</h4>
+<ul>
+<li>rDAI strategy (Using Compound Finance)</li>
+<li>Yearn Vaults</li>
+<li>Superfluid Agreements</li>
+
+</ul>
+</section>
+<section id="slide-org6e5bece" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org6e5bece">Transactional Systems</h4>
+<ul>
+<li>Flash Loans
+<ul>
+<li>Borrow -&gt; Attempt arbitrage -&gt; Revert if not profitable</li>
+
+</ul></li>
+<li>Any Super Apps
+<ul>
+<li>Revert</li>
+
+</ul></li>
+
+</ul>
+</section>
+<section id="slide-orgb6ac0f9" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgb6ac0f9">Conceptual Systems, Beyond Single Transaction or Single Agent:</h4>
+<ul>
+<li>Automated Market Makers (AMMs)</li>
+<li>Certain Super App: DCA, Stream Swap, Transferable Cash Flow etc.</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-orgd3ac7a0" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgd3ac7a0">Different Control Flows</h2>
+<div class="outline-text-2" id="text-orgd3ac7a0">
+</div>
+</section>
+<section id="slide-org38d64d5" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org38d64d5">Actual Control Flow</h3>
+
+<div class="figure">
+<p><img src="actual-control-flow.png" alt="actual-control-flow.png" />
+</p>
+</div>
+</section>
+<section id="slide-org61e370f" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org61e370f">Functional Agreement and Token Centric Control Flow</h3>
+<div class="outline-text-3" id="text-org61e370f">
+</div>
+</section>
+<section id="slide-orgd3cabad" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgd3cabad">Advantages</h4>
+<ul>
+<li>Token becomes what Alice interacts first:</li>
+<li>More natural API:
+<ul>
+<li><code>token.transfer</code></li>
+<li><code>token.createFlow/updateFlow/deleteFlow</code></li>
+<li><code>token.createIndex/distributeToIndex/updateIndexFlow/subcribeToIndex</code></li>
+
+</ul></li>
+<li>Functional composition, restraining side effects</li>
+
+</ul>
+</section>
+<section id="slide-org0bd4c7c" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org0bd4c7c">How It Looks Like</h4>
+
+<div class="figure">
+<p><img src="independent-composer.png" alt="independent-composer.png" />
+</p>
+</div>
+</section>
+</section>
+<section>
+<section id="slide-org0397ba9" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org0397ba9">Conclusion</h2>
+<ul>
+<li>Composability is powerful, and worth the efforts.</li>
+<li>Composability is not a new problem, we should draw insights and lessons from the past.</li>
+<li>There is more than one way to achieve composability.</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-org610dfaa" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org610dfaa">Thank You</h2>
+<ul>
+<li>Join Superfluid: <a href="http://jobs.superfluid.finance/">http://jobs.superfluid.finance/</a></li>
+<li>Check our bug bounty: <a href="https://bugs.immunefi.com/">https://bugs.immunefi.com/</a></li>
+<li>Start hacking Superlfuid money: <a href="https://github.com/superfluid-finance/protocol-monorepo/">https://github.com/superfluid-finance/protocol-monorepo/</a></li>
+<li>Presentation source code (org-mode + org-reveal):
+<a href="https://github.com/superfluid-finance/protocol-monorepo/wiki/Presentation:Composability-Extremists">https://github.com/superfluid-finance/protocol-monorepo/wiki/Presentation:Composability-Extremists</a></li>
+
+</ul>
+</section>
+</section>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reveal.js"></script>
+
+<script>
+// Full list of configuration options available here:
+// https://github.com/hakimel/reveal.js#configuration
+Reveal.initialize({
+
+// Optional libraries used to extend on reveal.js
+dependencies: [
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/markdown/marked.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/markdown/markdown.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; } }]
+
+});
+
+</script>
+</body>
+</html>
