@@ -116,6 +116,7 @@ Bob <-- Index: Receives WBTC
 #+end_src
 
 #+RESULTS:
+
 [[Presentation-compoextreme/DCA.png]]
 
 *** Super App Example 2: Referral Link App
@@ -146,6 +147,7 @@ App -up-> Merchant: 90% money
 #+end_src
 
 #+RESULTS:
+
 [[Presentation-compoextreme/referral-link-app.png]]
 * What Are the Problems?
 ** Callbacks Are Scary:
@@ -249,6 +251,7 @@ return
 #+end_src
 
 #+RESULTS:
+
 [[Presentation-compoextreme/actual-control-flow.png]]
 ** Functional Agreement and Token Centric Control Flow
 *** Advantages
@@ -292,6 +295,7 @@ return
 #+end_src
 
 #+RESULTS:
+
 [[Presentation-compoextreme/independent-composer.png]]
 * Conclusion
 - Composability is powerful, and worth the efforts.
