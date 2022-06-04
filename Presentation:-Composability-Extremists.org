@@ -115,7 +115,7 @@ Bob -down-> DCA: Stream USDC
 Bob <-- Index: Receives WBTC
 #+end_src
 
-#+RESULTS:
+/RESULTS:/
 
 [[Presentation-compoextreme/DCA.png]]
 
@@ -146,7 +146,7 @@ App -up-> Marketer: 10% referral fee in streams
 App -up-> Merchant: 90% money
 #+end_src
 
-#+RESULTS:
+/RESULTS:/
 
 [[Presentation-compoextreme/referral-link-app.png]]
 * What Are the Problems?
@@ -250,7 +250,7 @@ Alice -> Host: callAgreement
 return
 #+end_src
 
-#+RESULTS:
+/RESULTS:/
 
 [[Presentation-compoextreme/actual-control-flow.png]]
 ** Functional Agreement and Token Centric Control Flow
@@ -294,7 +294,7 @@ Alice -> Token: createFlow
 return
 #+end_src
 
-#+RESULTS:
+/RESULTS:/
 
 [[Presentation-compoextreme/independent-composer.png]]
 * Conclusion
