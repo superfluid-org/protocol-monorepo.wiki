@@ -1,5 +1,6 @@
 #+Title: Composability Extreminists: Callback or No-Callbacks?
-#+Author: Miao, ZhiCheng (hellwolf)
+#+Subtitle: ETHPrague 2022-06-10
+#+Author: Miao, ZhiCheng (hellwolf) / Superfluid
 #+Email: miao@superfluid.finance
 #+OPTIONS: num:nil toc:nil timestamp:nil
 #+REVEAL_THEME: night
@@ -306,4 +307,4 @@ return
 - Check our bug bounty: https://bugs.immunefi.com/
 - Start hacking Superlfuid money: https://github.com/superfluid-finance/protocol-monorepo/
 - Presentation source code (org-mode + org-reveal):
-  https://github.com/superfluid-finance/protocol-monorepo/wiki/Presentation:Composability-Extremists
+  [[https://github.com/superfluid-finance/protocol-monorepo/wiki/Presentation:-Composability-Extremists]]
