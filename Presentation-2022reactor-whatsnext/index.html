@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>What's Next to Superfluid Protocol</title>
+<meta name="author" content="Miao, ZhiCheng (hellwolf)"/>
+<meta name="description" content=""/>
+<meta name="keywords" content=""/>
+<style type="text/css">
+.underline { text-decoration: underline; }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reveal.css"/>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/theme/night.css" id="theme"/>
+
+<link rel="stylesheet" href="../css/sf-slide-dark2022.css"/>
+
+<!-- If the query includes 'print-pdf', include the PDF print sheet -->
+<script>
+    if( window.location.search.match( /print-pdf/gi ) ) {
+        var link = document.createElement( 'link' );
+        link.rel = 'stylesheet';
+        link.type = 'text/css';
+        link.href = 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/css/print/pdf.css';
+        document.getElementsByTagName( 'head' )[0].appendChild( link );
+    }
+</script>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+<section id="sec-title-slide" data-background="../images/sf-slide-dark2022-bg1.png"><h1 class="title">What's Next to Superfluid Protocol</h1><p class="subtitle">An Update at the Superfluid Reactor Summit 2022</p>
+<h2 class="author">Miao, ZhiCheng (hellwolf)</h2><h2 class="date">2022-05-20</h2>
+</section>
+
+<section>
+<section id="slide-org6be64f0" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org6be64f0"><b>Superfluid in Rear View Mirror</b></h2>
+
+<div class="figure">
+<p><img src="pepe-rearview.png" alt="pepe-rearview.png" />
+</p>
+</div>
+</section>
+</section>
+<section>
+<section id="slide-org450aabc" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org450aabc">How It Was Started</h2>
+<div class="outline-text-2" id="text-org450aabc">
+</div>
+</section>
+<section id="slide-org0d5a0dd" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org0d5a0dd">Deployed to Polygon 441 days ago:</h3>
+
+<div class="figure">
+<p><img src="deployed-to-polygon.png" alt="deployed-to-polygon.png" width="60%" height="60%" />
+</p>
+</div>
+</section>
+<section id="slide-org6198eb5" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org6198eb5">Had Two Packages for Builders</h3>
+
+<div class="figure">
+<p><img src="github-packages-before.png" alt="github-packages-before.png" />
+</p>
+</div>
+</section>
+<section id="slide-org4334e2e" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org4334e2e">Deployed to Two Networks</h3>
+<ul>
+<li>Matic (now Polygon)</li>
+<li>xDAI (now Gnosis Chain)</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-org7f4ed61" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org7f4ed61">How It Is Today</h2>
+<div class="outline-text-2" id="text-org7f4ed61">
+</div>
+</section>
+<section id="slide-orgd3528c1" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgd3528c1">Vibrant Development Activities in the Monorepo</h3>
+
+<div class="figure">
+<p><img src="github-forks-and-stars.png" alt="github-forks-and-stars.png" width="80%" />
+</p>
+</div>
+
+<div class="figure">
+<p><img src="github-commits.png" alt="github-commits.png" width="80%" />
+</p>
+</div>
+</section>
+<section id="slide-org7cf14fd" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org7cf14fd">Smart Contracts Project Evolving</h3>
+<ul>
+<li class="fragment appear">CFA: Access Control List.</li>
+<li class="fragment appear">Switched to hardhat for functional testing.</li>
+<li class="fragment appear">Integrated with foundry for additional fuzzing testing.</li>
+<li class="fragment appear">Introduced <span class="underline">hot-fuzz</span> as new test framework for Superfluid applications.</li>
+
+</ul>
+</section>
+<section id="slide-org7df28c4" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org7df28c4">More New &amp; Better Packages</h3>
+
+<div class="figure">
+<p><img src="monorepo-more-packages.png" alt="monorepo-more-packages.png" />
+</p>
+</div>
+</section>
+<section id="slide-org77a02fb" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org77a02fb">More Examples</h3>
+
+<div class="figure">
+<p><img src="more-examples.png" alt="more-examples.png" />
+</p>
+</div>
+</section>
+<section id="slide-org55e0fb7" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org55e0fb7">More Docs</h3>
+<p>
+<img src="docs-tree-1.png" alt="docs-tree-1.png" /> |
+<img src="docs-tree-2.png" alt="docs-tree-2.png" /> |
+<img src="docs-tree-3.png" alt="docs-tree-3.png" />
+</p>
+</section>
+<section id="slide-orgce05581" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgce05581">Continued Contributions from Community</h3>
+
+<div class="figure">
+<p><img src="github-contributors.png" alt="github-contributors.png" width="80%" />
+</p>
+</div>
+</section>
+<section id="slide-org530b59f" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org530b59f">Committed to Contributing Back to Community</h3>
+</section>
+<section id="slide-org7dcfe9f" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org7dcfe9f">Pull requests to truffle suite.</h4>
+</section>
+<section id="slide-orgebe3de5" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgebe3de5">Pull requests to truffle-plugin-verify.</h4>
+</section>
+<section id="slide-org2a2ddd2" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org2a2ddd2">Issue reports, and technical feedback to TheGraph.</h4>
+</section>
+<section id="slide-orgf453111" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgf453111">Pull request testing for Echidna.</h4>
+</section>
+<section id="slide-org14a131c" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org14a131c">We adhere to the <b>open collaboration and free &amp; open source philosophy</b>.</h4>
+</section>
+<section id="slide-orgea283d1" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgea283d1">Continued Usages from Builders</h3>
+<p width="80%">
+<img src="deps-github.png" alt="deps-github.png" width="80%" /> |
+</p>
+
+<div class="figure">
+<p><img src="deps-npmjs.png" alt="deps-npmjs.png" width="80%" />
+</p>
+</div>
+</section>
+<section id="slide-org812cf42" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org812cf42">Multi-Chains</h3>
+<p>
+<b>Live On</b>
+</p>
+
+
+<div class="figure">
+<p><img src="live-on-networks.png" alt="live-on-networks.png" />
+</p>
+</div>
+</section>
+<section id="slide-org3c774f0" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org3c774f0">Cumulative Flows</h3>
+
+<div class="figure">
+<p><img src="cumulative-flows.png" alt="cumulative-flows.png" width="80%" />
+</p>
+</div>
+
+</section>
+</section>
+<section>
+<section id="slide-orgc5a7880" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgc5a7880"><b>What's Coming Next to Superfluid</b></h2>
+
+<div class="figure">
+<p><img src="cool-pepe.png" alt="cool-pepe.png" />
+</p>
+</div>
+</section>
+</section>
+<section>
+<section id="slide-org466403d" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org466403d">More Networks</h2>
+<div class="outline-text-2" id="text-org466403d">
+</div>
+</section>
+<section id="slide-org81b99b7" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org81b99b7">Enabling Minimum Deposit</h3>
+<ul>
+<li class="fragment appear">For networks with high fee (Ethereum Mainnet, some L2s)</li>
+<li class="fragment appear">Make it "profitable" for sentinels closing micro streams</li>
+
+</ul>
+</section>
+<section id="slide-org968b812" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org968b812">More Community Engagements</h3>
+<ul>
+<li class="fragment appear">Framework Deployment Guide.</li>
+<li class="fragment appear">Easy Deployment of ERC20 Wrapper.</li>
+<li class="fragment appear">More Work on Custom Super Token Templates:
+<ul>
+<li>Pure super tokens,</li>
+<li>with custom features.</li>
+
+</ul></li>
+<li class="fragment appear">List super tokens on <a href="https://tokenlists.org/">https://tokenlists.org/</a></li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-orgb48c094" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgb48c094">Formalization</h2>
+<div class="outline-text-2" id="text-orgb48c094">
+</div>
+</section>
+<section id="slide-orgc8cb196" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgc8cb196">Yellow Paper</h3>
+<div class="outline-text-3" id="text-orgc8cb196">
+</div>
+</section>
+<section id="slide-orge164e6b" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orge164e6b">Citing Existing Papers</h4>
+<ul>
+<li class="fragment appear">Superfluid money extends existing ideas:
+<ul>
+<li><i>Buldas, Ahto, Märt Saarepera, Jamie Steiner, and Dirk Draheim. "A Unifying Theory of Electronic Money and Payment
+Systems." TechRxiv. Preprint 2021 (2021).</i></li>
+<li><i>EIP-1620 - Money Streaming</i>.</li>
+<li><i>EIP-2100 - Proposal for Streaming Token Standard</i>.</li>
+
+</ul></li>
+<li class="fragment appear">High standard of intellectual honesty:
+<ul>
+<li>Reusing existing terminologies.</li>
+<li>Trying to generalizing existing framework if possible.</li>
+<li>Not just stick a flag in it: your idea vs my idea.</li>
+
+</ul></li>
+<li class="fragment appear">Highlight the original idea and contribution from Superfluid Money.</li>
+
+</ul>
+</section>
+<section id="slide-org66f1538" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org66f1538">Embedded Specification Using Literate Haskell</h4>
+<div class="org-src-container">
+
+<pre  class="src src-haskell"   ><code trim><span style="color: #b4fa70;">data</span> <span style="color: #8cc4ff;">SuperfluidTypes</span> sft <span style="color: #fcaf3e;">=&gt;</span> <span style="color: #8cc4ff;">DFAAccountData</span> sft <span style="color: #fcaf3e;">=</span> <span style="color: #8cc4ff;">DFAAccountData</span>
+    { settledAt     <span style="color: #fcaf3e;">::</span> <span style="color: #8cc4ff;">SFT_TS</span> sft
+    , &#945;Val          <span style="color: #fcaf3e;">::</span> <span style="color: #8cc4ff;">SFT_FLOAT</span> sft
+    , &#949;Val          <span style="color: #fcaf3e;">::</span> <span style="color: #8cc4ff;">SFT_FLOAT</span> sft
+    , settledBuffer <span style="color: #fcaf3e;">::</span> <span style="color: #8cc4ff;">BBS.BufferLiquidity</span> (<span style="color: #8cc4ff;">SFT_LQ</span> sft)
+    }
+</code></pre>
+</div>
+<p>
+Benefits:
+</p>
+<ul>
+<li>Well-defined terminologies ≅ Well defined types.</li>
+<li>Rigor definitions ≅ Testable properties.</li>
+<li>The idea of Superfluid protocol as a Haskell program.</li>
+
+</ul>
+</section>
+<section id="slide-org2a38319" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org2a38319">Sound Platform For Research Topics</h4>
+<ul>
+<li class="fragment appear">Exotic Agreements: Decaying Flow, General Distribution, Step Flow&#x2026;</li>
+<li class="fragment appear">Solvency Models: Buffer Based Solvency, Time Sync Solvency, etc.</li>
+<li class="fragment appear">Money Units Models: Account/Token, EUTXO.</li>
+<li class="fragment appear">Composability Models: callback vs. state-syncing.</li>
+
+</ul>
+</section>
+<section id="slide-orge89300f" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orge89300f">Provide A Solid Reference for Additional Superfluid Money Implementations</h4>
+<p>
+🤔 What Can It Be? 🤔
+</p>
+<ul>
+<li class="fragment appear">EVM Superfluid V2?</li>
+<li class="fragment appear">A Non-EVM system?</li>
+<li class="fragment appear">A Superfluid-enabled Blockchain itself?</li>
+
+</ul>
+</section>
+<section id="slide-orgfa56809" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgfa56809">Protocol Validator</h3>
+<div class="outline-text-3" id="text-orgfa56809">
+</div>
+</section>
+<section id="slide-org4d78748" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org4d78748">Simulation Environment for New Ideas &amp; Concepts</h4>
+</section>
+<section id="slide-org8489254" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org8489254">New Functional Specification Testing Tool for Implementations</h4>
+
+<div class="figure">
+<p><img src="test-output-viz.png" alt="test-output-viz.png" width="60%" height="60%" />
+</p>
+</div>
+</section>
+</section>
+<section>
+<section id="slide-org6eaab7c" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org6eaab7c">Deep Refactoring</h2>
+<div class="outline-text-2" id="text-org6eaab7c">
+</div>
+</section>
+<section id="slide-org437a975" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org437a975">Functional Style Agreements</h3>
+<ul>
+<li class="fragment appear">Split pure code from side effects:
+<ul>
+<li>Reading protocol parameters from governance,</li>
+<li>EVM storage operations,</li>
+<li>Callbacks to super apps.</li>
+
+</ul></li>
+<li class="fragment appear">Easier for formal verification.</li>
+<li class="fragment appear">Make ways for more feature developments.</li>
+
+</ul>
+</section>
+<section id="slide-org984ebcf" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org984ebcf">Token Centric Interface</h3>
+</section>
+<section id="slide-org54a7f3f" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org54a7f3f">Phasing out the usages of <code>callAgreement</code>.</h4>
+</section>
+<section id="slide-org4732c81" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org4732c81"><code>token.createFlow</code>, <code>token.updateFlow</code>, <code>token.deleteFlow</code></h4>
+</section>
+<section id="slide-org27237e8" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org27237e8"><code>token.createIndex</code> (Multi-purpose Index)</h4>
+</section>
+<section id="slide-orgcc714d2" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgcc714d2"><code>token.subscribeToIndex</code>, <code>token.approveIndex</code> (IDA)</h4>
+</section>
+<section id="slide-org6b09e33" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org6b09e33"><code>token.distributeToIndex</code> (IDA)</h4>
+</section>
+<section id="slide-orgb5661e4" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgb5661e4"><code>token.updateDistributionFlowRateOfIndex</code> (GDA ?!)</h4>
+</section>
+<section id="slide-org6d6c697" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org6d6c697"><code>token.updateDecayingFlowRateOfIndex</code> (DFA ?!)</h4>
+</section>
+</section>
+<section>
+<section id="slide-orge6ad369" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orge6ad369">Complete The jigsaw Puzzle</h2>
+
+<div class="figure">
+<p><img src="jigsaw-puzzle.jpg" alt="jigsaw-puzzle.jpg" width="60%" height="60%" />
+</p>
+</div>
+</section>
+<section id="slide-org831da42" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org831da42">Superfluid Payment Modalities Matrix</h3>
+<div class="outline-text-3" id="text-org831da42">
+</div>
+</section>
+<section id="slide-org8db2894" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org8db2894">Payment Before Superfluid Money</h4>
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">&#xa0;</th>
+<th scope="col" class="org-left">1to1</th>
+<th scope="col" class="org-left">1toN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><b>Instant</b></td>
+<td class="org-left">e.g. ERC20</td>
+<td class="org-left">&#xa0;</td>
+</tr>
+
+<tr>
+<td class="org-left"><b>Streaming</b></td>
+<td class="org-left">&#xa0;</td>
+<td class="org-left">&#xa0;</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="slide-org3ec6875" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org3ec6875">Payment With Superfluid Money</h4>
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">&#xa0;</th>
+<th scope="col" class="org-left">1to1</th>
+<th scope="col" class="org-left">1toN</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left"><b>Instant</b></td>
+<td class="org-left">TBA (ERC20)</td>
+<td class="org-left">GDA with Instant Distribution ≡ <i>IDA</i></td>
+</tr>
+
+<tr>
+<td class="org-left"><b>Streaming</b></td>
+<td class="org-left">CFA/DFA</td>
+<td class="org-left">GDA with Constant/Decaying Flow ≡ <i>?!</i></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="slide-orgc3ef755" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgc3ef755">General Distribution Agreement</h3>
+<p>
+GDA = Multi-purpose Index with:
+</p>
+<ul>
+<li class="fragment appear">Instant Distribution</li>
+<li class="fragment appear">Constant Flow</li>
+<li class="fragment appear">Decaying Flow</li>
+<li class="fragment appear">&#x2026;</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-orgcf436b7" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgcf436b7">Beyond Core Protocol</h2>
+<div class="outline-text-2" id="text-orgcf436b7">
+</div>
+</section>
+<section id="slide-org63a9a76" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org63a9a76">Make Sentinel More Profitable</h3>
+<div class="outline-text-3" id="text-org63a9a76">
+</div>
+</section>
+<section id="slide-org3f01207" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org3f01207">More Than Solvency Protection From Hostile Actors</h4>
+</section>
+<section id="slide-orgdb148c7" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgdb148c7">Add "Civilian" Services</h4>
+
+<div class="figure">
+<p><img src="military-civilian-service.jpg" alt="military-civilian-service.jpg" width="60%" height="60%" />
+</p>
+</div>
+</section>
+<section id="slide-orgbcb5f01" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgbcb5f01">Closing Stream For You by An End Date</h4>
+</section>
+<section id="slide-org6f7496f" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org6f7496f">Wrap-Up More Underlying Token For You When Running Low</h4>
+</section>
+<section id="slide-org2066cfe" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org2066cfe">More Power To Subgraph</h3>
+<div class="outline-text-3" id="text-org2066cfe">
+</div>
+</section>
+<section id="slide-org6d5f03a" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org6d5f03a">Problem: Superfluid Distribution Index is Too Powerful!</h4>
+<ul>
+<li>A index can change balances of all its subscribers.</li>
+<li>A Subgraph indexer cannot scale as much in its current architecture.</li>
+
+</ul>
+</section>
+<section id="slide-orgb590aa7" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgb590aa7">Working with TheGraph Team to Find Solution to Tame It</h4>
+</section>
+<section id="slide-org6a3c138" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org6a3c138">More Features to SDKs (SDK-Core, SDK-Redux)</h3>
+</section>
+</section>
+<section>
+<section id="slide-org78c952f" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org78c952f">Be Part Of It</h2>
+<ul>
+<li class="fragment appear">Bi-weekly Protocol Public Forum, Wednesday 2:30 GMT. Join discord and ask for invitation.</li>
+<li class="fragment appear">Checkout bounties on <a href="https://github.com/superfluid-finance/protocol-monorepo/">https://github.com/superfluid-finance/protocol-monorepo/</a></li>
+<li class="fragment appear">Checkout bounty on <a href="https://immunefi.com/">https://immunefi.com/</a></li>
+<li class="fragment appear"><a href="http://jobs.superfluid.finance">http://jobs.superfluid.finance</a></li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-org7ee62a3" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org7ee62a3">Thank You</h2>
+<p>
+Let Us Change The Future Of Payment Systems.
+</p>
+
+<p>
+Slide Source Code: <a href="https://github.com/superfluid-finance/protocol-monorepo/wiki/Presentation-2022_05_20:-What-Is-Next-For-Superfluid-Protocol">https://github.com/superfluid-finance/protocol-monorepo/wiki/Presentation-2022_05_20:-What-Is-Next-For-Superfluid-Protocol</a>.</p>
+</section>
+</section>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reveal.js"></script>
+
+<script>
+// Full list of configuration options available here:
+// https://github.com/hakimel/reveal.js#configuration
+Reveal.initialize({
+
+// Optional libraries used to extend on reveal.js
+dependencies: [
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/markdown/marked.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/markdown/markdown.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; } }]
+
+});
+
+</script>
+</body>
+</html>

@@ -9,9 +9,10 @@
 #+REVEAL_TITLE_SLIDE_BACKGROUND: ../images/sf-slide-dark2022-bg1.png
 #+REVEAL_DEFAULT_SLIDE_BACKGROUND: ../images/sf-slide-dark2022-bg1.png
 
-# REVISIONS:
-# - Presented on: 2022-06-10 ETH Prague
-#   https://cfp.paralelnipolis.cz/ethprague-2022/talk/NUW9M3/
+#+begin_notes
+|       Date | Notes                                                                 |
+| 2022-06-10 | ETH Pragua, https://cfp.paralelnipolis.cz/ethprague-2022/talk/NUW9M3/ |
+#+end_notes
 
 * What We Have Got Today?
 ** ERC-777 Transaction Event Hooks
