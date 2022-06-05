@@ -10,10 +10,10 @@
 #+REVEAL_TITLE_SLIDE_BACKGROUND: ../images/sf-slide-dark2022-bg1.png
 #+REVEAL_DEFAULT_SLIDE_BACKGROUND: ../images/sf-slide-dark2022-bg1.png
 
-#+begin_notes
+#+begin_revisions
 |       Date | Notes                          |
 | 2022-05-20 | Superfluid Reactor Summit 2022 |
-#+end_notes
+#+end_revisions
 
 * *Superfluid in Rear View Mirror*
 [[file:pepe-rearview.png]]
