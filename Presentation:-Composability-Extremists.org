@@ -14,8 +14,10 @@
 #+REVEAL_DEFAULT_SLIDE_BACKGROUND: ../images/sf-slide-dark2022-bg1.png
 
 #+begin_center
-|       Date | Notes                                                                 |
-| 2022-06-10 | ETH Pragua, https://cfp.paralelnipolis.cz/ethprague-2022/talk/NUW9M3/ |
+/REVISIONS:/
+|       Date | Notes                                                              |
+| 2022-06-05 | Draft for [[https://cfp.paralelnipolis.cz/ethprague-2022/talk/NUW9M3/][ETHPrague Speech]]                                         |
+| 2022-06-08 | Added Super Agreement Forwarder Control Flow per Protocol Workshop |
 #+end_center
 
 * What We Have Got Today?
@@ -259,6 +261,56 @@ return
 /RESULTS:/
 
 [[Presentation-compoextreme/actual-control-flow.png]]
+** Super Agreement Forwarder
+- ~userData~ in overloaded functions, or single function with it default to "0x"
+  - overloaded function may give confusing error messages, unless we utilize user defined types for generic types
+    "bytes[]".
+- version management
+  - immutable forwarder.
+  - release new version of forwarders for upgrades.
+- functions:
+  - :CFA
+  - ~creatFlow~
+  - ~updateFlow~
+  - ~deleteFlow~
+  - ~setFlow~ / ~flow~ (user.flow)
+  - :IDA
+  - ~createIndex~
+  - ~updateSubscriptionUnit~
+  - ~approveSubscription~
+  - ~revokeSubscripion~
+  - ~distribute~
+  - ~claim~
+  - :FDA
+  - ~updateIndexFlow~
+
+#+begin_src plantuml :file super-agreement-forwarder.png
+title Super Agreement Forwarder
+skinparam backgroundColor #EEEBDC
+skinparam handwritten true
+skinparam defaultFontName Impact
+skinparam dpi 100
+
+autoactivate on
+actor Mario
+entity "Super Agreement\nForwarder" as SAF
+entity "Superfluid Host" as Host
+entity "CFA" as CFA
+entity Token
+
+Mario -> SAF: createFlow
+  SAF -> Host: forwardBatchCall [createFlow]
+    Host -> CFA: createFlow
+      CFA -> Token #red: update storages
+      return
+    return
+  return
+return
+#+end_src
+
+/RESULTS:/
+
+[[Presentation-compoextreme/super-agreement-forwarder.png]]
 ** Functional Agreement and Token Centric Control Flow
 *** Advantages
 - Token becomes what Alice interacts first:
@@ -273,7 +325,7 @@ title Token Centric Control Flow
 skinparam backgroundColor #EEEBDC
 skinparam handwritten true
 skinparam defaultFontName Impact
-skinparam dpi 80
+skinparam dpi 100
 
 autoactivate on
 actor Alice
@@ -293,11 +345,15 @@ Alice -> Token: createFlow
         note left: save additional\ntoken update instructions
         return
       return
-      Host -> Token #red: commit token update instructions
-      return
     end
+    Host -> Token #red: commit token update instructions
+    return
   return
 return
+#+end_src
+
+#+begin_src solidity
+host.agreements()["cfa"]["createFlow"]
 #+end_src
 
 /RESULTS:/

@@ -48,8 +48,13 @@
 </tr>
 
 <tr>
-<td class="org-right">2022-06-10</td>
-<td class="org-left">ETH Prague <a href="https://cfp.paralelnipolis.cz/ethprague-2022/talk/NUW9M3/">https://cfp.paralelnipolis.cz/ethprague-2022/talk/NUW9M3/</a></td>
+<td class="org-right">2022-06-05</td>
+<td class="org-left">Draft for <a href="https://cfp.paralelnipolis.cz/ethprague-2022/talk/NUW9M3/">ETHPrague Speech</a></td>
+</tr>
+
+<tr>
+<td class="org-right">2022-06-08</td>
+<td class="org-left">Added Super Agreement Forwarder Control Flow per Protocol Workshop</td>
 </tr>
 </tbody>
 </table>
@@ -57,18 +62,18 @@
 </aside>
 
 <section>
-<section id="slide-org210e730" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="org210e730">What We Have Got Today?</h2>
-<div class="outline-text-2" id="text-org210e730">
+<section id="slide-orgfc07518" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgfc07518">What We Have Got Today?</h2>
+<div class="outline-text-2" id="text-orgfc07518">
 </div>
 </section>
-<section id="slide-orga6c7bdb" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orga6c7bdb">ERC-777 Transaction Event Hooks</h3>
-<div class="outline-text-3" id="text-orga6c7bdb">
+<section id="slide-org77879b1" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org77879b1">ERC-777 Transaction Event Hooks</h3>
+<div class="outline-text-3" id="text-org77879b1">
 </div>
 </section>
-<section id="slide-orgf82ba64" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="orgf82ba64">Good Idea: single tx of <code>send+tokensReceived</code></h4>
+<section id="slide-org824fe0a" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org824fe0a">Good Idea: single tx of <code>send+tokensReceived</code></h4>
 <div class="org-src-container">
 
 <pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">tokensReceived</span>(
@@ -82,16 +87,16 @@
 </code></pre>
 </div>
 </section>
-<section id="slide-orgcd94d10" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="orgcd94d10">Bad Idea: Change the Semantics of <code>ERC20.transfer</code></h4>
+<section id="slide-org6af651f" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org6af651f">Bad Idea: Change the Semantics of <code>ERC20.transfer</code></h4>
 <ul>
 <li>First Uniswap V1 (~300k $ drained)</li>
 <li>Then lendf.me (defunct) (~24m $ drained)</li>
 
 </ul>
 </section>
-<section id="slide-org0f106b1" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org0f106b1">Reality: We Are Stuck With <code>approve/transferFrom</code></h4>
+<section id="slide-org9000aba" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org9000aba">Reality: We Are Stuck With <code>approve/transferFrom</code></h4>
 <div class="org-src-container">
 
 <pre  class="src src-solidity"   ><code trim>  <span style="color: #73d216;">// </span><span style="color: #73d216;">Two ransactions from the EOA</span>
@@ -107,8 +112,8 @@
 </code></pre>
 </div>
 </section>
-<section id="slide-org20b4320" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org20b4320">Super Token "Dialect"</h4>
+<section id="slide-org05db3ae" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org05db3ae">Super Token "Dialect"</h4>
 <ul>
 <li>Supports ERC-777 interface.</li>
 <li>But only invoking <code>tokensReceived</code> callback in <code>ERC777.send</code>.</li>
@@ -116,8 +121,8 @@
 
 </ul>
 </section>
-<section id="slide-orgcb99732" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orgcb99732">History of ERC-777</h3>
+<section id="slide-org70383bb" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org70383bb">History of ERC-777</h3>
 
 <div class="figure">
 <p><img src="erc777-history.png" alt="erc777-history.png" width="30%" height="30%" />
@@ -130,13 +135,13 @@ More details at
 (Kudos to Didi/@d10r)
 </p>
 </section>
-<section id="slide-orgc40e667" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orgc40e667">Super Token Agreement Life Cycle Events Hooks</h3>
-<div class="outline-text-3" id="text-orgc40e667">
+<section id="slide-orgc24cf49" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgc24cf49">Super Token Agreement Life Cycle Events Hooks</h3>
+<div class="outline-text-3" id="text-orgc24cf49">
 </div>
 </section>
-<section id="slide-org4087e25" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org4087e25">Superfluid Agreements</h4>
+<section id="slide-org2e22c01" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org2e22c01">Superfluid Agreements</h4>
 <ul>
 <li>Representing <b>ongoing</b> relationships between accounts.</li>
 <li><p>
@@ -166,8 +171,8 @@ Providing <b>real time balances</b> to related accounts.
 
 </ul>
 </section>
-<section id="slide-org9e1d0b5" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org9e1d0b5">CFA Life Cycle Events</h4>
+<section id="slide-org24300f5" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org24300f5">CFA Life Cycle Events</h4>
 <div class="org-src-container">
 
 <pre  class="src src-solidity"   ><code trim>    <span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">beforeAgreementCreated</span>;
@@ -179,8 +184,8 @@ Providing <b>real time balances</b> to related accounts.
 </code></pre>
 </div>
 </section>
-<section id="slide-org5ce82fd" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org5ce82fd">Become a Composability Extremist</h4>
+<section id="slide-orgfc7b760" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgfc7b760">Become a Composability Extremist</h4>
 <ul>
 <li>Super App, the contract that implemented the agreement life cycle hooks.</li>
 <li>It enables atomic/transactional composable agreements.</li>
@@ -188,8 +193,8 @@ Providing <b>real time balances</b> to related accounts.
 
 </ul>
 </section>
-<section id="slide-org1972e57" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org1972e57">Super App Example 1: DCA</h4>
+<section id="slide-org040a8fc" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org040a8fc">Super App Example 1: DCA</h4>
 <blockquote >
 <p>
 Many want to invest every day some USDC for BTC.
@@ -203,8 +208,8 @@ Many want to invest every day some USDC for BTC.
 </div>
 
 </section>
-<section id="slide-orgd9f92c8" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="orgd9f92c8">Super App Example 2: Referral Link App</h4>
+<section id="slide-org0689064" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org0689064">Super App Example 2: Referral Link App</h4>
 <blockquote >
 <p>
 Marketer gets commission paid the moment referral link is used.
@@ -219,13 +224,13 @@ Marketer gets commission paid the moment referral link is used.
 </section>
 </section>
 <section>
-<section id="slide-org989ece7" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="org989ece7">What Are the Problems?</h2>
-<div class="outline-text-2" id="text-org989ece7">
+<section id="slide-org5107d29" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org5107d29">What Are the Problems?</h2>
+<div class="outline-text-2" id="text-org5107d29">
 </div>
 </section>
-<section id="slide-org028ef3e" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org028ef3e">Callbacks Are Scary:</h3>
+<section id="slide-org17fb89c" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org17fb89c">Callbacks Are Scary:</h3>
 <ul>
 <li>Callbacks <i>can (but not necessarily)</i> introduce re-entrance issue,</li>
 <li>in additional to the bad design of breaking change of <code>ERC-777.transfer</code>,</li>
@@ -233,8 +238,8 @@ Marketer gets commission paid the moment referral link is used.
 
 </ul>
 </section>
-<section id="slide-org9d388f4" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org9d388f4">Solutions to Callback Problems:</h3>
+<section id="slide-orgd953ac9" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgd953ac9">Solutions to Callback Problems:</h3>
 <ul>
 <li>Avoidance (not really a solution).</li>
 <li>Idiomatic programming patterns:
@@ -248,8 +253,8 @@ easy way of reasoning the effects.</li>
 
 </ul>
 </section>
-<section id="slide-org53239b9" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org53239b9">Agreement Exit Guarantee</h3>
+<section id="slide-org85ba9dc" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org85ba9dc">Agreement Exit Guarantee</h3>
 <blockquote >
 <p>
 Stream sender must always be able to close the stream.
@@ -277,13 +282,13 @@ Stream sender must always be able to close the stream.
 </section>
 </section>
 <section>
-<section id="slide-org47e22bb" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="org47e22bb">Slow Down. What is Composability?</h2>
-<div class="outline-text-2" id="text-org47e22bb">
+<section id="slide-orgdb174a5" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgdb174a5">Slow Down. What is Composability?</h2>
+<div class="outline-text-2" id="text-orgdb174a5">
 </div>
 </section>
-<section id="slide-org43088cb" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org43088cb">What Do Some Web3 People Have to Say</h3>
+<section id="slide-org38433f1" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org38433f1">What Do Some Web3 People Have to Say</h3>
 <ul>
 <li><a href="https://multicoin.capital/2022/02/16/composable-web3-compute/">https://multicoin.capital/2022/02/16/composable-web3-compute/</a></li>
 <li><a href="https://future.com/how-composability-unlocks-crypto-and-everything-else/">https://future.com/how-composability-unlocks-crypto-and-everything-else/</a></li>
@@ -292,16 +297,16 @@ Stream sender must always be able to close the stream.
 
 </ul>
 </section>
-<section id="slide-orgb22e29f" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orgb22e29f">Conceptual Interoperability Model</h3>
+<section id="slide-org989a996" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org989a996">Conceptual Interoperability Model</h3>
 
 <div class="figure">
 <p><img src="The-Levels-of-Conceptual-Interoperability-Model.png" alt="The-Levels-of-Conceptual-Interoperability-Model.png" />
 </p>
 </div>
 </section>
-<section id="slide-orgb3600b9" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orgb3600b9">Integratability (L1 Technical, L2 Syntactic)</h3>
+<section id="slide-org4ed5e04" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org4ed5e04">Integratability (L1 Technical, L2 Syntactic)</h3>
 <ul>
 <li>EVM opcodes for interacting with contract codes:
 <ul>
@@ -314,8 +319,8 @@ Stream sender must always be able to close the stream.
 
 </ul>
 </section>
-<section id="slide-org4a562fa" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org4a562fa">Interoperability (L3 Semantic, L4 Pragmatic)</h3>
+<section id="slide-org97d8a2a" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org97d8a2a">Interoperability (L3 Semantic, L4 Pragmatic)</h3>
 <ul>
 <li>Solidity ABI Contract Specification.</li>
 <li>⚠ ATTN! Non-Solidity Contract ABI interaction with contract code is always possible.
@@ -327,8 +332,8 @@ Stream sender must always be able to close the stream.
 
 </ul>
 </section>
-<section id="slide-orgb6ffbd3" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orgb6ffbd3">Composability (L5 Dynamic, L6 Conceptual)</h3>
+<section id="slide-orga06b17b" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orga06b17b">Composability (L5 Dynamic, L6 Conceptual)</h3>
 <ul>
 <li>Modular:
 <ul>
@@ -349,13 +354,13 @@ Stream sender must always be able to close the stream.
 
 </ul>
 </section>
-<section id="slide-orge2965c0" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orge2965c0">Composability Patterns &amp; Examples:</h3>
-<div class="outline-text-3" id="text-orge2965c0">
+<section id="slide-org069ae2b" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org069ae2b">Composability Patterns &amp; Examples:</h3>
+<div class="outline-text-3" id="text-org069ae2b">
 </div>
 </section>
-<section id="slide-org8a987f6" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org8a987f6">Plugins</h4>
+<section id="slide-org746aa60" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org746aa60">Plugins</h4>
 <ul>
 <li>rDAI strategy (Using Compound Finance)</li>
 <li>Yearn Vaults</li>
@@ -363,8 +368,8 @@ Stream sender must always be able to close the stream.
 
 </ul>
 </section>
-<section id="slide-org214a7f1" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org214a7f1">Transactional Systems</h4>
+<section id="slide-orgaf6c0d3" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgaf6c0d3">Transactional Systems</h4>
 <ul>
 <li>Flash Loans
 <ul>
@@ -379,8 +384,8 @@ Stream sender must always be able to close the stream.
 
 </ul>
 </section>
-<section id="slide-orgac909f9" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="orgac909f9">Conceptual Systems, Beyond Single Transaction or Single Agent:</h4>
+<section id="slide-org525eee3" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org525eee3">Conceptual Systems, Beyond Single Transaction or Single Agent:</h4>
 <ul>
 <li>Automated Market Makers (AMMs)</li>
 <li>Certain Super App: DCA, Stream Swap, Transferable Cash Flow etc.</li>
@@ -389,26 +394,68 @@ Stream sender must always be able to close the stream.
 </section>
 </section>
 <section>
-<section id="slide-orgb8b1166" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="orgb8b1166">Different Control Flows</h2>
-<div class="outline-text-2" id="text-orgb8b1166">
+<section id="slide-orga35562d" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orga35562d">Different Control Flows</h2>
+<div class="outline-text-2" id="text-orga35562d">
 </div>
 </section>
-<section id="slide-org7b04c10" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org7b04c10">Actual Control Flow</h3>
+<section id="slide-org8bae5b6" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org8bae5b6">Actual Control Flow</h3>
 
 <div class="figure">
 <p><img src="actual-control-flow.png" alt="actual-control-flow.png" />
 </p>
 </div>
 </section>
-<section id="slide-org621fd64" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org621fd64">Functional Agreement and Token Centric Control Flow</h3>
-<div class="outline-text-3" id="text-org621fd64">
+<section id="slide-org02befa3" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org02befa3">Super Agreement Forwarder</h3>
+<ul>
+<li><code>userData</code> in overloaded functions, or single function with it default to "0x"
+<ul>
+<li>overloaded function may give confusing error messages, unless we utilize user defined types for generic types
+"bytes[]".</li>
+
+</ul></li>
+<li>version management
+<ul>
+<li>immutable forwarder.</li>
+<li>release new version of forwarders for upgrades.</li>
+
+</ul></li>
+<li>functions:
+<ul>
+<li>:CFA</li>
+<li><code>creatFlow</code></li>
+<li><code>updateFlow</code></li>
+<li><code>deleteFlow</code></li>
+<li><code>setFlow</code> / <code>flow</code> (user.flow)</li>
+<li>:IDA</li>
+<li><code>createIndex</code></li>
+<li><code>updateSubscriptionUnit</code></li>
+<li><code>approveSubscription</code></li>
+<li><code>revokeSubscripion</code></li>
+<li><code>distribute</code></li>
+<li><code>claim</code></li>
+<li>:FDA</li>
+<li><code>updateIndexFlow</code></li>
+
+</ul></li>
+
+</ul>
+
+
+<div class="figure">
+<p><img src="super-agreement-forwarder.png" alt="super-agreement-forwarder.png" />
+</p>
 </div>
 </section>
-<section id="slide-org86594b2" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org86594b2">Advantages</h4>
+<section id="slide-orgf6d631b" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgf6d631b">Functional Agreement and Token Centric Control Flow</h3>
+<div class="outline-text-3" id="text-orgf6d631b">
+</div>
+</section>
+<section id="slide-org94cc48c" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org94cc48c">Advantages</h4>
 <ul>
 <li>Token becomes what Alice interacts first:</li>
 <li>More natural API:
@@ -422,18 +469,24 @@ Stream sender must always be able to close the stream.
 
 </ul>
 </section>
-<section id="slide-orgbca4b2e" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="orgbca4b2e">How It Looks Like</h4>
+<section id="slide-org436d604" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org436d604">How It Looks Like</h4>
 
 <div class="figure">
 <p><img src="independent-composer.png" alt="independent-composer.png" />
 </p>
 </div>
+
+<div class="org-src-container">
+
+<pre  class="src src-solidity"   ><code trim>host.agreements()[<span style="color: #e9b96e;">"cfa"</span>][<span style="color: #e9b96e;">"createFlow"</span>]
+</code></pre>
+</div>
 </section>
 </section>
 <section>
-<section id="slide-org40a94c0" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="org40a94c0">Conclusion</h2>
+<section id="slide-org9d626c0" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org9d626c0">Conclusion</h2>
 <ul>
 <li>Composability is powerful, and worth the efforts.</li>
 <li>Composability is not a new problem, we should draw insights and lessons from the past.</li>
@@ -443,8 +496,8 @@ Stream sender must always be able to close the stream.
 </section>
 </section>
 <section>
-<section id="slide-orgc433c57" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="orgc433c57">Thank You</h2>
+<section id="slide-org63e1ce0" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org63e1ce0">Thank You</h2>
 <ul>
 <li>Join Superfluid: <a href="http://jobs.superfluid.finance/">http://jobs.superfluid.finance/</a></li>
 <li>Check our bug bounty: <a href="https://bugs.immunefi.com/">https://bugs.immunefi.com/</a></li>
@@ -466,9 +519,6 @@ Reveal.initialize({
 
 // Optional libraries used to extend on reveal.js
 dependencies: [
- { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/markdown/marked.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
- { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/markdown/markdown.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
- { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
  { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; } }]
 
 });

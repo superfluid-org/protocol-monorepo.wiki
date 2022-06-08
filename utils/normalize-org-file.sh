@@ -16,7 +16,21 @@ EOF
     cat "$1" | \
         sed \
             -e "s|\[\[file:|[[$B|g" \
-            -e "s|^#+begin_revisions|#+begin_center|ig" \
-            -e "s|^#+end_revisions|#+end_center|ig" \
-            -e "s|^#+RESULTS:|/RESULTS:/\n|g"
+            -e "s|^#+begin_comments revisions|#+begin_center|ig" \
+            -e "s|^#+end_comments revisions|#+end_center|ig" \
+            -e "s|^#+RESULTS:|/RESULTS:/\n|g" | \
+        awk '
+{
+    if ($0 ~ /#\+begin_notes :revisions/) {
+        print "#+begin_center";
+        print "/REVISIONS:/";
+        inblock = 1;
+    } else if (inblock && $0 ~ /#\+end_notes/) {
+        inblock = 0;
+        print "#+end_center";
+    } else {
+        print $0;
+    }
+}
+'
 } > "$2"
