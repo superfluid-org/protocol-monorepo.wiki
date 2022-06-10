@@ -18,6 +18,7 @@
 |       Date | Notes                                                              |
 | 2022-06-05 | Draft for [[https://cfp.paralelnipolis.cz/ethprague-2022/talk/NUW9M3/][ETHPrague Speech]]                                         |
 | 2022-06-08 | Added Super Agreement Forwarder Control Flow per Protocol Workshop |
+| 2022-06-19 | Added Compatibility with Standard section                          |
 #+end_center
 
 * What We Have Got Today?
@@ -210,10 +211,17 @@ Stream sender must always be able to close the stream.
   - Provide example codes helping others to integrate.
   - Self-documented contracts? (Example in other domains: WSDL)
 ** Composability Patterns & Examples:
-*** Plugins
-- rDAI strategy (Using Compound Finance)
-- Yearn Vaults
-- Superfluid Agreements
+*** Compatibility with Standards
+- ERC-20 and its ecosystem (wallet, defi, block scanner, etc.)
+- ERC-777 and its lack of adoption.
+- EIP-2771: Secure Protocol for Native Meta Transactions.
+
+  /The Trusted Forwarder is responsible for calling the Recipient contract and MUST append the address of the Transaction
+  Signer (20 bytes of data) to the end of the call data./
+*** "Plugins"
+- rDAI strategy (using Compound Finance)
+- Yearn Vaults.
+- Superfluid Agreements.
 *** Transactional Systems
 - Flash Loans
   - Borrow -> Attempt arbitrage -> Revert if not profitable
@@ -261,7 +269,8 @@ return
 /RESULTS:/
 
 [[Presentation-compoextreme/actual-control-flow.png]]
-** Super Agreement Forwarder
+** Agreement Forwarder
+*** What it Is
 - ~userData~ in overloaded functions, or single function with it default to "0x"
   - overloaded function may give confusing error messages, unless we utilize user defined types for generic types
     "bytes[]".
@@ -283,7 +292,7 @@ return
   - ~claim~
   - :FDA
   - ~updateIndexFlow~
-
+*** How it looks like
 #+begin_src plantuml :file super-agreement-forwarder.png
 title Super Agreement Forwarder
 skinparam backgroundColor #EEEBDC
@@ -350,10 +359,6 @@ Alice -> Token: createFlow
     return
   return
 return
-#+end_src
-
-#+begin_src solidity
-host.agreements()["cfa"]["createFlow"]
 #+end_src
 
 /RESULTS:/
