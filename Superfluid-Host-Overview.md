@@ -31,7 +31,7 @@ A contracts may opt-in being a super app through the [[app registry|About App Re
 
 ## Call Proxies
 
-[[Call proxies|About Call Proxies]] is a technical to provide a transactional, secure and efficient heap-like shared memory data in EVM called [["stamped Ctx"|About Stamped Ctx]] for both agreements and [[super app actions|Super App Action]].
+[[Call proxies|About Call Proxies]] is a technical to provide a transactional, secure and efficient heap-like shared memory data in EVM called "stamped Ctx" for both agreements and [[super app actions|About App Action]].
 
 **** TO BE MOVED OLD NOTES ****
 
