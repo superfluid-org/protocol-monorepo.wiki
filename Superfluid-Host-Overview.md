@@ -3,8 +3,7 @@ Superfluid framework:
 
 ## Agreement System
 
-First of all agreements are whitelisted, since a [[super token|Super Token Overview]] trusts them to provide [[real-time
-balance|About Real-time Balance]] to their accounts.
+First of all agreements are whitelisted, since a [[super token|Super Token Overview]] trusts them to provide [[real-time balance|About Real-time Balance]] to their accounts.
 
 The [[agreement framework|About Agreement Framework|]] consists of functions in the host contract that can only be
 called by a whitelisted agreement to:
@@ -32,9 +31,7 @@ A contracts may opt-in being a super app through the [[app registry|About App Re
 
 ## Call Proxies
 
-[[Call proxies|About Call Proxies]] is a technical to provide a [[transactional, secure and efficient heap-like shared
-memory data in EVM called "stamped Ctx"|About Stamped Ctx]] for both agreements and [[super app actions|Super App
-Action]].
+[[Call proxies|About Call Proxies]] is a technical to provide a transactional, secure and efficient heap-like shared memory data in EVM called [["stamped Ctx"|About Stamped Ctx]] for both agreements and [[super app actions|Super App Action]].
 
 **** TO BE MOVED OLD NOTES ****
 
