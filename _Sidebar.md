@@ -13,8 +13,8 @@
   * [[Super Token Listing Guide]]
   * [[Super App White-listing Guide]]
 * Development Process
-  * [[Branch Policy]]
-* Protocol V1 Technical Notes
+  * [[Dev Process: Branch Policy]]
+* Protocol EVMv1 Technical Notes
   * [[Superfluid Host Overview]]
     * [[About Placeholder Ctx]]
     * [[About App Credit]]
@@ -28,3 +28,4 @@
     * [[About Buffer]]
   * Other Topics
 	* [[About Resolver]]
+	* [[About Contracts Verification]]
