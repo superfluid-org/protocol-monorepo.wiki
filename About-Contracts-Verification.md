@@ -54,6 +54,7 @@ Contracts verification is an important step for the deployment of EVMv1 smart co
 
 # Bugs & Future Works
 
+- create additional workflow for manual contracts verification (convenient for mainnet)
 - Arbitrum verificaiton of SuperToken logic contract.
 - [xdai blockscount code verification automation #319](https://github.com/superfluid-finance/protocol-monorepo/issues/319)
 - [Use proxy verification feature of truffle-plugin-verify #620](https://github.com/superfluid-finance/protocol-monorepo/issues/620)
