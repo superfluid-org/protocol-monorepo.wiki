@@ -7,3 +7,7 @@ There are different ways of having app registered:
 In a [[host contract|Superfluid Host Overview]] deployment where `APP_WHITE_LISTING_ENABLED` is set to true, you will need to provide an non-empty key, or have your app factory whitelisted by the governance.
 
 More example of how to use them can be found in https://docs.superfluid.finance/superfluid/developers/developer-guides/super-apps/super-app.
+
+Note on whitelisting:
+
+- It is enabled on mainnets, but we intend to remove it as soon as possible.
