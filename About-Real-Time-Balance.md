@@ -25,21 +25,7 @@
   - :Current Logic
   - Clipping is used to store 96 bits as 64 bits
     - CFA: round-up clipping for calculating flow buffer.
-- App Credit Logic:
-  - CFA
-    - It is called `appAllowanceBase`.
-	- App credit lending rule A: The same as the flow buffer.
-	- :Problem - 1:N flow forwarding
-	- when N > 1, app may not have enough app credit to create those flows
-	- :Possible fix 1:
-    - App credit lending rule B: each time app create a flow, minimum buffer could be borrowed form the user
-	  - Add on top of _app credit lending rule A_
-	  - As a "back-stop" to the _app credit lending rule A_
-	- :Possible fix 2:
-	- App created streams use round-down clipping for calculating flow buffer.
-	  - Math proof that, the rounded-up-clipped flow buffer can be used by N-split input flow with
-        rounded-down-clipped flow buffers.
-      - Need to solve the minimum buffer economic cost case.
+
 
 ### Scribbles
 
