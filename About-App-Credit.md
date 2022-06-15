@@ -36,14 +36,14 @@ stream sender.
 
 Due to buffer clipping rounding errors, when N > 1, app may not have enough app credit to create those flows.
 
-**Possible fix 1: Additional minimum buffer as app credit**
+**Rule CFA-2: Minimum buffer amount as additional app credit**
   - By default the minimum buffer is the minimum clipped buffer amount
   - Each time app create a flow, an additional minimum buffer could be borrowed form the user in addition to the **rule
     A**.
   - This way it ensures the app can always create a flow.
   - It abandons the objective that the app now could shoot itself in the foot even in a 1to1 flow forwarding case.
 
-**Possible fix 2: Change Rule CFA-1**
+~**Possible fix 2: Change Rule CFA-1**~
   - App created streams use round-down clipping for calculating flow buffer.
   - Need a Math proof that, the rounded-up-clipped flow buffer can be used by N-split input flow with
     rounded-down-clipped flow buffers.
