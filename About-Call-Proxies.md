@@ -1,4 +1,22 @@
-## Stamped Ctx
+# Stamped Ctx
+
+> Provide a transactional, secure and efficient heap-like shared memory data in EVM
+
+TODO
+
+Related: [EIP-1153: Transient storage opcodes](https://eips.ethereum.org/EIPS/eip-1153)
+
+# Duck-type Polymorphic Calling Convention
+
+- No polymorphic approach: always add new entry functions for new agreement in host contract.
+  - Pros: avoid duck tapes (hence type-safe)
+  - Cons: more boiler plate.
+- callAgreement: duck tape "polymorphic" solution.
+  - Pros: extremely flexible.
+  - Cons: type-unsafe, may have security implications when handling calldata.
+- Better approach, e.g. "spec-haskell" type class, define `AgreementOperation` instances.
+  - Pros: CORRECT WAY OF DOING THINGS.
+  - Cons: not supported by dumb languages.
 
 ## Scribbling Notes on Placeholder Ctx
 
