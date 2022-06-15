@@ -1,4 +1,4 @@
-Because of the [[buffer used in CFA][About Buffer]], a super app would need liquidity for creating streams. In a large
+Because of the [[buffer used in CFA|About Buffer]], a super app would need liquidity for creating streams. In a large
 volume super app, requiring up-front liquidity can limit the number of super app developers who may not have or want to
 fund the super app with own liquidity. Hence a system called _app credit_ is additionally provided in the super app
 framework.
