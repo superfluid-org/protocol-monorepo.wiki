@@ -68,4 +68,4 @@ The [sourcify](https://sourcify.dev/) project is dedicated to help make that the
 - Arbitrum verification of SuperToken logic contract.
 - [xdai blockscount code verification automation #319](https://github.com/superfluid-finance/protocol-monorepo/issues/319)
 - [Use proxy verification feature of truffle-plugin-verify #620](https://github.com/superfluid-finance/protocol-monorepo/issues/620)
-- Investigate of upgrading to hardhat and its plugin as new pipeline.
+- Investigate of upgrading to hardhat and its plugin as new pipeline. https://github.com/superfluid-finance/protocol-monorepo/issues/898
