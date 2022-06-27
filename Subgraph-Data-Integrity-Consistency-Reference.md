@@ -1,7 +1,7 @@
 ## Summary
 Below are the invariants we are validating in our Subgraph Data Integrity scripts.
 
-## Account Invariants
+## Account Integrity Tests
 
 * A.0: Balance data matching: `Real Time Balance (availableBalance + deposit + owedDeposit) === Subgraph Calculated Balance`
 * A.1: CFA on-chain data matching subgraph data
@@ -11,7 +11,7 @@ Below are the invariants we are validating in our Subgraph Data Integrity script
   * A.2.a: Index data matching => `{ exist, indexValue, totalUnitsApproved, totalUnitsPending }`
   * A.2.b: Subscription data matching => `{ exist, approved, units, pendingDistribution }`
 
-## Global Invariants
+## Global Integrity Tests
 
 * G.0: Total supply should match super token assets under management
   * AUM: `underlyingToken.balanceOf(superToken address)`
