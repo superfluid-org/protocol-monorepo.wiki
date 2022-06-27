@@ -5,10 +5,10 @@ Superfluid framework:
 
 First of all agreements are whitelisted, since a [[super token|Super Token Overview]] trusts them to provide [[real-time balance|About Real-time Balance]] to their accounts.
 
-The [[agreement framework|About Agreement Framework|]] consists of functions in the host contract that can only be
+The [[agreement framework|Agreement Overview|]] consists of functions in the host contract that can only be
 called by a whitelisted agreement to:
 
-- call the [[agreement callbacks|About Agreement Life Cycle]] of a [[super app|About Super App]],
+- call the [[agreement callbacks|About Agreement Life Cycle]] of a [[super app|Super App Overview]],
 
 - perform [[app credit|About App Credit]] accounting,
 
