@@ -1,4 +1,4 @@
-<centre> [Superfluid Protocol Wiki](Home) </centre>
+[Superfluid Protocol Wiki](Home)
 
 * [[Governance Overview]]
   * [[Governance Records]]
