@@ -1,7 +1,6 @@
 [Superfluid Protocol Wiki](Home)
 
-* Protocol Governance
-  * [[Governance Overview]]
+* [[Governance Overview]]
   * [[Governance Records]]
   * [[Governance Process: Contracts Upgrade]]
   * [[Governance Process: Update Parameters]]
@@ -21,14 +20,14 @@
     * [[About Super Token Factory]] (TODO)
     * [[About App Registry]]
     * [[About Call Proxies]] (WIP)
-  * [[About Agreement]] (TODO)
+  * [[Agreement Overview]] (TODO)
     * [[About Agreement Life Cycle]] (TODO)
   * [[Super Token Overview]] (TODO)
     * [[About Super Token Classification]]
     * [[About Real-time Balance]] (WIP)
     * [[About Custom Super Token]] (WIP)
     * [[About ERC-777]]
-  * [[About Super App]] (TODO)
+  * [[Super App Overview]] (TODO)
     * [[About App Credit]] (WIP)
     * [[About App Action]] (TODO)
     * [[About App Jail]] (TODO)
