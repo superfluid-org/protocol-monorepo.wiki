@@ -17,23 +17,23 @@
 * Protocol EVMv1 Technical Notes
   * [[Superfluid Protocol EVMv1 Overview]]
   * [[Superfluid Host Overview]]
-    * [[About Agreement Framework]]
-	* [[About Super Token Factory]]
-	* [[About App Registry]]
-    * [[About Call Proxies]]
-  * [[About Agreement]]
-    * [[About Agreement Life Cycle]]
-  * [[Super Token Overview]]
+    * [[About Agreement Framework]] (TODO)
+    * [[About Super Token Factory]] (TODO)
+    * [[About App Registry]]
+    * [[About Call Proxies]] (WIP)
+  * [[About Agreement]] (TODO)
+    * [[About Agreement Life Cycle]] (TODO)
+  * [[Super Token Overview]] (TODO)
     * [[About Super Token Classification]]
-    * [[About Real-time Balance]]
-    * [[About Custom Super Token]]
+    * [[About Real-time Balance]] (WIP)
+    * [[About Custom Super Token]] (WIP)
     * [[About ERC-777]]
-  * [[About Super App]]
-    * [[About App Credit]]
-    * [[About App Action]]
-	* [[About App Jail]]
+  * [[About Super App]] (TODO)
+    * [[About App Credit]] (WIP)
+    * [[About App Action]] (TODO)
+    * [[About App Jail]] (TODO)
   * [[CFA Overview]]
-    * [[About Buffer]]
+    * [[About Buffer]] (WIP)
     * [[About CFA ACL Feature]]
   * [[IDA Overview]]
   * Other Topics
