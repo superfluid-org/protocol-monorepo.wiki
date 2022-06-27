@@ -13,7 +13,7 @@
   * [[Super App White-listing Guide]]
 * Development Process
   * [[Dev Process: Branch Policy]]
-* Protocol EVMv1 Technical Notes
+* Protocol EVMv1 Technical Notes (WIP)
   * [[Superfluid Protocol EVMv1 Overview]]
   * [[Superfluid Host Overview]]
     * [[About Agreement Framework]] (TODO)
