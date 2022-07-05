@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>How to Test Your Super App</title>
+<meta name="author" content="Miao, ZhiCheng (hellwolf) / Superfluid"/>
+<meta name="description" content=""/>
+<meta name="keywords" content=""/>
+<style type="text/css">
+.underline { text-decoration: underline; }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reveal.css"/>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/theme/night.css" id="theme"/>
+
+<link rel="stylesheet" href="../css/sf-slide-dark2022.css"/>
+
+<!-- If the query includes 'print-pdf', include the PDF print sheet -->
+<script>
+    if( window.location.search.match( /print-pdf/gi ) ) {
+        var link = document.createElement( 'link' );
+        link.rel = 'stylesheet';
+        link.type = 'text/css';
+        link.href = 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/css/print/pdf.css';
+        document.getElementsByTagName( 'head' )[0].appendChild( link );
+    }
+</script>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+<section id="sec-title-slide" data-background="../images/sf-slide-dark2022-bg1.png"><h1 class="title">How to Test Your Super App</h1><p class="subtitle">Reactor Workshop 2022-07-05</p>
+<h2 class="author">Miao, ZhiCheng (hellwolf) / Superfluid</h2>
+</section>
+<aside class="notes">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-right" />
+
+<col  class="org-left" />
+</colgroup>
+<tbody>
+<tr>
+<td class="org-right">Date</td>
+<td class="org-left">Notes</td>
+</tr>
+
+<tr>
+<td class="org-right">2022-07-05</td>
+<td class="org-left">Reactor Workshop</td>
+</tr>
+</tbody>
+</table>
+
+</aside>
+
+<section>
+<section id="slide-org1a6f110" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org1a6f110">Testing Mindset</h2>
+<div class="outline-text-2" id="text-org1a6f110">
+</div>
+</section>
+<section id="slide-org7074298" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org7074298">Eat Your Vegetables</h3>
+<ul>
+<li>Having higher confidence of things you built is rewarding.</li>
+<li>Anchoring your confidence in objective metrics is convincing.</li>
+<li>LoC of your testsuite, and test coverage percentages are good metrics.</li>
+
+</ul>
+
+<div class="figure">
+<p><img src="EATVEGGIES.jpg" alt="EATVEGGIES.jpg" width="60%" height="60%" />
+</p>
+</div>
+</section>
+<section id="slide-orgab77293" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgab77293">Testing Is Productivity</h3>
+<div class="outline-text-3" id="text-orgab77293">
+</div>
+</section>
+<section id="slide-orgc07be5f" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgc07be5f">Testsuite is your spec</h4>
+<ul>
+<li>positive/happy cases</li>
+<li>negative cases (ownable/access control, bad inputs, etc.)</li>
+<li>non-functional cases (gas requirement e.g.)</li>
+
+</ul>
+</section>
+<section id="slide-org969869a" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org969869a">Let testsuite help you</h4>
+<ol>
+<li>Early detection regression by frequently testing your code.</li>
+<li>Don't let untested changes pile up.</li>
+<li>Try to create a test case for new bug discovered.</li>
+
+</ol>
+</section>
+<section id="slide-orgea11134" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgea11134">No dogma: TIMTOWTDI</h4>
+<ol>
+<li>Always have an end to end testsuite for your quick and dirty project.</li>
+<li>Use test coverage to guide you what needs to be tested more.</li>
+<li>If time allows, do these:
+<ul>
+<li>Unit tests are guided missiles.</li>
+<li>Fuzzing is carpet bombings.</li>
+
+</ul></li>
+
+</ol>
+</section>
+<section id="slide-org58fd99c" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org58fd99c">Security is Still About Testing</h3>
+<ul>
+<li>Consider security as non-functional requirements.</li>
+<li>Different types of these requirements use different tooling for testing.</li>
+
+</ul>
+
+</section>
+<section id="slide-orgb0da303" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgb0da303">External dependencies</h4>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Threat_model">Threat Modeling</a>.</li>
+<li>Keeping up with the news.</li>
+
+</ul>
+</section>
+<section id="slide-org3bc8e28" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org3bc8e28">Complex state machines</h4>
+<ul>
+<li>Use Echidna/<a href="https://github.com/superfluid-finance/protocol-monorepo/tree/dev/packages/hot-fuzz">hot-fuzz</a> to discover hidden sequences.</li>
+
+</ul>
+</section>
+<section id="slide-org5d7c90e" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org5d7c90e">Game theoratical/economics attacks</h4>
+<ul>
+<li>Agent modeling and simulation.</li>
+
+</ul>
+</section>
+<section id="slide-orgebd8376" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgebd8376">Language and Virtual Machine Specifics</h4>
+<ul>
+<li>Learn idomatic solidity programming styles: <a href="https://docs.openzeppelin.com/">https://docs.openzeppelin.com/</a></li>
+<li>EVM expert knowledge.</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-orgeb76a84" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgeb76a84">How Superfluid Protocol is Tested</h2>
+<div class="outline-text-2" id="text-orgeb76a84">
+</div>
+</section>
+<section id="slide-org2f9bd39" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org2f9bd39">Tooling (Demo)</h3>
+<div class="outline-text-3" id="text-org2f9bd39">
+</div>
+</section>
+<section id="slide-orgb66ac2b" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgb66ac2b">Truffle/Hardhat</h4>
+<ul>
+<li>Full coverage of functional requirements</li>
+<li>Development trick: test focus <code>it.only</code></li>
+<li>Examine <a href="https://codecov.io/gh/superfluid-finance/protocol-monorepo/tree/dev/packages/ethereum-contracts/contracts">code coverage</a></li>
+
+</ul>
+</section>
+<section id="slide-orge7c9eb5" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orge7c9eb5">Foundry1</h4>
+<ul>
+<li>Fuzzing for better unit testing</li>
+
+</ul>
+</section>
+<section id="slide-orgfc066f7" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgfc066f7">HotFuzz</h4>
+<ul>
+<li>Protocol-level invariances and randomized sequences</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-orgc83f38e" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgc83f38e">How Super App Can Be Tested</h2>
+<div class="outline-text-2" id="text-orgc83f38e">
+</div>
+</section>
+<section id="slide-org8433713" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org8433713">Truffle/Hardhat vs Foundry</h3>
+<ul>
+<li>Foundry Pros: faster feedback loop, native fuzzing support.</li>
+<li>Foundry Cons: no dapp-side code sharing, lacking mature test-tooling support.</li>
+<li>Truffle/Hardhat Pros: typescript/javascript lower learning curve, similar dapp-side code</li>
+<li>Truffle/Hardhat Cons: much slower, no native fuzzing support.</li>
+
+</ul>
+</section>
+<section id="slide-org899c2c3" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org899c2c3">Try hot-fuzz</h3>
+</section>
+<section id="slide-org8c4f020" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org8c4f020">Demo</h3>
+</section>
+</section>
+<section>
+<section id="slide-orgb5452a1" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgb5452a1">Further Readings</h2>
+<ul>
+<li><a href="https://github.com/crytic/awesome-ethereum-security">Awesome Ethereum Security</a></li>
+<li><a href="https://www.microsoft.com/en-us/securityengineering/sdl/threatmodeling">Microsoft Threat Modeling</a></li>
+<li><a href="https://www.researchgate.net/publication/220116660_Tutorial_on_agent-based_modelling_and_simulation">Tutorial on agent-based modelling and simulation</a></li>
+
+</ul>
+</section>
+</section>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reveal.js"></script>
+
+<script>
+// Full list of configuration options available here:
+// https://github.com/hakimel/reveal.js#configuration
+Reveal.initialize({
+
+// Optional libraries used to extend on reveal.js
+dependencies: [
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/markdown/marked.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/markdown/markdown.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; } }]
+
+});
+
+</script>
+</body>
+</html>

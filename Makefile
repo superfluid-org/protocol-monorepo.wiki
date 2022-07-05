@@ -1,6 +1,7 @@
 FILES = \
 	Presentation-2022_05_20\:-What-Is-Next-For-Superfluid-Protocol.org \
-    Presentation\:-Composability-Extremists.org \
+	Presentation\:-Composability-Extremists.org \
+	Presentation\:-How-To-Test-Your-Super-App.org \
 
 build: $(FILES)
 
@@ -12,4 +13,6 @@ clean:
 Presentation-2022_05_20\:-What-Is-Next-For-Superfluid-Protocol.org : Presentation-2022reactor-whatsnext/index.org
 	./utils/normalize-org-file.sh "$<" "$@"
 Presentation\:-Composability-Extremists.org : Presentation-compoextreme/index.org
+	./utils/normalize-org-file.sh "$<" "$@"
+Presentation\:-How-To-Test-Your-Super-App.org : Presentation-howtotestsuperapp/index.org
 	./utils/normalize-org-file.sh "$<" "$@"
