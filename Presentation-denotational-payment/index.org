@@ -1,0 +1,95 @@
+#+Title: Generalized Payment as Types
+#+Subtitle: A denotational semantics approach
+#+Author: Miao, ZhiCheng (hellwolf) / Co-founder & CTO of Superfluid Finance
+#+Email: miao@superfluid.finance
+#+OPTIONS: num:nil toc:nil timestamp:nil
+#+REVEAL_THEME: night
+#+REVEAL_TRANS: slide
+#+REVEAL_EXTRA_CSS: ../css/sf-slide-dark2022.css
+#+REVEAL_TITLE_SLIDE_BACKGROUND: ../images/sf-slide-dark2022-bg1.png
+#+REVEAL_DEFAULT_SLIDE_BACKGROUND: ../images/sf-slide-dark2022-bg1.png
+
+#+begin_notes :revisions
+|       Date | Notes                                 |
+| 2022-07-13 | First quick draft for guardtime visit |
+#+end_notes
+
+* Rethinking The Domain of Payment
+** Some Payment Requests
+- Bob wants to send €42 to Alice now.
+- Bob wants to send a constant flow of money at €420 per 30 days to Alice now.
+- Elon Musk wants to send a constant flow of money at €42B per 360 days to all its share holders with individual flow
+  rates proportional to their number of share units, from 20st April.
+- ECB wants to send €4.2T stimulus checks to all the EU legal residents over the rest of year in 4 installments.
+** Existing Systems
+- Financial Market Utilities (FMUs): Euroclear, TARGET2, CLS Bank, Fedwire, etc.[fn:fmus]
+- Public Blockchains: Bitcoin, Ethereum, etc.
+- Features:
+  - Support of instant payment: almost all, some with scalability issues, some with delays, etc.
+  - Support of streaming (flow of money): None, but may be simulated with micro payment if transaction cost is
+    practical.
+  - Support of transferring en mass (beyond 1 to 1): none?
+** An Ideal System
+- *FORMAL* Use denotational approach: translate the payment requests as closely as possible to a DSL (domain specific language).
+- *GREEN*  A system that interprets the DSL and performs the eventual operations with as little as possible energy consumption:
+  - Use micro payments to simulate flow of money? *NOT IDEAL*
+  - Send dividens payment one by one to all share holders? *NOT IDEAL*
+  - We need a native system support for these *new payment semantics*.
+* An Evolution of Theory for Money and its Distribution
+** Current Theory (buldas2021unifying)
+- U is the set of /monetary units./
+- ν : U → N is the /value function./
+- β : U → B is the /bearer function./
+[[file:buldas-money-distribution.png]]
+** Superfluid Contribution
+- ν needs an additional parameter η, known as the /context/.
+- η should be some value that's "shared" globally in nature.
+- For example, it could be /timestamp/.
+[[file:superfluid-money-distribution.png]]
+* Denotational Semantics
+** Payment Modalities
+- Modeled using primitives called agreements.
+- Two parties (say, A to B) agreements:
+*** Instant Transfer Agreement (ITA)
+- Semantic: Party A sends an X amount of money instantly to party B.
+*** Constant Flow Agreement (CFA)
+- Semantic: Party A sends a flow of money at a constant rate ~X~ to party B.
+- How does it work?
+  - A and B shares the same context "time", when time moves balances at the same rate but opposite
+    direction for both of them.
+  - Any part can have as many "agreements" on going as needed, its all in one single value: net flow rate for the
+    party. Very scalable.
+*** Decaying Flow Agreement (DFA)
+- Semantic: Party A sends a flow of money at a decaying rate ~Λ~ to party B with a distribution limit of ~X~.
+- It has a half-life time for its flow rate determined by ~Λ~.
+- Similar to CFA it is scalable, but only for each ~Λ~ value.
+** Bearer Abstraction
+- Parties of the agreement could consist of
+  - a single bearer (*UIDX: Universal Index*)
+  - or multiple bearers with proportional relations (*PDIDX: Proportional Distribution Index*)
+- ITA + UIDX  = Payment as how we all know it!
+- ITA + PDIDX = E.g. Dividend to share holders in one transaction.
+- CFA + UIDX  = One to one streaming payment in the most efficient way.
+- CFA + PDIDX = E.g. Elon musk sends a stream of dividends to all Tesla share holders.
+- ...
+* Implementations & Plans
+** Superfluid Protocol EVMv1 Implementation
+- Early Superfluid Protocol idea is implemented for EVM blockchains in Solidity language.
+- Not all the denotational semantics have been implemented.
+- Live in production: Polygon, Gnosis Chain, Optimism, Arbitrum, Avalanche, BSC.
+- Current stats: ~30K active addresses, ~$10M streamed a month
+** Haskell Specification for Superfluid Protocol
+- Work in progress, but ready to be presented at lambdadays 2022 at end of July.
+- Plan to fully support and prototype new denotational semantics for payment.
+- Plan to also work on financial contract combinators, inspired by Simon Peyton Jones' "Composing contracts"
+  paper[fn:peyton2000composing].
+** Alphabill??
+- It is a new scalability approach through new types of payment.
+- A flexible tool for CBDC to regulate money supply en mass?
+- Maybe a Superfluid payment semantic in one of its PARTITIONS?
+
+* Thank You!
+
+[fn:fmus] https://www.corporatetobank.com/resources/payment-clearing-and-settlement-systems/
+[fn:peyton2000composing] Peyton Jones, Simon, Jean-Marc Eber, and Julian Seward. "Composing contracts: an adventure in financial
+engineering (functional pearl)." ACM SIGPLAN Notices 35, no. 9 (2000): 280-292.

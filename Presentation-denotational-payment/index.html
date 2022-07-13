@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Generalized Payment as Types</title>
+<meta name="author" content="Miao, ZhiCheng (hellwolf) / Co-founder &amp; CTO of Superfluid Finance"/>
+<meta name="description" content=""/>
+<meta name="keywords" content=""/>
+<style type="text/css">
+.underline { text-decoration: underline; }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reveal.css"/>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/theme/night.css" id="theme"/>
+
+<link rel="stylesheet" href="../css/sf-slide-dark2022.css"/>
+
+<!-- If the query includes 'print-pdf', include the PDF print sheet -->
+<script>
+    if( window.location.search.match( /print-pdf/gi ) ) {
+        var link = document.createElement( 'link' );
+        link.rel = 'stylesheet';
+        link.type = 'text/css';
+        link.href = 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/css/print/pdf.css';
+        document.getElementsByTagName( 'head' )[0].appendChild( link );
+    }
+</script>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+<section id="sec-title-slide" data-background="../images/sf-slide-dark2022-bg1.png"><h1 class="title">Generalized Payment as Types</h1><p class="subtitle">A denotational semantics approach</p>
+<h2 class="author">Miao, ZhiCheng (hellwolf) / Co-founder &amp; CTO of Superfluid Finance</h2>
+</section>
+<aside class="notes">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-right" />
+
+<col  class="org-left" />
+</colgroup>
+<tbody>
+<tr>
+<td class="org-right">Date</td>
+<td class="org-left">Notes</td>
+</tr>
+
+<tr>
+<td class="org-right">2022-07-13</td>
+<td class="org-left">First quick draft for guardtime visit</td>
+</tr>
+</tbody>
+</table>
+
+</aside>
+
+<section>
+<section id="slide-orgf4580df" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgf4580df">Rethinking The Domain of Payment</h2>
+<div class="outline-text-2" id="text-orgf4580df">
+</div>
+</section>
+<section id="slide-orge7d0038" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orge7d0038">Some Payment Requests</h3>
+<ul>
+<li>Bob wants to send €42 to Alice now.</li>
+<li>Bob wants to send a constant flow of money at €420 per 30 days to Alice now.</li>
+<li>Elon Musk wants to send a constant flow of money at €42B per 360 days to all its share holders with individual flow
+rates proportional to their number of share units, from 20st April.</li>
+<li>ECB wants to send €4.2T stimulus checks to all the EU legal residents over the rest of year in 4 installments.</li>
+
+</ul>
+</section>
+<section id="slide-orgfba03fe" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgfba03fe">Existing Systems</h3>
+<ul>
+<li>Financial Market Utilities (FMUs): Euroclear, TARGET2, CLS Bank, Fedwire, etc.<sup><a id="fnr.1" class="footref" href="#fn.1">1</a></sup></li>
+<li>Public Blockchains: Bitcoin, Ethereum, etc.</li>
+<li>Features:
+<ul>
+<li>Support of instant payment: almost all, some with scalability issues, some with delays, etc.</li>
+<li>Support of streaming (flow of money): None, but may be simulated with micro payment if transaction cost is
+practical.</li>
+<li>Support of transferring en mass (beyond 1 to 1): none?</li>
+
+</ul></li>
+
+</ul>
+</section>
+<section id="slide-orgd6201b3" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgd6201b3">An Ideal System</h3>
+<ul>
+<li><b>FORMAL</b> Use denotational approach: translate the payment requests as closely as possible to a DSL (domain specific language).</li>
+<li><b>GREEN</b>  A system that interprets the DSL and performs the eventual operations with as little as possible energy consumption:
+<ul>
+<li>Use micro payments to simulate flow of money? <b>NOT IDEAL</b></li>
+<li>Send dividens payment one by one to all share holders? <b>NOT IDEAL</b></li>
+<li>We need a native system support for these <b>new payment semantics</b>.</li>
+
+</ul></li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-org03349b5" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org03349b5">An Evolution of Theory for Money and its Distribution</h2>
+<div class="outline-text-2" id="text-org03349b5">
+</div>
+</section>
+<section id="slide-org9f47841" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org9f47841">Current Theory (buldas2021unifying)</h3>
+<ul>
+<li>U is the set of <i>monetary units.</i></li>
+<li>ν : U → N is the <i>value function.</i></li>
+<li>β : U → B is the <i>bearer function.</i></li>
+
+</ul>
+
+<div class="figure">
+<p><img src="buldas-money-distribution.png" alt="buldas-money-distribution.png" />
+</p>
+</div>
+</section>
+<section id="slide-org9f55383" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org9f55383">Superfluid Contribution</h3>
+<ul>
+<li>ν needs an additional parameter η, known as the <i>context</i>.</li>
+<li>η should be some value that's "shared" globally in nature.</li>
+<li>For example, it could be <i>timestamp</i>.</li>
+
+</ul>
+
+<div class="figure">
+<p><img src="superfluid-money-distribution.png" alt="superfluid-money-distribution.png" />
+</p>
+</div>
+</section>
+</section>
+<section>
+<section id="slide-org2b86042" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org2b86042">Denotational Semantics</h2>
+<div class="outline-text-2" id="text-org2b86042">
+</div>
+</section>
+<section id="slide-org78d95e0" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org78d95e0">Payment Modalities</h3>
+<ul>
+<li>Modeled using primitives called agreements.</li>
+<li>Two parties (say, A to B) agreements:</li>
+
+</ul>
+</section>
+<section id="slide-orga4bc255" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orga4bc255">Instant Transfer Agreement (ITA)</h4>
+<ul>
+<li>Semantic: Party A sends an X amount of money instantly to party B.</li>
+
+</ul>
+</section>
+<section id="slide-org2947267" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org2947267">Constant Flow Agreement (CFA)</h4>
+<ul>
+<li>Semantic: Party A sends a flow of money at a constant rate <code>X</code> to party B.</li>
+<li>How does it work?
+<ul>
+<li>A and B shares the same context "time", when time moves balances at the same rate but opposite
+direction for both of them.</li>
+<li>Any part can have as many "agreements" on going as needed, its all in one single value: net flow rate for the
+party. Very scalable.</li>
+
+</ul></li>
+
+</ul>
+</section>
+<section id="slide-org15f7c4c" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org15f7c4c">Decaying Flow Agreement (DFA)</h4>
+<ul>
+<li>Semantic: Party A sends a flow of money at a decaying rate <code>Λ</code> to party B with a distribution limit of <code>X</code>.</li>
+<li>It has a half-life time for its flow rate determined by <code>Λ</code>.</li>
+<li>Similar to CFA it is scalable, but only for each <code>Λ</code> value.</li>
+
+</ul>
+</section>
+<section id="slide-orgd8b377a" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgd8b377a">Bearer Abstraction</h3>
+<ul>
+<li>Parties of the agreement could consist of
+<ul>
+<li>a single bearer (<b>UIDX: Universal Index</b>)</li>
+<li>or multiple bearers with proportional relations (<b>PDIDX: Proportional Distribution Index</b>)</li>
+
+</ul></li>
+<li>ITA + UIDX  = Payment as how we all know it!</li>
+<li>ITA + PDIDX = E.g. Dividend to share holders in one transaction.</li>
+<li>CFA + UIDX  = One to one streaming payment in the most efficient way.</li>
+<li>CFA + PDIDX = E.g. Elon musk sends a stream of dividends to all Tesla share holders.</li>
+<li>&#x2026;</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-org3061ae4" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org3061ae4">Implementations &amp; Plans</h2>
+<div class="outline-text-2" id="text-org3061ae4">
+</div>
+</section>
+<section id="slide-orgc4151cd" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgc4151cd">Superfluid Protocol EVMv1 Implementation</h3>
+<ul>
+<li>Early Superfluid Protocol idea is implemented for EVM blockchains in Solidity language.</li>
+<li>Not all the denotational semantics have been implemented.</li>
+<li>Live in production: Polygon, Gnosis Chain, Optimism, Arbitrum, Avalanche, BSC.</li>
+<li>Current stats: ~30K active addresses, ~$10M streamed a month</li>
+
+</ul>
+</section>
+<section id="slide-orged788ec" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orged788ec">Haskell Specification for Superfluid Protocol</h3>
+<ul>
+<li>Work in progress, but ready to be presented at lambdadays 2022 at end of July.</li>
+<li>Plan to fully support and prototype new denotational semantics for payment.</li>
+<li>Plan to also work on financial contract combinators, inspired by Simon Peyton Jones' "Composing contracts"
+paper<sup><a id="fnr.2" class="footref" href="#fn.2">2</a></sup>.</li>
+
+</ul>
+</section>
+<section id="slide-org9b4f3d7" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org9b4f3d7">Alphabill??</h3>
+<ul>
+<li>It is a new scalability approach through new types of payment.</li>
+<li>A flexible tool for CBDC to regulate money supply en mass?</li>
+<li>Maybe a Superfluid payment semantic in one of its PARTITIONS?</li>
+
+</ul>
+
+</section>
+</section>
+<section>
+<section id="slide-orgde33664" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgde33664">Thank You!</h2>
+</section>
+</section>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reveal.js"></script>
+
+<script>
+// Full list of configuration options available here:
+// https://github.com/hakimel/reveal.js#configuration
+Reveal.initialize({
+
+// Optional libraries used to extend on reveal.js
+dependencies: [
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/markdown/marked.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/markdown/markdown.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; } }]
+
+});
+
+</script>
+</body>
+</html>
