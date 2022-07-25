@@ -29,7 +29,7 @@
 <body>
 <div class="reveal">
 <div class="slides">
-<section id="sec-title-slide" data-background="../images/sf-slide-dark2022-bg1.png"><h1 class="title">Generalized Payment as Types</h1><p class="subtitle">A denotational semantics approach</p>
+<section id="sec-title-slide" data-background="../images/sf-slide-dark2022-bg1.png"><h1 class="title">Generalized Payment as Types</h1><p class="subtitle">A denotational semantics approach.</p>
 <h2 class="author">Miao, ZhiCheng (hellwolf) / Co-founder &amp; CTO of Superfluid Finance</h2>
 </section>
 <aside class="notes">
@@ -51,53 +51,34 @@
 <td class="org-right">2022-07-13</td>
 <td class="org-left">First quick draft for guardtime visit</td>
 </tr>
+
+<tr>
+<td class="org-right">2022-07-27</td>
+<td class="org-left">Re-drated for the lambda days 2022</td>
+</tr>
 </tbody>
 </table>
 
 </aside>
 
 <section>
-<section id="slide-orgf4580df" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="orgf4580df">Rethinking The Domain of Payment</h2>
-<div class="outline-text-2" id="text-orgf4580df">
-</div>
-</section>
-<section id="slide-orge7d0038" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orge7d0038">Some Payment Requests</h3>
+<section id="slide-org9adad83" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org9adad83">What You Will Hear About</h2>
 <ul>
-<li>Bob wants to send €42 to Alice now.</li>
-<li>Bob wants to send a constant flow of money at €420 per 30 days to Alice now.</li>
-<li>Elon Musk wants to send a constant flow of money at €42B per 360 days to all its share holders with individual flow
-rates proportional to their number of share units, from 20st April.</li>
-<li>ECB wants to send €4.2T stimulus checks to all the EU legal residents over the rest of year in 4 installments.</li>
-
-</ul>
-</section>
-<section id="slide-orgfba03fe" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orgfba03fe">Existing Systems</h3>
+<li class="fragment appear">A <b>new payment paradigm</b>,
 <ul>
-<li>Financial Market Utilities (FMUs): Euroclear, TARGET2, CLS Bank, Fedwire, etc.<sup><a id="fnr.1" class="footref" href="#fn.1">1</a></sup></li>
-<li>Public Blockchains: Bitcoin, Ethereum, etc.</li>
-<li>Features:
-<ul>
-<li>Support of instant payment: almost all, some with scalability issues, some with delays, etc.</li>
-<li>Support of streaming (flow of money): None, but may be simulated with micro payment if transaction cost is
-practical.</li>
-<li>Support of transferring en mass (beyond 1 to 1): none?</li>
+<li>where money can be <b>instantly</b> or <b>continuously</b> moved from <b>1-to-1</b> or <b>1-to-N en-mass</b>.</li>
 
 </ul></li>
+<li class="fragment appear">Writing <b>Haskell specification</b> for it,
+<ul>
+<li>A pure, strongly-typed, syntactically terse language best suited for creating new domain specific languages.</li>
+<li>Some may call it denotational semantics.</li>
 
-</ul>
-</section>
-<section id="slide-orgd6201b3" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orgd6201b3">An Ideal System</h3>
+</ul></li>
+<li class="fragment appear">A teaser, some new perspective on money,
 <ul>
-<li><b>FORMAL</b> Use denotational approach: translate the payment requests as closely as possible to a DSL (domain specific language).</li>
-<li><b>GREEN</b>  A system that interprets the DSL and performs the eventual operations with as little as possible energy consumption:
-<ul>
-<li>Use micro payments to simulate flow of money? <b>NOT IDEAL</b></li>
-<li>Send dividens payment one by one to all share holders? <b>NOT IDEAL</b></li>
-<li>We need a native system support for these <b>new payment semantics</b>.</li>
+<li>Let's search for some <span class="underline">categories related to money</span>.</li>
 
 </ul></li>
 
@@ -105,13 +86,126 @@ practical.</li>
 </section>
 </section>
 <section>
-<section id="slide-org03349b5" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="org03349b5">An Evolution of Theory for Money and its Distribution</h2>
-<div class="outline-text-2" id="text-org03349b5">
+<section id="slide-orgc32fd0f" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgc32fd0f">Rethinking The Domain of Payment</h2>
+<div class="outline-text-2" id="text-orgc32fd0f">
 </div>
 </section>
-<section id="slide-org9f47841" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org9f47841">Current Theory (buldas2021unifying)</h3>
+<section id="slide-org2b8acd3" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org2b8acd3">Some Payment Requests</h3>
+<div class="outline-text-3" id="text-org2b8acd3">
+</div>
+</section>
+<section id="slide-org938bab4" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org938bab4">Instant</h4>
+<p>
+Bob requests to send <span class="underline">€42 to Alice</span> <i>now</i>.
+</p>
+</section>
+<section id="slide-orgfa9577e" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgfa9577e">Streaming</h4>
+<p>
+Bob requests to send a <span class="underline">constant flow of money</span> at €420 per 30 day <span class="underline">to Alice</span> <i>now</i>.
+</p>
+</section>
+<section id="slide-org0c7051a" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org0c7051a">Instant en mass</h4>
+<p>
+Microsoft requests to send <span class="underline">$0.42 per share</span> to <span class="underline">all its share holders</span> <i>on the next ex-dividend date</i>.
+</p>
+</section>
+<section id="slide-orge5a1b38" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orge5a1b38">Streaming en mass</h4>
+<p>
+Elon Musk requests to send a <span class="underline">constant flow of money</span> at €4.2B per 360 days <span class="underline">to all its share holders</span> with individual flow
+rates <span class="underline">proportional</span> to their number of share units, <i>from 20st April</i>.
+</p>
+</section>
+<section id="slide-org5b44e83" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org5b44e83">Existing Systems</h3>
+<ul>
+<li>Financial Market Utilities (FMUs): SEPA, TARGET2, Fedwire, CHIPS, SWIFT, etc. <sup><a id="fnr.1" class="footref" href="#fn.1">1</a></sup></li>
+<li>Public Blockchains and their token standards: Bitcoin, Ethereum, Ethereum ERC-20 tokens, etc.</li>
+
+</ul>
+</section>
+<section id="slide-org24402d7" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org24402d7">Feature Comparison of Existing Systems</h3>
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">&#xa0;</th>
+<th scope="col" class="org-left">FMUs</th>
+<th scope="col" class="org-left">Public blockchain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">Instant</td>
+<td class="org-left">Yes, fast within the system, poor interoperability</td>
+<td class="org-left">Yes, with scalability issue</td>
+</tr>
+
+<tr>
+<td class="org-left">Streaming</td>
+<td class="org-left">Micro transactions</td>
+<td class="org-left">Micro transactions, but can be costly on some system</td>
+</tr>
+
+<tr>
+<td class="org-left">en mass</td>
+<td class="org-left">NOPE</td>
+<td class="org-left">Some system may have ad-hoc implementations.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="slide-orge3e8a94" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orge3e8a94">An Ideal System</h3>
+<ul>
+<li class="fragment roll-in"><b>FORMAL SPECIFICATION</b>
+<ul>
+<li>A foundation designed using denotational semantics approach (Conal Elliott).</li>
+<li>Built with compositionality in mind (Simon Peyton Jones/Microsoft research, "Composing contracts")</li>
+
+</ul></li>
+<li class="fragment roll-in"><b>EFFICIENT</b>
+<ul>
+<li>A system that interprets the DSL and performs the eventual operations with as little as possible information waste.
+<ul>
+<li>Use micro payments to simulate flow of money? <b>NOPE</b></li>
+<li>Send dividens payment one by one to all share holders? <b>NOPE</b></li>
+
+</ul></li>
+
+</ul></li>
+<li class="fragment roll-in">In conclusion, we need:
+<ul>
+<li>A system can translate payment requests written in an expressive and composable DSL (domain specific language).</li>
+<li>The system should natively support for these <b>new payment semantics</b>.</li>
+
+</ul></li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-orgd7afd38" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgd7afd38">An Evolution of Theory for Money and its Distribution</h2>
+<div class="outline-text-2" id="text-orgd7afd38">
+</div>
+</section>
+<section id="slide-org3ba87ba" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org3ba87ba">Current Theory (buldas2021unifying)</h3>
 <ul>
 <li>U is the set of <i>monetary units.</i></li>
 <li>ν : U → N is the <i>value function.</i></li>
@@ -124,8 +218,8 @@ practical.</li>
 </p>
 </div>
 </section>
-<section id="slide-org9f55383" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org9f55383">Superfluid Contribution</h3>
+<section id="slide-org774c741" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org774c741">Superfluid Contribution</h3>
 <ul>
 <li>ν needs an additional parameter η, known as the <i>context</i>.</li>
 <li>η should be some value that's "shared" globally in nature.</li>
@@ -140,28 +234,28 @@ practical.</li>
 </section>
 </section>
 <section>
-<section id="slide-org2b86042" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="org2b86042">Denotational Semantics</h2>
-<div class="outline-text-2" id="text-org2b86042">
+<section id="slide-org434437a" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org434437a">Denotational Semantics</h2>
+<div class="outline-text-2" id="text-org434437a">
 </div>
 </section>
-<section id="slide-org78d95e0" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org78d95e0">Payment Modalities</h3>
+<section id="slide-orgcce32a4" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgcce32a4">Payment Modalities</h3>
 <ul>
 <li>Modeled using primitives called agreements.</li>
 <li>Two parties (say, A to B) agreements:</li>
 
 </ul>
 </section>
-<section id="slide-orga4bc255" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="orga4bc255">Instant Transfer Agreement (ITA)</h4>
+<section id="slide-org4c2e348" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org4c2e348">Instant Transfer Agreement (ITA)</h4>
 <ul>
 <li>Semantic: Party A sends an X amount of money instantly to party B.</li>
 
 </ul>
 </section>
-<section id="slide-org2947267" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org2947267">Constant Flow Agreement (CFA)</h4>
+<section id="slide-org3660278" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org3660278">Constant Flow Agreement (CFA)</h4>
 <ul>
 <li>Semantic: Party A sends a flow of money at a constant rate <code>X</code> to party B.</li>
 <li>How does it work?
@@ -175,8 +269,8 @@ party. Very scalable.</li>
 
 </ul>
 </section>
-<section id="slide-org15f7c4c" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org15f7c4c">Decaying Flow Agreement (DFA)</h4>
+<section id="slide-orgb1ae6a7" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgb1ae6a7">Decaying Flow Agreement (DFA)</h4>
 <ul>
 <li>Semantic: Party A sends a flow of money at a decaying rate <code>Λ</code> to party B with a distribution limit of <code>X</code>.</li>
 <li>It has a half-life time for its flow rate determined by <code>Λ</code>.</li>
@@ -184,8 +278,8 @@ party. Very scalable.</li>
 
 </ul>
 </section>
-<section id="slide-orgd8b377a" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orgd8b377a">Bearer Abstraction</h3>
+<section id="slide-org6247c12" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org6247c12">Bearer Abstraction</h3>
 <ul>
 <li>Parties of the agreement could consist of
 <ul>
@@ -203,13 +297,13 @@ party. Very scalable.</li>
 </section>
 </section>
 <section>
-<section id="slide-org3061ae4" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="org3061ae4">Implementations &amp; Plans</h2>
-<div class="outline-text-2" id="text-org3061ae4">
+<section id="slide-org1c0bc94" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org1c0bc94">Implementations &amp; Plans</h2>
+<div class="outline-text-2" id="text-org1c0bc94">
 </div>
 </section>
-<section id="slide-orgc4151cd" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orgc4151cd">Superfluid Protocol EVMv1 Implementation</h3>
+<section id="slide-org61be4b9" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org61be4b9">Superfluid Protocol EVMv1 Implementation</h3>
 <ul>
 <li>Early Superfluid Protocol idea is implemented for EVM blockchains in Solidity language.</li>
 <li>Not all the denotational semantics have been implemented.</li>
@@ -218,8 +312,8 @@ party. Very scalable.</li>
 
 </ul>
 </section>
-<section id="slide-orged788ec" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orged788ec">Haskell Specification for Superfluid Protocol</h3>
+<section id="slide-orgc622e8e" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgc622e8e">Haskell Specification for Superfluid Protocol</h3>
 <ul>
 <li>Work in progress, but ready to be presented at lambdadays 2022 at end of July.</li>
 <li>Plan to fully support and prototype new denotational semantics for payment.</li>
@@ -228,8 +322,8 @@ paper<sup><a id="fnr.2" class="footref" href="#fn.2">2</a></sup>.</li>
 
 </ul>
 </section>
-<section id="slide-org9b4f3d7" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org9b4f3d7">Alphabill??</h3>
+<section id="slide-orgb1d45c0" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgb1d45c0">Alphabill??</h3>
 <ul>
 <li>It is a new scalability approach through new types of payment.</li>
 <li>A flexible tool for CBDC to regulate money supply en mass?</li>
@@ -240,8 +334,8 @@ paper<sup><a id="fnr.2" class="footref" href="#fn.2">2</a></sup>.</li>
 </section>
 </section>
 <section>
-<section id="slide-orgde33664" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="orgde33664">Thank You!</h2>
+<section id="slide-org0aa99c3" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org0aa99c3">Thank You!</h2>
 </section>
 </section>
 </div>
@@ -252,6 +346,7 @@ paper<sup><a id="fnr.2" class="footref" href="#fn.2">2</a></sup>.</li>
 // Full list of configuration options available here:
 // https://github.com/hakimel/reveal.js#configuration
 Reveal.initialize({
+transition: "page",
 
 // Optional libraries used to extend on reveal.js
 dependencies: [

@@ -1,55 +1,73 @@
-#+Title: Generalized Payment as Types
-#+Subtitle: A denotational semantics approach
-#+Author: Miao, ZhiCheng (hellwolf) / Co-founder & CTO of Superfluid Finance
-#+Email: miao@superfluid.finance
+#+TITLE:  Generalized Payment as Types
+#+SUBTITLE: A denotational semantics approach.
+#+AUTHOR: Miao, ZhiCheng (hellwolf) / Co-founder & CTO of Superfluid Finance
+#+EMAIL:  miao@superfluid.finance
 #+OPTIONS: num:nil toc:nil timestamp:nil
 #+REVEAL_THEME: night
-#+REVEAL_TRANS: slide
-#+REVEAL_EXTRA_CSS: ../css/sf-slide-dark2022.css
+#+REVEAL_INIT_OPTIONS: transition: "page"
 #+REVEAL_TITLE_SLIDE_BACKGROUND: ../images/sf-slide-dark2022-bg1.png
 #+REVEAL_DEFAULT_SLIDE_BACKGROUND: ../images/sf-slide-dark2022-bg1.png
+#+REVEAL_EXTRA_CSS: ../css/sf-slide-dark2022.css
 
 #+begin_notes :revisions
 |       Date | Notes                                 |
 | 2022-07-13 | First quick draft for guardtime visit |
+| 2022-07-27 | Re-drated for the lambda days 2022    |
 #+end_notes
 
+* What You Will Hear About
+#+ATTR_REVEAL: :frag (appear)
+- A *new payment paradigm*,
+  - where money can be *instantly* or *continuously* moved from *1-to-1* or *1-to-N en-mass*.
+- Writing a *Haskell specification* for it,
+  - A pure, strongly-typed, syntactically terse language best suited for creating new domain specific languages.
+  - Some may call it denotational semantics.
+- A teaser, some new perspective on money,
+  - Let's search for some _categories related to money_.
 * Rethinking The Domain of Payment
 ** Some Payment Requests
-- Bob wants to send €42 to Alice now.
-- Bob wants to send a constant flow of money at €420 per 30 days to Alice now.
-- Elon Musk wants to send a constant flow of money at €42B per 360 days to all its share holders with individual flow
-  rates proportional to their number of share units, from 20st April.
-- ECB wants to send €4.2T stimulus checks to all the EU legal residents over the rest of year in 4 installments.
+*** Instant
+Bob requests to send _€42 to Alice_ /now/.
+*** Streaming
+Bob requests to send a _constant flow of money_ at €420 per 30 day _to Alice_ /now/.
+*** Instant en mass
+Microsoft requests to send _$0.42 per share_ to _all its share holders_ /on the next ex-dividend date/.
+*** Streaming en mass
+Elon Musk requests to send a _constant flow of money_ at €4.2B per 360 days _to all its share holders_ with individual flow
+rates _proportional_ to their number of share units, /from 20st April/.
 ** Existing Systems
-- Financial Market Utilities (FMUs): Euroclear, TARGET2, CLS Bank, Fedwire, etc.[fn:fmus]
-- Public Blockchains: Bitcoin, Ethereum, etc.
-- Features:
-  - Support of instant payment: almost all, some with scalability issues, some with delays, etc.
-  - Support of streaming (flow of money): None, but may be simulated with micro payment if transaction cost is
-    practical.
-  - Support of transferring en mass (beyond 1 to 1): none?
+- Financial Market Utilities (FMUs): SEPA, TARGET2, Fedwire, CHIPS, SWIFT, etc. [fn:fmus]
+- Public Blockchains and their token standards: Bitcoin, Ethereum, Ethereum ERC-20 tokens, etc.
+** Feature Comparison of Existing Systems
+|           | FMUs                                               | Public blockchain                                    |
+|-----------+----------------------------------------------------+------------------------------------------------------|
+| Instant   | Yes, fast within the system, poor interoperability | Yes, with scalability issue                          |
+| Streaming | Micro transactions                                 | Micro transactions, but can be costly on some system |
+| en mass   | NOPE                                               | Some system may have ad-hoc implementations.         |
 ** An Ideal System
-- *FORMAL* Use denotational approach: translate the payment requests as closely as possible to a DSL (domain specific language).
-- *GREEN*  A system that interprets the DSL and performs the eventual operations with as little as possible energy consumption:
-  - Use micro payments to simulate flow of money? *NOT IDEAL*
-  - Send dividens payment one by one to all share holders? *NOT IDEAL*
-  - We need a native system support for these *new payment semantics*.
-* An Evolution of Theory for Money and its Distribution
-** Current Theory (buldas2021unifying)
-- U is the set of /monetary units./
-- ν : U → N is the /value function./
-- β : U → B is the /bearer function./
-[[file:buldas-money-distribution.png]]
-** Superfluid Contribution
-- ν needs an additional parameter η, known as the /context/.
-- η should be some value that's "shared" globally in nature.
-- For example, it could be /timestamp/.
-[[file:superfluid-money-distribution.png]]
-* Denotational Semantics
-** Payment Modalities
-- Modeled using primitives called agreements.
-- Two parties (say, A to B) agreements:
+#+ATTR_REVEAL: :frag (roll-in)
+- *FORMAL SPECIFICATION*
+  - A foundation designed using denotational semantics approach. (Conal Elliott/Lambda Jam 2015)
+  - Built with compositionality in mind. (Simon Peyton Jones/Microsoft research, "Composing contracts")
+- *EFFICIENT*
+  - A system that interprets the DSL and performs the eventual operations with as little as possible information waste.
+    - Use micro payments to simulate flow of money? *NOPE*
+    - Send dividens payment one by one to all share holders? *NOPE*
+    - They are all too noisy.
+** In Conclusion
+- A system can translate payment requests written in an expressive and composable DSL (domain specific language).
+- The system should natively support for these *new payment semantics*.
+* Denotational Payment Semantics
+** Money at Syntactic Level
+How money is represented in the system?
+*** Value
+*** Real Time Balance
+*** Monetary Unit
+** Money at Semantic Level
+How money should be moved in the system?
+*** Agreement Framework
+*** Agreement Monetary Unit Data
+*** Agreement Operations
 *** Instant Transfer Agreement (ITA)
 - Semantic: Party A sends an X amount of money instantly to party B.
 *** Constant Flow Agreement (CFA)
@@ -63,7 +81,7 @@
 - Semantic: Party A sends a flow of money at a decaying rate ~Λ~ to party B with a distribution limit of ~X~.
 - It has a half-life time for its flow rate determined by ~Λ~.
 - Similar to CFA it is scalable, but only for each ~Λ~ value.
-** Bearer Abstraction
+*** Bearer Abstraction
 - Parties of the agreement could consist of
   - a single bearer (*UIDX: Universal Index*)
   - or multiple bearers with proportional relations (*PDIDX: Proportional Distribution Index*)
@@ -72,6 +90,11 @@
 - CFA + UIDX  = One to one streaming payment in the most efficient way.
 - CFA + PDIDX = E.g. Elon musk sends a stream of dividends to all Tesla share holders.
 - ...
+** Money at Pragmatic Level
+- Adding compositionality and context to the system.
+** Money at Dynamic Level
+- Dynamic semantic can mean it has the "potential to update its context".
+- Let side effects make money useful!
 * Implementations & Plans
 ** Superfluid Protocol EVMv1 Implementation
 - Early Superfluid Protocol idea is implemented for EVM blockchains in Solidity language.
@@ -83,12 +106,22 @@
 - Plan to fully support and prototype new denotational semantics for payment.
 - Plan to also work on financial contract combinators, inspired by Simon Peyton Jones' "Composing contracts"
   paper[fn:peyton2000composing].
-** Alphabill??
-- It is a new scalability approach through new types of payment.
-- A flexible tool for CBDC to regulate money supply en mass?
-- Maybe a Superfluid payment semantic in one of its PARTITIONS?
-
-* Thank You!
+* Money and its Categories
+** Category of Money Distribution
+*** Current Theory (buldas2021unifying)
+- U is the set of /monetary units./
+- ν : U → N is the /value function./
+- β : U → B is the /bearer function./
+[[file:buldas-money-distribution.png]]
+*** Superfluid Contribution
+- ν needs an additional parameter η, known as the /context/.
+- η should be some value that's "shared" globally in nature.
+- For example, it could be /timestamp/.
+[[file:superfluid-money-distribution.png]]
+** Category of Accounting Domain
+** Category of Financial Contracts
+** Real Time Finance
+* Thank You for Your Attention!
 
 [fn:fmus] https://www.corporatetobank.com/resources/payment-clearing-and-settlement-systems/
 [fn:peyton2000composing] Peyton Jones, Simon, Jean-Marc Eber, and Julian Seward. "Composing contracts: an adventure in financial
