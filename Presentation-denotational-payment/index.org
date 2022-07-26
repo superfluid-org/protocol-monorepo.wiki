@@ -1,5 +1,5 @@
 #+TITLE:  Generalized Payment as Types
-#+SUBTITLE: A denotational semantics approach.
+#+SUBTITLE: A denotational approach.
 #+AUTHOR: Miao, ZhiCheng (hellwolf) / Co-founder & CTO of Superfluid Finance
 #+EMAIL:  miao@superfluid.finance
 #+OPTIONS: num:nil toc:nil timestamp:nil
@@ -49,8 +49,8 @@ rates _proportional_ to their number of share units, /from 20st April/.
 - *FORMAL SPECIFICATION*
   - A foundation designed using denotational semantics approach. (Conal Elliott/Lambda Jam 2015)
   - Built with compositionality in mind. (Simon Peyton Jones/Microsoft research, "Composing contracts")
-- *EFFICIE2NT*
-  - A system that interprets the DSL and performs the eventual operations with as little as possible information waste.
+- *EFFICIENT*
+  - A system that interprets the DSL and performs the operations with as little as possible information waste.
     - Use micro payments to simulate flow of money? *NOPE*
     - Send dividens payment one by one to all share holders? *NOPE*
     - They are all too noisy.
@@ -70,7 +70,7 @@ class (Integral v, Default v) => Value v
 - But there are no further "types" of value.
 - Let us call these values /unaccounted for/.
 *** Typed Values
-- We give value a tag, so that it can be /account for/ by sub systems.
+- We give value a tag, so that it can be /accounted for/ by sub systems.
 - We will see what are sub systems later...
 #+begin_src haskell
 -- | Typed value is an otherwise unaccounted value ~v~ with an associated ~vtag~.
@@ -190,6 +190,13 @@ class ( SuperfluidTypes sft
       ) => AgreementOperation ao sft | ao -> sft where
     -- ... for brevity, removed some type definitions here...
 
+    -- | ω function - apply agreement operation ~ao~ (hear: ω) onto the agreement
+    --   operation data ~aod~ to get a tuple of:
+    --
+    --   1. An updated ~aod'~.
+    --   2. A functorful delta of agreement monetary unit data ~aorΔ~, which then
+    --      can be monoid-appended to existing ~amud~. This is what can make an
+    --      agreement scalable.
     applyAgreementOperation
         :: amud ~ (AgreementMonetaryUnitDataInOperation ao)
         => ao                                   -- ao
@@ -333,21 +340,18 @@ Challenge: How to augment previously mentioned semantics with 1 to N proportiona
 - Lenses come to the rescue.
 - Indexes are where the actual lenses are provided.
 - A reminder, lenses for the ~ConstantFlow~:
-#+begin_src haskell
-class (Default amuLs, SuperfluidTypes sft)
-    => MonetaryUnitLenses amuLs sft | amuLs -> sft where
-    settledAt            :: Lens' amuLs (SFT_TS sft)
-    settledUntappedValue :: Lens' amuLs (UntappedValue (SFT_MVAL sft))
-    netFlowRate          :: Lens' amuLs (SFT_MVAL sft)
-#+end_src
-*** Universal Indexed Lenses
+*** Universally Indexed Lenses
 - Every monetary unit data has one and only one set of universal lenses.
 - As a result, combining ~ConstantFlow~ and universal indexed lenses gives you the 1to1 semantic agreements:
   - Instant Transfer Agreement (ITA)
   - Constant Flow Agreement (CFA)
   - Decaying Flow Agreement (DFA)
   - etc.
-- Example for CFA:
+*** Universal Index for Constant Flow
+Constant Flow Agreement.
+
+[[file:money-concepts-semantic-level-uidx.png]]
+
 #+begin_src haskell
 -- | Monetary unit lenses for the universal index.
 instance SuperfluidTypes sft => CFMUD.MonetaryUnitLenses (UniversalData sft) sft where
@@ -360,34 +364,182 @@ instance SuperfluidTypes sft => CFMUD.MonetaryUnitLenses (UniversalData sft) sft
 - Each distribution can have any number of subscribers.
 - Each subscriber owns a number of units in the distribution.
 - Subscribers can receive money distributions from the publisher proportionally per their number of units.
-- As a result, combining ~ConstantFlow~ and proportional distribution indexed lenses gives you the 1toN semantic
-  agreements:
-  - Instant Distribution Agreement (IDA)
-  - Constant Flow Distribution Agreement
-  - Decaying Flow Distribution Agreement
-  - etc.
-** Review: money moves in the systems through agreements
-[[file:money-concepts-semantic-level.png]]
+*** Proportional Distributions Index for Constant Flow
+Constant Flow Distribution Agreement.
+
+[[file:money-concepts-semantic-level-pdidx.png]]
+*** Constant Flow Families
+[[file:money-concepts-semantic-level-agreements.png]]
+** Review: How money is moved in the system
+Sub systems created through "agreement framework" have:
+- π function - providing a portion of real time balance to the monetary unit data value function, with time also part of
+  its input.
+- ω function - transforming data or create agreement monetary unit data delta monoids that affect the inputs to the π
+  function.
+- Lens data abstraction - Being able to compose smaller building blocks for ~1to1~ and ~1toN proportional distribution~
+  semantics.
+** Review: Notable Agreements
+- Instant Transfer Agreement (payment as we are familiar with)
+- Constant Flow Agreement (1to1 constant money flows)
+- Decaying Flow Agreement (1to1 decaying money flow with a distribution limit and a half-life of flow rate)
+- Instant Distribution Agreement (1toN instant transfer)
+- Constant Flow Distribution Agreement (1toN constant money flows)
 * Money at Pragmatic Level
-- Adding compositionality and context to the system.
+How to have compositionality and add context to the system?
+
+"How to write a financial contract" by Simon Peyton Jones & Microsoft Research.
+
+DISCLAIMER: Not everything mentioned here is implemented in the spec yet, but we will show the working Haskell code that
+demonstrates the main idea.
+
+** Contract Representation
+#+begin_src haskell
+-- simplified for brevity
+class AgreementOperationWithData a where
+  runAgreement :: a -> IO ()
+data PaperAgreement = MkPaperAgreement String
+instance AgreementOperationWithData PaperAgreement where
+  runAgreement (MkPaperAgreement s) = putStrLn s
+-- | A contract executable within the IO monad context.
+data Contract = Contract
+  { contractPreCond      :: IO Bool
+  , contractExecs        :: [AnyAgreementOperationWithData]
+  , contractAttachedCond :: (IO Bool, AnyAgreementOperationWithData)
+  }
+-- Define an existential type to avoid an explicit sum type...
+data AnyAgreementOperationWithData = forall a.
+  AgreementOperationWithData a => MkAnyAOD a
+instance AgreementOperationWithData AnyAgreementOperationWithData where
+  runAgreement (MkAnyAOD a) = runAgreement a
+#+end_src
+** A Toy Contract Execution Engine
+#+begin_src haskell
+data Contract = Contract
+  { contractPreCond      :: IO Bool
+  , contractExecs        :: [AnyAgreementOperationWithData]
+  , contractAttachedCond :: (IO Bool, AnyAgreementOperationWithData)
+  }
+
+execContract :: Contract -> IO ()
+execContract (Contract preCond execs _) = do
+  pred <- preCond
+  if pred then mapM_ runAgreement execs
+    else putStrLn "No bueno, amigo"
+
+execCondContract :: Contract -> IO ()
+execCondContract (Contract _ _ (cond, a)) = do
+  pred <- cond
+  if pred then runAgreement a
+    else putStrLn "No tan rápida, amigo"
+#+end_src
+** Testing the Toy Contract Execution Engine
+#+begin_src haskell
+main = do
+  brrr <- newIORef False
+  let sec_says_no = return False
+  let sec_says_yes = return True
+  let when_money_goes_brrr = readIORef brrr
+  let c0 = Contract
+           sec_says_no
+           [ MkAnyAOD $ (MkPaperAgreement "Elon Musk buys Twitter") ]
+           (return False, MkAnyAOD $ MkPaperAgreement "Not possible")
+  let c1 = Contract
+           sec_says_yes
+           [ MkAnyAOD $ MkPaperAgreement "Bob sends Alice $42 dollar"
+           , MkAnyAOD $ MkPaperAgreement "Alice sends Carol $4.2 dollar"
+           ]
+           ( when_money_goes_brrr,
+             MkAnyAOD $ MkPaperAgreement "Alice pays Bob back $420 dollars" )
+#+end_src
+** Testing Result
+#+begin_src haskell
+  putStrLn "# Contract 0"
+  execContract c0
+
+  putStrLn "# Contract 1"
+  execContract c1
+  execCondContract c1
+
+  putStrLn "Money goes brrr..."
+  writeIORef brrr True
+  execCondContract c1
+#+end_src
+
+#+begin_src text
+# Contract 0
+No bueno, amigo
+# Contract 1
+Bob sends Alice $42 dollar
+Alice sends Carol $4.2 dollar
+No tan rápida, amigo
+Money goes brrr...
+Alice pays Bob back $420 dollars
+#+end_src
+
+** An Example from "Composing Contracts"
+European option: at a particular date you may choose to acquire an “underlying” contract, or to decline
+
+#+begin_src haskell
+or :: Contract -> Contract -> Contract
+-- Acquire either c1 or c2 immediately
+
+zero :: Contract
+-- A worthless contract
+
+european :: Date -> Contract -> Contract
+european t u = at t (u `or` zero)
+#+end_src
 * Money at Dynamic Level
-- Dynamic semantic can mean it has the "potential to update its context".
+Money at dynamic level has "potential to update its context".
+#+ATTR_REVEAL: :frag (roll-in)
 - Let side effects make money useful!
+- We already see the toy example using IO monad, in real implementation these are needed side effects:
+  #+ATTR_REVEAL: :frag (roll-in)
+  - Load data from storage.
+  - Read context such as time.
+  - Authentication (Blockchain digital signature).
+  - Authorization (Who can update whose agreement?).
+  - Atomic transaction, for composed contract.
+  - ...
+** Token as a Monad
+#+begin_src haskell
+class ( Monad tk
+      , SuperfluidTypes sft
+      , Account acc sft
+      ) => Token tk acc sft | tk -> acc, tk -> sft where
+    balanceOfAccount :: ACC_ADDR acc -> tk (SFT_RTB sft)
+    transfer :: CONTRACT_ACC_ADDR acc (ITA.Operation sft) -> SFT_MVAL sft -> tk ()
+    updateFlow :: CONTRACT_ACC_ADDR acc (CFA.Operation sft) -> CFA.FlowRate sft -> tk ()
+    -- ...
+    distributeProportionally
+        :: ACC_ADDR acc                    -- publisher
+        -> ProportionalDistributionIndexID -- indexId
+        -> SFT_MVAL sft                    -- amount
+        -> tk ()
+    -- ...
+#+end_src
+- Token is like a bank, and it manages accounts.
+- But note can be modeled similarly too as an monad!
+- Choose effect systems: mtl, /transformers/, free monads, polysemy.
 * Implementations & Plans
 ** Superfluid Protocol EVMv1 Implementation
 - Early Superfluid Protocol idea is implemented for EVM blockchains in Solidity language.
 - Not all the denotational semantics have been implemented.
 - Live in production: Polygon, Gnosis Chain, Optimism, Arbitrum, Avalanche, BSC.
-- Current stats: ~30K active addresses, ~$10M streamed a month
+- Achieved stats: >= 30K addresses, >= $10M streamed a month.
 ** Haskell Specification for Superfluid Protocol
-- Work in progress, but ready to be presented at lambdadays 2022 at end of July.
+- Still work in progress, but functional.
 - Plan to fully support and prototype new denotational semantics for payment.
 - Plan to also work on financial contract combinators, inspired by Simon Peyton Jones' "Composing contracts"
   paper[fn:peyton2000composing].
 * Money and its Categories
+** About Category Theory, Some Quotes
+*** "Here's a categorical rule of thumb: every time you have composition, you should look for a category."
+- Bartosz Milewski
+*** "Programmer's search of compositionality" - Victor Frankl
 ** Category of Money Distribution
 ** Category of Accounting Domain
-** Category of Financial Contracts
+** DELETE: Category of Financial Contracts
 ** Real Time Finance
 * Thank You for Your Attention!
 

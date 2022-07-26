@@ -29,7 +29,7 @@
 <body>
 <div class="reveal">
 <div class="slides">
-<section id="sec-title-slide" data-background="../images/sf-slide-dark2022-bg1.png"><h1 class="title">Generalized Payment as Types</h1><p class="subtitle">A denotational semantics approach.</p>
+<section id="sec-title-slide" data-background="../images/sf-slide-dark2022-bg1.png"><h1 class="title">Generalized Payment as Types</h1><p class="subtitle">A denotational approach.</p>
 <h2 class="author">Miao, ZhiCheng (hellwolf) / Co-founder &amp; CTO of Superfluid Finance</h2>
 </section>
 <aside class="notes">
@@ -62,8 +62,8 @@
 </aside>
 
 <section>
-<section id="slide-org49971b4" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="org49971b4">What You Will Hear About</h2>
+<section id="slide-org12e40f1" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org12e40f1">What You Will Hear About</h2>
 <ul>
 <li class="fragment appear">A <b>new payment paradigm</b>,
 <ul>
@@ -86,51 +86,51 @@
 </section>
 </section>
 <section>
-<section id="slide-orgf18249d" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="orgf18249d">Rethinking The Domain of Payment</h2>
-<div class="outline-text-2" id="text-orgf18249d">
+<section id="slide-org44b1470" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org44b1470">Rethinking The Domain of Payment</h2>
+<div class="outline-text-2" id="text-org44b1470">
 </div>
 </section>
-<section id="slide-orga0ba82f" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orga0ba82f">Some Payment Requests</h3>
-<div class="outline-text-3" id="text-orga0ba82f">
+<section id="slide-org2a8fc43" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org2a8fc43">Some Payment Requests</h3>
+<div class="outline-text-3" id="text-org2a8fc43">
 </div>
 </section>
-<section id="slide-orgddd31ab" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="orgddd31ab">Instant</h4>
+<section id="slide-orgc2c3b39" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgc2c3b39">Instant</h4>
 <p>
 Bob requests to send <span class="underline">€42 to Alice</span> <i>now</i>.
 </p>
 </section>
-<section id="slide-orgab236f1" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="orgab236f1">Streaming</h4>
+<section id="slide-org7695461" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org7695461">Streaming</h4>
 <p>
 Bob requests to send a <span class="underline">constant flow of money</span> at €420 per 30 day <span class="underline">to Alice</span> <i>now</i>.
 </p>
 </section>
-<section id="slide-orgd9de1c5" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="orgd9de1c5">Instant en mass</h4>
+<section id="slide-orgef696e6" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgef696e6">Instant en mass</h4>
 <p>
 Microsoft requests to send <span class="underline">$0.42 per share</span> to <span class="underline">all its share holders</span> <i>on the next ex-dividend date</i>.
 </p>
 </section>
-<section id="slide-org9c201e1" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org9c201e1">Streaming en mass</h4>
+<section id="slide-org3d44117" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org3d44117">Streaming en mass</h4>
 <p>
 Elon Musk requests to send a <span class="underline">constant flow of money</span> at €4.2B per 360 days <span class="underline">to all its share holders</span> with individual flow
 rates <span class="underline">proportional</span> to their number of share units, <i>from 20st April</i>.
 </p>
 </section>
-<section id="slide-orgefbdf29" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orgefbdf29">Existing Systems</h3>
+<section id="slide-org012061b" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org012061b">Existing Systems</h3>
 <ul>
 <li>Financial Market Utilities (FMUs): SEPA, TARGET2, Fedwire, CHIPS, SWIFT, etc. <sup><a id="fnr.1" class="footref" href="#fn.1" role="doc-backlink">1</a></sup></li>
 <li>Public Blockchains and their token standards: Bitcoin, Ethereum, Ethereum ERC-20 tokens, etc.</li>
 
 </ul>
 </section>
-<section id="slide-org60e1145" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org60e1145">Feature Comparison of Existing Systems</h3>
+<section id="slide-org76e4642" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org76e4642">Feature Comparison of Existing Systems</h3>
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
 
 
@@ -169,8 +169,8 @@ rates <span class="underline">proportional</span> to their number of share units
 </tbody>
 </table>
 </section>
-<section id="slide-orga045522" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orga045522">An Ideal System</h3>
+<section id="slide-orge991ebb" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orge991ebb">An Ideal System</h3>
 <ul>
 <li class="fragment roll-in"><b>FORMAL SPECIFICATION</b>
 <ul>
@@ -178,9 +178,9 @@ rates <span class="underline">proportional</span> to their number of share units
 <li>Built with compositionality in mind. (Simon Peyton Jones/Microsoft research, "Composing contracts")</li>
 
 </ul></li>
-<li class="fragment roll-in"><b>EFFICIE2NT</b>
+<li class="fragment roll-in"><b>EFFICIENT</b>
 <ul>
-<li>A system that interprets the DSL and performs the eventual operations with as little as possible information waste.
+<li>A system that interprets the DSL and performs the operations with as little as possible information waste.
 <ul>
 <li>Use micro payments to simulate flow of money? <b>NOPE</b></li>
 <li>Send dividens payment one by one to all share holders? <b>NOPE</b></li>
@@ -192,8 +192,8 @@ rates <span class="underline">proportional</span> to their number of share units
 
 </ul>
 </section>
-<section id="slide-org65d5ec9" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org65d5ec9">In Conclusion</h3>
+<section id="slide-org63a8c1b" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org63a8c1b">In Conclusion</h3>
 <ul>
 <li>A system can translate payment requests written in an expressive and composable DSL (domain specific language).</li>
 <li>The system should natively support for these <b>new payment semantics</b>.</li>
@@ -202,24 +202,24 @@ rates <span class="underline">proportional</span> to their number of share units
 </section>
 </section>
 <section>
-<section id="slide-org7ad20d4" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="org7ad20d4">Designing Payment Semantics in Layers</h2>
+<section id="slide-orgccf4172" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgccf4172">Designing Payment Semantics in Layers</h2>
 
-<div id="org540398b" class="figure">
+<div id="org63413fb" class="figure">
 <p><img src="The-Levels-of-Conceptual-Interoperability-Model.png" alt="The-Levels-of-Conceptual-Interoperability-Model.png" width="60%" height="60%" />
 </p>
 </div>
 </section>
 </section>
 <section>
-<section id="slide-org131638d" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="org131638d">Money at Syntactic Level</h2>
+<section id="slide-orgd98c35b" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgd98c35b">Money at Syntactic Level</h2>
 <p>
 How money is represented in the system?
 </p>
 </section>
-<section id="slide-org5d1ebd6" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org5d1ebd6">(Unaccounted) Value</h4>
+<section id="slide-org063f744" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org063f744">(Unaccounted) Value</h4>
 <div class="org-src-container">
 
 <pre  class="src src-haskell"   ><code trim><span style="color: #b4fa70;">class</span> (<span style="color: #8cc4ff;">Integral</span> v, <span style="color: #8cc4ff;">Default</span> v) <span style="color: #fcaf3e;">=&gt;</span> <span style="color: #8cc4ff;">Value</span> v
@@ -231,10 +231,10 @@ How money is represented in the system?
 
 </ul>
 </section>
-<section id="slide-orgd63b9dc" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="orgd63b9dc">Typed Values</h4>
+<section id="slide-orgc91b4ce" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgc91b4ce">Typed Values</h4>
 <ul>
-<li>We give value a tag, so that it can be <i>account for</i> by sub systems.</li>
+<li>We give value a tag, so that it can be <i>accounted for</i> by sub systems.</li>
 <li>We will see what are sub systems later&#x2026;</li>
 
 </ul>
@@ -254,8 +254,8 @@ How money is represented in the system?
 </code></pre>
 </div>
 </section>
-<section id="slide-org6857c14" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org6857c14">Tapped and Untapped Values</h4>
+<section id="slide-org7a5fffc" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org7a5fffc">Tapped and Untapped Values</h4>
 <ul>
 <li>There are two sub classes of typed values:
 <ul>
@@ -277,8 +277,8 @@ remove amount of this type.</li>
 </code></pre>
 </div>
 </section>
-<section id="slide-orgf8de83c" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="orgf8de83c">Real Time Balance</h4>
+<section id="slide-orgb3e2a23" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgb3e2a23">Real Time Balance</h4>
 <ul>
 <li>Let's call a <i>functorful</i> of these typed value <code>RealTimeBalance</code>.</li>
 <li>Or simply view it is a list of typed values <code>[untapped value, tapped value 1, tapped value 2, ...]</code>.</li>
@@ -306,8 +306,8 @@ remove amount of this type.</li>
 </code></pre>
 </div>
 </section>
-<section id="slide-orgd4f906c" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="orgd4f906c">Real Time Balance Properties</h4>
+<section id="slide-orgd4591fc" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgd4591fc">Real Time Balance Properties</h4>
 <div class="org-src-container">
 
 <pre  class="src src-haskell"   ><code trim><span style="color: #73d216;">-- </span><span style="color: #73d216;">monoid laws</span>
@@ -324,8 +324,8 @@ remove amount of this type.</li>
 </code></pre>
 </div>
 </section>
-<section id="slide-orgd691aa0" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="orgd691aa0">Money Distribution &amp; Monetary Units (Current)</h4>
+<section id="slide-orgd77ed67" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgd77ed67">Money Distribution &amp; Monetary Units (Current)</h4>
 <ul>
 <li>U is the set of <i>monetary units.</i></li>
 <li>ν : U → N is the <i>value function.</i></li>
@@ -334,7 +334,7 @@ remove amount of this type.</li>
 
 </ul>
 
-<div id="orgf53ae46" class="figure">
+<div id="org5468914" class="figure">
 <p><img src="buldas-money-distribution.png" alt="buldas-money-distribution.png" />
 </p>
 </div>
@@ -343,8 +343,8 @@ remove amount of this type.</li>
 Cit. buldas2021unifying - A Unifying Theory of Electronic Money and Payment Systems
 </p>
 </section>
-<section id="slide-orge44b416" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="orge44b416">Superfluid's Money Distribution &amp; Money Units</h4>
+<section id="slide-org0f6afb4" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org0f6afb4">Superfluid's Money Distribution &amp; Money Units</h4>
 <ul>
 <li>ν needs an additional input ctx, known as the <i>context</i>.</li>
 <li>ctx should be some value that's "shared" globally in nature.</li>
@@ -353,29 +353,29 @@ Cit. buldas2021unifying - A Unifying Theory of Electronic Money and Payment Syst
 
 </ul>
 
-<div id="org5cbb643" class="figure">
+<div id="org207b1ba" class="figure">
 <p><img src="superfluid-money-distribution.png" alt="superfluid-money-distribution.png" />
 </p>
 </div>
 </section>
-<section id="slide-orgc817d6e" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="orgc817d6e">Review: how money is represented in the system</h4>
+<section id="slide-org96e8ab7" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org96e8ab7">Review: how money is represented in the system</h4>
 
-<div id="orgb8b0031" class="figure">
+<div id="org3d61da7" class="figure">
 <p><img src="money-concepts-syntactic-level.png" alt="money-concepts-syntactic-level.png" />
 </p>
 </div>
 </section>
 </section>
 <section>
-<section id="slide-orge4a5b9f" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="orge4a5b9f">Money at Semantic Level</h2>
+<section id="slide-org033a320" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org033a320">Money at Semantic Level</h2>
 <p>
 How money should be moved in the system?
 </p>
 </section>
-<section id="slide-org9d830db" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org9d830db">Agreement Framework</h3>
+<section id="slide-orgb129ba9" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgb129ba9">Agreement Framework</h3>
 <ul>
 <li>Let us define another concept "agreement", to represent on-going relationships between monetary units.</li>
 <li>It has two parts:
@@ -387,8 +387,8 @@ How money should be moved in the system?
 
 </ul>
 </section>
-<section id="slide-orge782e42" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orge782e42">Agreement Monetary Unit Data</h3>
+<section id="slide-orgcb4ce29" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgcb4ce29">Agreement Monetary Unit Data</h3>
 <ul>
 <li>It provides part of the real time balance for the monetary unit.</li>
 
@@ -418,8 +418,8 @@ How money should be moved in the system?
 </code></pre>
 </div>
 </section>
-<section id="slide-orgdd053b0" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orgdd053b0">Agreement Operations</h3>
+<section id="slide-orgf768d31" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgf768d31">Agreement Operations</h3>
 <ul>
 <li>They are the little engines that make values move.</li>
 
@@ -432,6 +432,13 @@ How money should be moved in the system?
       ) <span style="color: #fcaf3e;">=&gt;</span> <span style="color: #8cc4ff;">AgreementOperation</span> ao sft <span style="color: #fcaf3e;">|</span> ao <span style="color: #fcaf3e;">-&gt;</span> sft <span style="color: #b4fa70;">where</span>
     <span style="color: #73d216;">-- </span><span style="color: #73d216;">... for brevity, removed some type definitions here...</span>
 
+    <span style="color: #e9b96e;">-- | &#969; function - apply agreement operation ~ao~ (hear: &#969;) onto the agreement</span>
+    <span style="color: #e9b96e;">--   operation data ~aod~ to get a tuple of:</span>
+    <span style="color: #e9b96e;">--</span>
+    <span style="color: #e9b96e;">--   1. An updated ~aod'~.</span>
+    <span style="color: #e9b96e;">--   2. A functorful delta of agreement monetary unit data ~aor&#916;~, which then</span>
+    <span style="color: #e9b96e;">--      can be monoid-appended to existing ~amud~. This is what can make an</span>
+    <span style="color: #e9b96e;">--      agreement scalable.</span>
     applyAgreementOperation
         <span style="color: #fcaf3e;">::</span> amud <span style="color: #fcaf3e;">~</span> (<span style="color: #8cc4ff;">AgreementMonetaryUnitDataInOperation</span> ao)
         <span style="color: #fcaf3e;">=&gt;</span> ao                                   <span style="color: #73d216;">-- </span><span style="color: #73d216;">ao</span>
@@ -442,15 +449,15 @@ How money should be moved in the system?
 </code></pre>
 </div>
 </section>
-<section id="slide-orgc7cf479" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orgc7cf479">Instant Transfer Agreement (ITA)</h3>
+<section id="slide-org6f64f93" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org6f64f93">Instant Transfer Agreement (ITA)</h3>
 <p>
 Semantic: Party A sends an X amount of money instantly to party B.
 </p>
 
 </section>
-<section id="slide-org65327ba" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org65327ba">ITA's Monetary Unit Data</h4>
+<section id="slide-org11fa0da" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org11fa0da">ITA's Monetary Unit Data</h4>
 <ul>
 <li>Built from lenses.</li>
 <li>TLDR: Lens' is a data structure of a pair of getter and setter.</li>
@@ -465,8 +472,8 @@ Semantic: Party A sends an X amount of money instantly to party B.
 </code></pre>
 </div>
 </section>
-<section id="slide-org76a7bb4" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org76a7bb4">ITA's ω Function</h4>
+<section id="slide-org7b4f810" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org7b4f810">ITA's ω Function</h4>
 <div class="org-src-container">
 
 <pre  class="src src-haskell"   ><code trim><span style="color: #b4fa70;">newtype</span> <span style="color: #8cc4ff;">Operation</span> sft <span style="color: #fcaf3e;">=</span> <span style="color: #8cc4ff;">Transfer</span> (<span style="color: #8cc4ff;">SFT_MVAL</span> sft)
@@ -486,8 +493,8 @@ Semantic: Party A sends an X amount of money instantly to party B.
 </code></pre>
 </div>
 </section>
-<section id="slide-orge6461aa" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="orge6461aa">ITA's Monetary Unit Data Monoid &amp; π function</h4>
+<section id="slide-org4517e2e" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org4517e2e">ITA's Monetary Unit Data Monoid &amp; π function</h4>
 <ul>
 <li>monoid</li>
 
@@ -518,8 +525,8 @@ Semantic: Party A sends an X amount of money instantly to party B.
 </code></pre>
 </div>
 </section>
-<section id="slide-orgc514dea" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="orgc514dea">ITA in Action</h4>
+<section id="slide-org2e9f517" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org2e9f517">ITA in Action</h4>
 <ul>
 <li><code>SF.transfer</code> uses the <code>ITA.Operation</code> defined above, this is how its semantic looks like:</li>
 
@@ -535,8 +542,8 @@ Semantic: Party A sends an X amount of money instantly to party B.
 
 </ul>
 </section>
-<section id="slide-orgfd5c528" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orgfd5c528">Constant Flow Agreement (CFA)</h3>
+<section id="slide-org5a415a5" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org5a415a5">Constant Flow Agreement (CFA)</h3>
 <p>
 Semantic: Party A sends a flow of money at a constant rate <code>X</code> to party B.
 </p>
@@ -554,8 +561,8 @@ the party. Thanks to the monoid structure, it is very scalable.</li>
 </ul>
 
 </section>
-<section id="slide-org37b84c4" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org37b84c4">CFA's Monetary Unit Data</h4>
+<section id="slide-org66e844e" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org66e844e">CFA's Monetary Unit Data</h4>
 <div class="org-src-container">
 
 <pre  class="src src-haskell"   ><code trim><span style="color: #b4fa70;">class</span> (<span style="color: #8cc4ff;">Default</span> amuLs, <span style="color: #8cc4ff;">SuperfluidTypes</span> sft)
@@ -573,8 +580,8 @@ the party. Thanks to the monoid structure, it is very scalable.</li>
 </code></pre>
 </div>
 </section>
-<section id="slide-orgbf89e44" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="orgbf89e44">CFA's π Function</h4>
+<section id="slide-orgda52fe5" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgda52fe5">CFA's π Function</h4>
 <div class="org-src-container">
 
 <pre  class="src src-haskell"   ><code trim><span style="color: #b4fa70;">instance</span> <span style="color: #8cc4ff;">MonetaryUnitLenses</span> amuLs sft
@@ -587,8 +594,8 @@ the party. Thanks to the monoid structure, it is very scalable.</li>
 </code></pre>
 </div>
 </section>
-<section id="slide-org15a42d5" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org15a42d5">CFA's ω Function</h4>
+<section id="slide-org5fe0267" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org5fe0267">CFA's ω Function</h4>
 <div class="org-src-container">
 
 <pre  class="src src-haskell"   ><code trim><span style="color: #73d216;">-- </span><span style="color: #73d216;">... some defintions are omitted for brevity ...</span>
@@ -613,8 +620,8 @@ the party. Thanks to the monoid structure, it is very scalable.</li>
 </code></pre>
 </div>
 </section>
-<section id="slide-org6cdbfd6" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org6cdbfd6">Decaying Flow Agreement (DFA)</h3>
+<section id="slide-org0183a1e" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org0183a1e">Decaying Flow Agreement (DFA)</h3>
 <p>
 Semantic: Party A sends a flow of money at a decaying rate <code>Λ</code> to party B with a distribution limit of <code>X</code>.
 </p>
@@ -625,8 +632,8 @@ Semantic: Party A sends a flow of money at a decaying rate <code>Λ</code> to pa
 
 </ul>
 </section>
-<section id="slide-org1e208be" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org1e208be">DFA's π Function:</h4>
+<section id="slide-org027b3d6" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org027b3d6">DFA's π Function:</h4>
 <div class="org-src-container">
 
 <pre  class="src src-haskell"   ><code trim>    balanceProvidedByAgreement (<span style="color: #8cc4ff;">MkMonetaryUnitData</span> a) t <span style="color: #fcaf3e;">=</span> typedValuesToRTB
@@ -643,8 +650,8 @@ Semantic: Party A sends a flow of money at a decaying rate <code>Λ</code> to pa
 
 </ul>
 </section>
-<section id="slide-org1de1d7e" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org1de1d7e">Indexes for Lenses</h3>
+<section id="slide-orga67c8f8" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orga67c8f8">Indexes for Lenses</h3>
 <p>
 Challenge: How to augment previously mentioned semantics with 1 to N proportional distribution semantic?
 </p>
@@ -655,18 +662,9 @@ Challenge: How to augment previously mentioned semantics with 1 to N proportiona
 <li>A reminder, lenses for the <code>ConstantFlow</code>:</li>
 
 </ul>
-<div class="org-src-container">
-
-<pre  class="src src-haskell"   ><code trim><span style="color: #b4fa70;">class</span> (<span style="color: #8cc4ff;">Default</span> amuLs, <span style="color: #8cc4ff;">SuperfluidTypes</span> sft)
-    <span style="color: #fcaf3e;">=&gt;</span> <span style="color: #8cc4ff;">MonetaryUnitLenses</span> amuLs sft <span style="color: #fcaf3e;">|</span> amuLs <span style="color: #fcaf3e;">-&gt;</span> sft <span style="color: #b4fa70;">where</span>
-    settledAt            <span style="color: #fcaf3e;">::</span> <span style="color: #8cc4ff;">Lens'</span> amuLs (<span style="color: #8cc4ff;">SFT_TS</span> sft)
-    settledUntappedValue <span style="color: #fcaf3e;">::</span> <span style="color: #8cc4ff;">Lens'</span> amuLs (<span style="color: #8cc4ff;">UntappedValue</span> (<span style="color: #8cc4ff;">SFT_MVAL</span> sft))
-    netFlowRate          <span style="color: #fcaf3e;">::</span> <span style="color: #8cc4ff;">Lens'</span> amuLs (<span style="color: #8cc4ff;">SFT_MVAL</span> sft)
-</code></pre>
-</div>
 </section>
-<section id="slide-org633d99a" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org633d99a">Universal Indexed Lenses</h4>
+<section id="slide-org46f556d" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org46f556d">Universally Indexed Lenses</h4>
 <ul>
 <li>Every monetary unit data has one and only one set of universal lenses.</li>
 <li>As a result, combining <code>ConstantFlow</code> and universal indexed lenses gives you the 1to1 semantic agreements:
@@ -677,9 +675,21 @@ Challenge: How to augment previously mentioned semantics with 1 to N proportiona
 <li>etc.</li>
 
 </ul></li>
-<li>Example for CFA:</li>
 
 </ul>
+</section>
+<section id="slide-orga11b60e" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orga11b60e">Universal Index for Constant Flow</h4>
+<p>
+Constant Flow Agreement.
+</p>
+
+
+<div id="org64a86c5" class="figure">
+<p><img src="money-concepts-semantic-level-uidx.png" alt="money-concepts-semantic-level-uidx.png" />
+</p>
+</div>
+
 <div class="org-src-container">
 
 <pre  class="src src-haskell"   ><code trim><span style="color: #e9b96e;">-- | Monetary unit lenses for the universal index.</span>
@@ -690,73 +700,271 @@ Challenge: How to augment previously mentioned semantics with 1 to N proportiona
 </code></pre>
 </div>
 </section>
-<section id="slide-orgb3c61fe" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="orgb3c61fe">Proportional Distribution Indexed Lenses</h4>
+<section id="slide-orgb4c4891" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgb4c4891">Proportional Distribution Indexed Lenses</h4>
 <ul>
 <li>A publisher owns a distribution.</li>
 <li>Each distribution can have any number of subscribers.</li>
 <li>Each subscriber owns a number of units in the distribution.</li>
 <li>Subscribers can receive money distributions from the publisher proportionally per their number of units.</li>
-<li>As a result, combining <code>ConstantFlow</code> and proportional distribution indexed lenses gives you the 1toN semantic
-agreements:
+
+</ul>
+</section>
+<section id="slide-org25c8589" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org25c8589">Proportional Distributions Index for Constant Flow</h4>
+<p>
+Constant Flow Distribution Agreement.
+</p>
+
+
+<div id="orgf593145" class="figure">
+<p><img src="money-concepts-semantic-level-pdidx.png" alt="money-concepts-semantic-level-pdidx.png" />
+</p>
+</div>
+</section>
+<section id="slide-orgd803e91" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgd803e91">Constant Flow Families</h4>
+
+<div id="orgf80dcd5" class="figure">
+<p><img src="money-concepts-semantic-level-agreements.png" alt="money-concepts-semantic-level-agreements.png" />
+</p>
+</div>
+</section>
+<section id="slide-orgbec0fc2" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgbec0fc2">Review: How money is moved in the system</h3>
+<p>
+Sub systems created through "agreement framework" have:
+</p>
 <ul>
-<li>Instant Distribution Agreement (IDA)</li>
-<li>Constant Flow Distribution Agreement</li>
-<li>Decaying Flow Distribution Agreement</li>
-<li>etc.</li>
+<li>π function - providing a portion of real time balance to the monetary unit data value function, with time also part of
+its input.</li>
+<li>ω function - transforming data or create agreement monetary unit data delta monoids that affect the inputs to the π
+function.</li>
+<li>Lens data abstraction - Being able to compose smaller building blocks for <code>1to1</code> and <code>1toN proportional distribution</code>
+semantics.</li>
+
+</ul>
+</section>
+<section id="slide-orgac59de7" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgac59de7">Review: Notable Agreements</h3>
+<ul>
+<li>Instant Transfer Agreement (payment as we are familiar with)</li>
+<li>Constant Flow Agreement (1to1 constant money flows)</li>
+<li>Decaying Flow Agreement (1to1 decaying money flow with a distribution limit and a half-life of flow rate)</li>
+<li>Instant Distribution Agreement (1toN instant transfer)</li>
+<li>Constant Flow Distribution Agreement (1toN constant money flows)</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-org4cfa096" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org4cfa096">Money at Pragmatic Level</h2>
+<p>
+How to have compositionality and add context to the system?
+</p>
+
+<p>
+"How to write a financial contract" by Simon Peyton Jones &amp; Microsoft Research.
+</p>
+
+<p>
+DISCLAIMER: Not everything mentioned here is implemented in the spec yet, but we will show the working Haskell code that
+demonstrates the main idea.
+</p>
+
+</section>
+<section id="slide-orgdb5a5a7" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgdb5a5a7">Contract Representation</h3>
+<div class="org-src-container">
+
+<pre  class="src src-haskell"   ><code trim><span style="color: #73d216;">-- </span><span style="color: #73d216;">simplified for brevity</span>
+<span style="color: #b4fa70;">class</span> <span style="color: #8cc4ff;">AgreementOperationWithData</span> a <span style="color: #b4fa70;">where</span>
+  runAgreement <span style="color: #fcaf3e;">::</span> a <span style="color: #fcaf3e;">-&gt;</span> <span style="color: #8cc4ff;">IO</span> <span style="color: #8cc4ff;">()</span>
+<span style="color: #b4fa70;">data</span> <span style="color: #8cc4ff;">PaperAgreement</span> <span style="color: #fcaf3e;">=</span> <span style="color: #8cc4ff;">MkPaperAgreement</span> <span style="color: #8cc4ff;">String</span>
+<span style="color: #b4fa70;">instance</span> <span style="color: #8cc4ff;">AgreementOperationWithData</span> <span style="color: #8cc4ff;">PaperAgreement</span> <span style="color: #b4fa70;">where</span>
+  runAgreement (<span style="color: #8cc4ff;">MkPaperAgreement</span> s) <span style="color: #fcaf3e;">=</span> putStrLn s
+<span style="color: #e9b96e;">-- | A contract executable within the IO monad context.</span>
+<span style="color: #b4fa70;">data</span> <span style="color: #8cc4ff;">Contract</span> <span style="color: #fcaf3e;">=</span> <span style="color: #8cc4ff;">Contract</span>
+  { contractPreCond      <span style="color: #fcaf3e;">::</span> <span style="color: #8cc4ff;">IO</span> <span style="color: #8cc4ff;">Bool</span>
+  , contractExecs        <span style="color: #fcaf3e;">::</span> [<span style="color: #8cc4ff;">AnyAgreementOperationWithData</span>]
+  , contractAttachedCond <span style="color: #fcaf3e;">::</span> (<span style="color: #8cc4ff;">IO</span> <span style="color: #8cc4ff;">Bool</span>, <span style="color: #8cc4ff;">AnyAgreementOperationWithData</span>)
+  }
+<span style="color: #73d216;">-- </span><span style="color: #73d216;">Define an existential type to avoid an explicit sum type...</span>
+<span style="color: #b4fa70;">data</span> <span style="color: #8cc4ff;">AnyAgreementOperationWithData</span> <span style="color: #fcaf3e;">=</span> forall a<span style="color: #fcaf3e;">.</span>
+  <span style="color: #8cc4ff;">AgreementOperationWithData</span> a <span style="color: #fcaf3e;">=&gt;</span> <span style="color: #8cc4ff;">MkAnyAOD</span> a
+<span style="color: #b4fa70;">instance</span> <span style="color: #8cc4ff;">AgreementOperationWithData</span> <span style="color: #8cc4ff;">AnyAgreementOperationWithData</span> <span style="color: #b4fa70;">where</span>
+  runAgreement (<span style="color: #8cc4ff;">MkAnyAOD</span> a) <span style="color: #fcaf3e;">=</span> runAgreement a
+</code></pre>
+</div>
+</section>
+<section id="slide-org19f8959" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org19f8959">A Toy Contract Execution Engine</h3>
+<div class="org-src-container">
+
+<pre  class="src src-haskell"   ><code trim><span style="color: #b4fa70;">data</span> <span style="color: #8cc4ff;">Contract</span> <span style="color: #fcaf3e;">=</span> <span style="color: #8cc4ff;">Contract</span>
+  { contractPreCond      <span style="color: #fcaf3e;">::</span> <span style="color: #8cc4ff;">IO</span> <span style="color: #8cc4ff;">Bool</span>
+  , contractExecs        <span style="color: #fcaf3e;">::</span> [<span style="color: #8cc4ff;">AnyAgreementOperationWithData</span>]
+  , contractAttachedCond <span style="color: #fcaf3e;">::</span> (<span style="color: #8cc4ff;">IO</span> <span style="color: #8cc4ff;">Bool</span>, <span style="color: #8cc4ff;">AnyAgreementOperationWithData</span>)
+  }
+
+<span style="color: #fce94f;">execContract</span> <span style="color: #fcaf3e;">::</span> <span style="color: #8cc4ff;">Contract</span> <span style="color: #fcaf3e;">-&gt;</span> <span style="color: #8cc4ff;">IO</span> <span style="color: #8cc4ff;">()</span>
+<span style="color: #fce94f;">execContract</span> (<span style="color: #8cc4ff;">Contract</span> preCond execs <span style="color: #b4fa70;">_</span>) <span style="color: #fcaf3e;">=</span> <span style="color: #b4fa70;">do</span>
+  pred <span style="color: #fcaf3e;">&lt;-</span> preCond
+  <span style="color: #b4fa70;">if</span> pred <span style="color: #b4fa70;">then</span> mapM_ runAgreement execs
+    <span style="color: #b4fa70;">else</span> putStrLn <span style="color: #e9b96e;">"No bueno, amigo"</span>
+
+<span style="color: #fce94f;">execCondContract</span> <span style="color: #fcaf3e;">::</span> <span style="color: #8cc4ff;">Contract</span> <span style="color: #fcaf3e;">-&gt;</span> <span style="color: #8cc4ff;">IO</span> <span style="color: #8cc4ff;">()</span>
+<span style="color: #fce94f;">execCondContract</span> (<span style="color: #8cc4ff;">Contract</span> <span style="color: #b4fa70;">_</span> <span style="color: #b4fa70;">_</span> (cond, a)) <span style="color: #fcaf3e;">=</span> <span style="color: #b4fa70;">do</span>
+  pred <span style="color: #fcaf3e;">&lt;-</span> cond
+  <span style="color: #b4fa70;">if</span> pred <span style="color: #b4fa70;">then</span> runAgreement a
+    <span style="color: #b4fa70;">else</span> putStrLn <span style="color: #e9b96e;">"No tan r&#225;pida, amigo"</span>
+</code></pre>
+</div>
+</section>
+<section id="slide-org6864dc9" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org6864dc9">Testing the Toy Contract Execution Engine</h3>
+<div class="org-src-container">
+
+<pre  class="src src-haskell"   ><code trim><span style="color: #fce94f;">main</span> <span style="color: #fcaf3e;">=</span> <span style="color: #b4fa70;">do</span>
+  brrr <span style="color: #fcaf3e;">&lt;-</span> newIORef <span style="color: #8cc4ff;">False</span>
+  <span style="color: #b4fa70;">let</span> sec_says_no <span style="color: #fcaf3e;">=</span> return <span style="color: #8cc4ff;">False</span>
+  <span style="color: #b4fa70;">let</span> sec_says_yes <span style="color: #fcaf3e;">=</span> return <span style="color: #8cc4ff;">True</span>
+  <span style="color: #b4fa70;">let</span> when_money_goes_brrr <span style="color: #fcaf3e;">=</span> readIORef brrr
+  <span style="color: #b4fa70;">let</span> c0 <span style="color: #fcaf3e;">=</span> <span style="color: #8cc4ff;">Contract</span>
+           sec_says_no
+           [ <span style="color: #8cc4ff;">MkAnyAOD</span> <span style="color: #fcaf3e;">$</span> (<span style="color: #8cc4ff;">MkPaperAgreement</span> <span style="color: #e9b96e;">"Elon Musk buys Twitter"</span>) ]
+           (return <span style="color: #8cc4ff;">False</span>, <span style="color: #8cc4ff;">MkAnyAOD</span> <span style="color: #fcaf3e;">$</span> <span style="color: #8cc4ff;">MkPaperAgreement</span> <span style="color: #e9b96e;">"Not possible"</span>)
+  <span style="color: #b4fa70;">let</span> c1 <span style="color: #fcaf3e;">=</span> <span style="color: #8cc4ff;">Contract</span>
+           sec_says_yes
+           [ <span style="color: #8cc4ff;">MkAnyAOD</span> <span style="color: #fcaf3e;">$</span> <span style="color: #8cc4ff;">MkPaperAgreement</span> <span style="color: #e9b96e;">"Bob sends Alice $42 dollar"</span>
+           , <span style="color: #8cc4ff;">MkAnyAOD</span> <span style="color: #fcaf3e;">$</span> <span style="color: #8cc4ff;">MkPaperAgreement</span> <span style="color: #e9b96e;">"Alice sends Carol $4.2 dollar"</span>
+           ]
+           ( when_money_goes_brrr,
+             <span style="color: #8cc4ff;">MkAnyAOD</span> <span style="color: #fcaf3e;">$</span> <span style="color: #8cc4ff;">MkPaperAgreement</span> <span style="color: #e9b96e;">"Alice pays Bob back $420 dollars"</span> )
+</code></pre>
+</div>
+</section>
+<section id="slide-orgb2bc649" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgb2bc649">Testing Result</h3>
+<div class="org-src-container">
+
+<pre  class="src src-haskell"   ><code trim>  putStrLn <span style="color: #e9b96e;">"# Contract 0"</span>
+  execContract c0
+
+  putStrLn <span style="color: #e9b96e;">"# Contract 1"</span>
+  execContract c1
+  execCondContract c1
+
+  putStrLn <span style="color: #e9b96e;">"Money goes brrr..."</span>
+  writeIORef brrr <span style="color: #8cc4ff;">True</span>
+  execCondContract c1
+</code></pre>
+</div>
+
+<div class="org-src-container">
+
+<pre  class="src src-text"   ><code trim># Contract 0
+No bueno, amigo
+# Contract 1
+Bob sends Alice $42 dollar
+Alice sends Carol $4.2 dollar
+No tan r&#225;pida, amigo
+Money goes brrr...
+Alice pays Bob back $420 dollars
+</code></pre>
+</div>
+
+</section>
+<section id="slide-org8c5902e" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org8c5902e">An Example from "Composing Contracts"</h3>
+<p>
+European option: at a particular date you may choose to acquire an “underlying” contract, or to decline
+</p>
+
+<div class="org-src-container">
+
+<pre  class="src src-haskell"   ><code trim><span style="color: #fce94f;">or</span> <span style="color: #fcaf3e;">::</span> <span style="color: #8cc4ff;">Contract</span> <span style="color: #fcaf3e;">-&gt;</span> <span style="color: #8cc4ff;">Contract</span> <span style="color: #fcaf3e;">-&gt;</span> <span style="color: #8cc4ff;">Contract</span>
+<span style="color: #73d216;">-- </span><span style="color: #73d216;">Acquire either c1 or c2 immediately</span>
+
+<span style="color: #fce94f;">zero</span> <span style="color: #fcaf3e;">::</span> <span style="color: #8cc4ff;">Contract</span>
+<span style="color: #73d216;">-- </span><span style="color: #73d216;">A worthless contract</span>
+
+<span style="color: #fce94f;">european</span> <span style="color: #fcaf3e;">::</span> <span style="color: #8cc4ff;">Date</span> <span style="color: #fcaf3e;">-&gt;</span> <span style="color: #8cc4ff;">Contract</span> <span style="color: #fcaf3e;">-&gt;</span> <span style="color: #8cc4ff;">Contract</span>
+<span style="color: #fce94f;">european</span> t u <span style="color: #fcaf3e;">=</span> at t (u <span style="color: #fcaf3e;">`or`</span> zero)
+</code></pre>
+</div>
+</section>
+</section>
+<section>
+<section id="slide-orgce59464" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgce59464">Money at Dynamic Level</h2>
+<p>
+Money at dynamic level has "potential to update its context".
+</p>
+<ul>
+<li class="fragment roll-in">Let side effects make money useful!</li>
+<li class="fragment roll-in">We already see the toy example using IO monad, in real implementation these are needed side effects:
+<ul>
+<li class="fragment roll-in">Load data from storage.</li>
+<li class="fragment roll-in">Read context such as time.</li>
+<li class="fragment roll-in">Authentication (Blockchain digital signature).</li>
+<li class="fragment roll-in">Authorization (Who can update whose agreement?).</li>
+<li class="fragment roll-in">Atomic transaction, for composed contract.</li>
+<li class="fragment roll-in">&#x2026;</li>
 
 </ul></li>
 
 </ul>
 </section>
-<section id="slide-orgdaed617" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orgdaed617">Review: money moves in the systems through agreements</h3>
+<section id="slide-orge370fab" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orge370fab">Token as a Monad</h3>
+<div class="org-src-container">
 
-<div id="orgcc2a27d" class="figure">
-<p><img src="money-concepts-semantic-level.png" alt="money-concepts-semantic-level.png" />
-</p>
+<pre  class="src src-haskell"   ><code trim><span style="color: #b4fa70;">class</span> ( <span style="color: #8cc4ff;">Monad</span> tk
+      , <span style="color: #8cc4ff;">SuperfluidTypes</span> sft
+      , <span style="color: #8cc4ff;">Account</span> acc sft
+      ) <span style="color: #fcaf3e;">=&gt;</span> <span style="color: #8cc4ff;">Token</span> tk acc sft <span style="color: #fcaf3e;">|</span> tk <span style="color: #fcaf3e;">-&gt;</span> acc, tk <span style="color: #fcaf3e;">-&gt;</span> sft <span style="color: #b4fa70;">where</span>
+    balanceOfAccount <span style="color: #fcaf3e;">::</span> <span style="color: #8cc4ff;">ACC_ADDR</span> acc <span style="color: #fcaf3e;">-&gt;</span> tk (<span style="color: #8cc4ff;">SFT_RTB</span> sft)
+    transfer <span style="color: #fcaf3e;">::</span> <span style="color: #8cc4ff;">CONTRACT_ACC_ADDR</span> acc (<span style="color: #8cc4ff;">ITA.Operation</span> sft) <span style="color: #fcaf3e;">-&gt;</span> <span style="color: #8cc4ff;">SFT_MVAL</span> sft <span style="color: #fcaf3e;">-&gt;</span> tk <span style="color: #8cc4ff;">()</span>
+    updateFlow <span style="color: #fcaf3e;">::</span> <span style="color: #8cc4ff;">CONTRACT_ACC_ADDR</span> acc (<span style="color: #8cc4ff;">CFA.Operation</span> sft) <span style="color: #fcaf3e;">-&gt;</span> <span style="color: #8cc4ff;">CFA.FlowRate</span> sft <span style="color: #fcaf3e;">-&gt;</span> tk <span style="color: #8cc4ff;">()</span>
+    <span style="color: #73d216;">-- </span><span style="color: #73d216;">...</span>
+    distributeProportionally
+        <span style="color: #fcaf3e;">::</span> <span style="color: #8cc4ff;">ACC_ADDR</span> acc                    <span style="color: #73d216;">-- </span><span style="color: #73d216;">publisher</span>
+        <span style="color: #fcaf3e;">-&gt;</span> <span style="color: #8cc4ff;">ProportionalDistributionIndexID</span> <span style="color: #73d216;">-- </span><span style="color: #73d216;">indexId</span>
+        <span style="color: #fcaf3e;">-&gt;</span> <span style="color: #8cc4ff;">SFT_MVAL</span> sft                    <span style="color: #73d216;">-- </span><span style="color: #73d216;">amount</span>
+        <span style="color: #fcaf3e;">-&gt;</span> tk <span style="color: #8cc4ff;">()</span>
+    <span style="color: #73d216;">-- </span><span style="color: #73d216;">...</span>
+</code></pre>
 </div>
-</section>
-</section>
-<section>
-<section id="slide-orgb4d8f1d" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="orgb4d8f1d">Money at Pragmatic Level</h2>
 <ul>
-<li>Adding compositionality and context to the system.</li>
+<li>Token is like a bank, and it manages accounts.</li>
+<li>But note can be modeled similarly too as an monad!</li>
+<li>Choose effect systems: mtl, <i>transformers</i>, free monads, polysemy.</li>
 
 </ul>
 </section>
 </section>
 <section>
-<section id="slide-orgeacc296" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="orgeacc296">Money at Dynamic Level</h2>
-<ul>
-<li>Dynamic semantic can mean it has the "potential to update its context".</li>
-<li>Let side effects make money useful!</li>
-
-</ul>
-</section>
-</section>
-<section>
-<section id="slide-orgb0160ff" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="orgb0160ff">Implementations &amp; Plans</h2>
-<div class="outline-text-2" id="text-orgb0160ff">
+<section id="slide-orge549fc8" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orge549fc8">Implementations &amp; Plans</h2>
+<div class="outline-text-2" id="text-orge549fc8">
 </div>
 </section>
-<section id="slide-org08b3772" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org08b3772">Superfluid Protocol EVMv1 Implementation</h3>
+<section id="slide-org1e1dafe" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org1e1dafe">Superfluid Protocol EVMv1 Implementation</h3>
 <ul>
 <li>Early Superfluid Protocol idea is implemented for EVM blockchains in Solidity language.</li>
 <li>Not all the denotational semantics have been implemented.</li>
 <li>Live in production: Polygon, Gnosis Chain, Optimism, Arbitrum, Avalanche, BSC.</li>
-<li>Current stats: ~30K active addresses, ~$10M streamed a month</li>
+<li>Achieved stats: &gt;= 30K addresses, &gt;= $10M streamed a month.</li>
 
 </ul>
 </section>
-<section id="slide-org7059cb7" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org7059cb7">Haskell Specification for Superfluid Protocol</h3>
+<section id="slide-org6749015" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org6749015">Haskell Specification for Superfluid Protocol</h3>
 <ul>
-<li>Work in progress, but ready to be presented at lambdadays 2022 at end of July.</li>
+<li>Still work in progress, but functional.</li>
 <li>Plan to fully support and prototype new denotational semantics for payment.</li>
 <li>Plan to also work on financial contract combinators, inspired by Simon Peyton Jones' "Composing contracts"
 paper<sup><a id="fnr.2" class="footref" href="#fn.2" role="doc-backlink">2</a></sup>.</li>
@@ -765,27 +973,42 @@ paper<sup><a id="fnr.2" class="footref" href="#fn.2" role="doc-backlink">2</a></
 </section>
 </section>
 <section>
-<section id="slide-org617d856" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="org617d856">Money and its Categories</h2>
-<div class="outline-text-2" id="text-org617d856">
+<section id="slide-org31e1582" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org31e1582">Money and its Categories</h2>
+<div class="outline-text-2" id="text-org31e1582">
 </div>
 </section>
-<section id="slide-org07dd7ac" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org07dd7ac">Category of Money Distribution</h3>
+<section id="slide-orgbd26a5e" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgbd26a5e">About Category Theory, Some Quotes</h3>
+<div class="outline-text-3" id="text-orgbd26a5e">
+</div>
 </section>
-<section id="slide-org0baacc5" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org0baacc5">Category of Accounting Domain</h3>
+<section id="slide-orgffaed9c" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgffaed9c">"Here's a categorical rule of thumb: every time you have composition, you should look for a category."</h4>
+<ul>
+<li>Bartosz Milewski</li>
+
+</ul>
 </section>
-<section id="slide-orga829a42" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orga829a42">Category of Financial Contracts</h3>
+<section id="slide-org5ebf7c7" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org5ebf7c7">"Programmer's search of compositionality" - Victor Frankl</h4>
 </section>
-<section id="slide-org183adb1" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org183adb1">Real Time Finance</h3>
+<section id="slide-orge586e0e" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orge586e0e">Category of Money Distribution</h3>
+</section>
+<section id="slide-orgaee5f40" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgaee5f40">Category of Accounting Domain</h3>
+</section>
+<section id="slide-org57e1653" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org57e1653">DELETE: Category of Financial Contracts</h3>
+</section>
+<section id="slide-org2dfa01b" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org2dfa01b">Real Time Finance</h3>
 </section>
 </section>
 <section>
-<section id="slide-org197b6f8" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="org197b6f8">Thank You for Your Attention!</h2>
+<section id="slide-org14896be" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org14896be">Thank You for Your Attention!</h2>
 </section>
 </section>
 </div>
