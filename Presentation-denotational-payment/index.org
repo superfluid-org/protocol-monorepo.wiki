@@ -49,7 +49,7 @@ rates _proportional_ to their number of share units, /from 20st April/.
 - *FORMAL SPECIFICATION*
   - A foundation designed using denotational semantics approach. (Conal Elliott/Lambda Jam 2015)
   - Built with compositionality in mind. (Simon Peyton Jones/Microsoft research, "Composing contracts")
-- *EFFICIENT*
+- *EFFICIE2NT*
   - A system that interprets the DSL and performs the eventual operations with as little as possible information waste.
     - Use micro payments to simulate flow of money? *NOPE*
     - Send dividens payment one by one to all share holders? *NOPE*
@@ -57,42 +57,320 @@ rates _proportional_ to their number of share units, /from 20st April/.
 ** In Conclusion
 - A system can translate payment requests written in an expressive and composable DSL (domain specific language).
 - The system should natively support for these *new payment semantics*.
-* Denotational Payment Semantics
-** Money at Syntactic Level
+* Designing Payment Semantics in Layers
+#+ATTR_ORG: :width 480
+#+ATTR_HTML: :width 60% :height 60%
+[[file:The-Levels-of-Conceptual-Interoperability-Model.png]]
+* Money at Syntactic Level
 How money is represented in the system?
-*** Value
+*** (Unaccounted) Value
+#+begin_src haskell
+class (Integral v, Default v) => Value v
+#+end_src
+- But there are no further "types" of value.
+- Let us call these values /unaccounted for/.
+*** Typed Values
+- We give value a tag, so that it can be /account for/ by sub systems.
+- We will see what are sub systems later...
+#+begin_src haskell
+-- | Typed value is an otherwise unaccounted value ~v~ with an associated ~vtag~.
+class ( TypedValueTag vtag
+      , Value v
+      ) => TypedValue tv vtag v | tv -> v, tv -> vtag where
+    untypeValue :: tv -> v
+    default untypeValue :: Coercible tv v => tv -> v
+    untypeValue = coerce
+
+-- | Tag for typed value type class using ~Typeable~ runtime information.
+class Typeable vtag => TypedValueTag vtag where
+    tappedValueTag :: Proxy vtag -> String
+#+end_src
+*** Tapped and Untapped Values
+- There are two sub classes of typed values:
+  - /Untapped typed value/ doesn't have a designated sub system. Hence any sub system can add or remove amount of this
+    type.
+  - Any /tapped typed value/ on the other hand is designed to a specific sub system. Hence only that sub system can add or
+    remove amount of this type.
+#+begin_src haskell
+-- | Untapped value type. It can be freely accessed by any sub systems.
+newtype UntappedValue v = UntappedValue v
+
+-- | Tapped value tag. It must only be accessed by its designated sub system.
+class TypedValueTag tvtag => TappedValueTag tvtag
+#+end_src
 *** Real Time Balance
-*** Monetary Unit
-** Money at Semantic Level
+- Let's call a /functorful/ of these typed value ~RealTimeBalance~.
+- Or simply view it is a list of typed values ~[untapped value, tapped value 1, tapped value 2, ...]~.
+#+begin_src haskell
+class ( Value v
+      , Foldable rtbF
+      , Monoid (rtbF v)
+      ) => RealTimeBalance rtbF v | v -> rtbF where
+
+    -- | Convert a single monetary value to a RTB value.
+    valueToRTB :: v -> rtbF v
+
+    -- | Net monetary value of a RTB value.
+    netValueOfRTB :: rtbF v -> v
+    netValueOfRTB = foldr (+) def
+
+    -- | Convert typed values to a RTB value.
+    typedValuesToRTB :: UntappedValue v -> [AnyTappedValue v] -> rtbF v
+
+    -- | Get typed values from a RTB value.
+    typedValuesFromRTB :: rtbF v -> (UntappedValue v, [AnyTappedValue v])
+#+end_src
+*** Real Time Balance Properties
+#+begin_src haskell
+-- monoid laws
+monoid_right_identity    x = (x <> mempty) `sameAs` x
+monoid_left_identity     x = (mempty <> x) `sameAs` x
+monoid_associativity a b c = ((a <> b) <> c) `sameAs` (a <> (b <> c))
+-- in addition to monoid laws, it also has some other nice properties:
+monoid_mappend_commutativity          a b =
+    (a <> b) `sameAs` (b <> a)
+rtb_identity_from_and_to_typed_values   x = -- type of x is a RealTimeBalance
+    (uncurry typedValuesToRTB . typedValuesFromRTB) x `sameAs` x
+rtb_conservation_of_net_value           x = -- type of x is a Value
+    (netValueOfRTB . valueToRTB) x == x
+#+end_src
+*** Money Distribution & Monetary Units (Current)
+- U is the set of /monetary units./
+- ν : U → N is the /value function./
+- β : U → B is the /bearer function./
+- Monetary unit examples: coins, bank notes, bank account, crypto wallet, etc.
+[[file:buldas-money-distribution.png]]
+
+Cit. buldas2021unifying - A Unifying Theory of Electronic Money and Payment Systems
+*** Superfluid's Money Distribution & Money Units
+- ν needs an additional input ctx, known as the /context/.
+- ctx should be some value that's "shared" globally in nature.
+- For example, it could be /timestamp/.
+- Further more, ν returns a RTB instead of the unaccounted value type.
+[[file:superfluid-money-distribution.png]]
+*** Review: how money is represented in the system
+[[file:money-concepts-syntactic-level.png]]
+* Money at Semantic Level
 How money should be moved in the system?
-*** Agreement Framework
-*** Agreement Monetary Unit Data
-*** Agreement Operations
-*** Instant Transfer Agreement (ITA)
-- Semantic: Party A sends an X amount of money instantly to party B.
-*** Constant Flow Agreement (CFA)
-- Semantic: Party A sends a flow of money at a constant rate ~X~ to party B.
-- How does it work?
-  - A and B shares the same context "time", when time moves balances at the same rate but opposite
-    direction for both of them.
-  - Any part can have as many "agreements" on going as needed, its all in one single value: net flow rate for the
-    party. Very scalable.
-*** Decaying Flow Agreement (DFA)
-- Semantic: Party A sends a flow of money at a decaying rate ~Λ~ to party B with a distribution limit of ~X~.
-- It has a half-life time for its flow rate determined by ~Λ~.
-- Similar to CFA it is scalable, but only for each ~Λ~ value.
-*** Bearer Abstraction
-- Parties of the agreement could consist of
-  - a single bearer (*UIDX: Universal Index*)
-  - or multiple bearers with proportional relations (*PDIDX: Proportional Distribution Index*)
-- ITA + UIDX  = Payment as how we all know it!
-- ITA + PDIDX = E.g. Dividend to share holders in one transaction.
-- CFA + UIDX  = One to one streaming payment in the most efficient way.
-- CFA + PDIDX = E.g. Elon musk sends a stream of dividends to all Tesla share holders.
-- ...
-** Money at Pragmatic Level
+** Agreement Framework
+- Let us define another concept "agreement", to represent on-going relationships between monetary units.
+- It has two parts:
+  - Agreement Monetary Unit Data.
+  - Agreement Operation.
+** Agreement Monetary Unit Data
+- It provides part of the real time balance for the monetary unit.
+
+#+begin_src haskell
+class ( SuperfluidTypes sft
+      , Monoid amud -- !! A MONOID, so that system may scale
+      ) => AgreementMonetaryUnitData amud sft | amud -> sft where
+    -- | π function -
+    --   balance provided (hear: π) by the agreement monetary unit data.
+    balanceProvidedByAgreement
+        :: amud          -- amud
+        -> SFT_TS sft    -- t !! THIS IS WHAT MAKES THINGS REAL TIME
+        -> SFT_RTB sft   -- rtb
+
+-- | Calculate the real time balance of an monetary unit at a given time.
+balanceOfAt :: (SuperfluidTypes sft, MonetaryUnit mu sft)
+    => mu -> SFT_TS sft -> SFT_RTB sft
+balanceOfAt mu t = foldr -- !! THIS IS THE: ν(u, t)
+    -- !! providedBalanceByAnyAgreement is the balanceProvidedByAgreement for the existential type
+    --    returned from agreementsOf.
+    ((<>) . (flip (providedBalanceByAnyAgreement mu) t))
+    mempty
+    (agreementsOf mu)
+#+end_src
+** Agreement Operations
+- They are the little engines that make values move.
+
+#+begin_src haskell
+class ( SuperfluidTypes sft
+      , AgreementMonetaryUnitData (AgreementMonetaryUnitDataInOperation ao) sft
+      ) => AgreementOperation ao sft | ao -> sft where
+    -- ... for brevity, removed some type definitions here...
+
+    applyAgreementOperation
+        :: amud ~ (AgreementMonetaryUnitDataInOperation ao)
+        => ao                                   -- ao
+        -> AgreementOperationData ao            -- aod
+        -> SFT_TS sft                           -- t
+        -> ( AgreementOperationData ao
+           , AgreementOperationResultF ao amud) -- (aod', aorΔ)
+#+end_src
+** Instant Transfer Agreement (ITA)
+Semantic: Party A sends an X amount of money instantly to party B.
+
+*** ITA's Monetary Unit Data
+- Built from lenses.
+- TLDR: Lens' is a data structure of a pair of getter and setter.
+
+#+begin_src haskell
+class (Default amuLs, SuperfluidTypes sft)
+    => MonetaryUnitLenses amuLs sft | amuLs -> sft where
+    untappedValue :: Lens' amuLs (UntappedValue (SFT_MVAL sft))
+#+end_src
+*** ITA's ω Function
+
+#+begin_src haskell
+newtype Operation sft = Transfer (SFT_MVAL sft)
+
+instance SuperfluidTypes sft => AgreementOperation (Operation sft) sft where
+    data AgreementOperationResultF (Operation sft) elem = OperationPartiesF
+        { transferFrom :: elem
+        , transferTo   :: elem
+        } deriving stock (Functor, Foldable, Traversable)
+
+    applyAgreementOperation (Transfer amount) acd _ = let
+        acd'  = acd
+        aorΔ = fmap ITMUD.MkMonetaryUnitData (OperationPartiesF
+                    (def & set ITMUD.untappedValue (coerce (- amount)))
+                    (def & set ITMUD.untappedValue (coerce    amount)))
+        in (acd', aorΔ)
+#+end_src
+*** ITA's Monetary Unit Data Monoid & π function
+- monoid
+#+begin_src haskell
+instance MonetaryUnitLenses amuLs sft
+    => Semigroup (MonetaryUnitData amuLs sft) where
+    (<>) (MkMonetaryUnitData a) (MkMonetaryUnitData b) =
+        let c = a & over untappedValue (+ b^.untappedValue)
+        in MkMonetaryUnitData c
+instance MonetaryUnitLenses amuLs sft
+    => Monoid (MonetaryUnitData amuLs sft) where
+    mempty = MkMonetaryUnitData def
+#+end_src
+
+- π function
+#+begin_src haskell
+instance MonetaryUnitLenses amuLs sft
+    => AgreementMonetaryUnitData (MonetaryUnitData amuLs sft) sft where
+    balanceProvidedByAgreement (MkMonetaryUnitData a) _ =
+        typedValuesToRTB (a^.untappedValue) []
+#+end_src
+*** ITA in Action
+- ~SF.transfer~ uses the ~ITA.Operation~ defined above, this is how its semantic looks like:
+#+begin_src haskell
+runToken token $ SF.transfer (ITA.OperationPartiesF bob alice) (USD 42)
+#+end_src
+
+- Well, we just redefined 1to1 instant payment using this new semantic... big deal, what's next?
+** Constant Flow Agreement (CFA)
+Semantic: Party A sends a flow of money at a constant rate ~X~ to party B.
+
+- How can it work in a nut shell?
+  - A and B shares the same context "time", when time advances A & B's balances move at the same rate but opposite
+    direction for both of them, for one single CFA agreement.
+  - Any party can have as many such CFA agreements on going as needed, its all in one single value: net flow rate for
+    the party. Thanks to the monoid structure, it is very scalable.
+
+*** CFA's Monetary Unit Data
+#+begin_src haskell
+class (Default amuLs, SuperfluidTypes sft)
+    => MonetaryUnitLenses amuLs sft | amuLs -> sft where
+    settledAt            :: Lens' amuLs (SFT_TS sft)
+    settledUntappedValue :: Lens' amuLs (UntappedValue (SFT_MVAL sft))
+    netFlowRate          :: Lens' amuLs (SFT_MVAL sft)
+instance MonetaryUnitLenses amuLs sft
+    => Semigroup (MonetaryUnitData amuLs sft) where
+    (<>) (MkMonetaryUnitData a) (MkMonetaryUnitData b) =
+        let c = a & set  settledAt            (  b^.settledAt)
+                  & over settledUntappedValue (+ b^.settledUntappedValue)
+                  & over netFlowRate          (+ b^.netFlowRate)
+        in MkMonetaryUnitData c
+#+end_src
+*** CFA's π Function
+#+begin_src haskell
+instance MonetaryUnitLenses amuLs sft
+    => AgreementMonetaryUnitData (MonetaryUnitData amuLs sft) sft where
+    balanceProvidedByAgreement (MkMonetaryUnitData a) t = typedValuesToRTB
+            ( UntappedValue $ uval_s + fr * fromIntegral (t - t_s) ) []
+        where t_s                  = a^.settledAt
+              UntappedValue uval_s = a^.settledUntappedValue
+              fr                   = a^.netFlowRate
+#+end_src
+*** CFA's ω Function
+#+begin_src haskell
+-- ... some defintions are omitted for brevity ...
+applyAgreementOperation (UpdateFlow newFlowRate) acd t' = let
+  acd' = ContractData { flow_last_updated_at = t'
+                      , flow_rate   = newFlowRate
+                      }
+  aorΔ = OperationPartiesF
+           (def & set CFMUD.settledAt t'
+                & set CFMUD.netFlowRate          (-flowRateΔ)
+                & set CFMUD.settledUntappedValue (UntappedValue $ -settledΔ)
+           )
+           (def & set CFMUD.settledAt t'
+                & set CFMUD.netFlowRate           flowRateΔ
+                & set CFMUD.settledUntappedValue (UntappedValue settledΔ)
+           )
+  in (acd', fmap CFMUD.MkMonetaryUnitData aorΔ)
+  where t         = flow_last_updated_at acd
+        fr        = flow_rate acd
+        settledΔ  = fr * fromIntegral (t' - t) -- !! KEY equition
+        flowRateΔ = newFlowRate - fr
+#+end_src
+** Decaying Flow Agreement (DFA)
+Semantic: Party A sends a flow of money at a decaying rate ~Λ~ to party B with a distribution limit of ~X~.
+
+- For recipient looks like receiving money over a decaying curve (with a half-life determined by Λ):
+  [[file:decaying-curve.png]]
+*** DFA's π Function:
+  #+begin_src haskell
+    balanceProvidedByAgreement (MkMonetaryUnitData a) t = typedValuesToRTB
+            ( UntappedValue $ ceiling $ α * exp (-λ * t_Δ) + ε ) []
+        where t_s   = a^.settledAt
+              α     = a^.αVal
+              ε     = a^.εVal
+              λ     = a^.decayingFactor
+              t_Δ   = fromIntegral (t - t_s)
+  #+end_src
+- Similar to CFA it is scalable, but only for the same ~Λ~ value.
+** Indexes for Lenses
+Challenge: How to augment previously mentioned semantics with 1 to N proportional distribution semantic?
+
+- Lenses come to the rescue.
+- Indexes are where the actual lenses are provided.
+- A reminder, lenses for the ~ConstantFlow~:
+#+begin_src haskell
+class (Default amuLs, SuperfluidTypes sft)
+    => MonetaryUnitLenses amuLs sft | amuLs -> sft where
+    settledAt            :: Lens' amuLs (SFT_TS sft)
+    settledUntappedValue :: Lens' amuLs (UntappedValue (SFT_MVAL sft))
+    netFlowRate          :: Lens' amuLs (SFT_MVAL sft)
+#+end_src
+*** Universal Indexed Lenses
+- Every monetary unit data has one and only one set of universal lenses.
+- As a result, combining ~ConstantFlow~ and universal indexed lenses gives you the 1to1 semantic agreements:
+  - Instant Transfer Agreement (ITA)
+  - Constant Flow Agreement (CFA)
+  - Decaying Flow Agreement (DFA)
+  - etc.
+- Example for CFA:
+#+begin_src haskell
+-- | Monetary unit lenses for the universal index.
+instance SuperfluidTypes sft => CFMUD.MonetaryUnitLenses (UniversalData sft) sft where
+    settledAt            = $(field 'cfa_settled_at)
+    settledUntappedValue = $(field 'cfa_settled_untapped_value)
+    netFlowRate          = $(field 'cfa_net_flow_rate)
+#+end_src
+*** Proportional Distribution Indexed Lenses
+- A publisher owns a distribution.
+- Each distribution can have any number of subscribers.
+- Each subscriber owns a number of units in the distribution.
+- Subscribers can receive money distributions from the publisher proportionally per their number of units.
+- As a result, combining ~ConstantFlow~ and proportional distribution indexed lenses gives you the 1toN semantic
+  agreements:
+  - Instant Distribution Agreement (IDA)
+  - Constant Flow Distribution Agreement
+  - Decaying Flow Distribution Agreement
+  - etc.
+** Review: money moves in the systems through agreements
+[[file:money-concepts-semantic-level.png]]
+* Money at Pragmatic Level
 - Adding compositionality and context to the system.
-** Money at Dynamic Level
+* Money at Dynamic Level
 - Dynamic semantic can mean it has the "potential to update its context".
 - Let side effects make money useful!
 * Implementations & Plans
@@ -108,16 +386,6 @@ How money should be moved in the system?
   paper[fn:peyton2000composing].
 * Money and its Categories
 ** Category of Money Distribution
-*** Current Theory (buldas2021unifying)
-- U is the set of /monetary units./
-- ν : U → N is the /value function./
-- β : U → B is the /bearer function./
-[[file:buldas-money-distribution.png]]
-*** Superfluid Contribution
-- ν needs an additional parameter η, known as the /context/.
-- η should be some value that's "shared" globally in nature.
-- For example, it could be /timestamp/.
-[[file:superfluid-money-distribution.png]]
 ** Category of Accounting Domain
 ** Category of Financial Contracts
 ** Real Time Finance
