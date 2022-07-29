@@ -599,7 +599,7 @@ Limit / Colimit.
 ** Category of Accounting Domain
 [[file:category-accounting-domain.png]]
 ** Real Time Finance:
-#+ATTR_REVEAL: :frag (fade-out roll-in)
+#+ATTR_REVEAL: :frag (roll-in)
 - Real Time Payment - A money distribution where the value of each monetary unit in it is also a function of /time/.
 - Compositionaility - The morphism of the money distribution are composed financial contracts.
 - Real Time Accounting - Natural transformations between different accounting domains (RTB of Account, Balance Sheet,
