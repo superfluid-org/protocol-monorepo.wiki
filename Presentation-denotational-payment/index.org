@@ -105,12 +105,10 @@ class Typeable vtag => TypedValueTag vtag where
     remove amount of this type.
   - An example is that, in your personal account, _untapped typed value_ is what you can still use, while _tapped typed
     value_ is what is reserved by the bank for a future transaction.
-- Code
   #+begin_src haskell
   -- | Untapped value type. It can be freely accessed by any sub systems.
   newtype UntappedValue v = UntappedValue
   instance Value v => TypedValue (UntappedValue v) UntappedValueTag v
-
   -- | Tapped value tag. It must only be accessed by its designated sub system.
   class TypedValueTag tvtag => TappedValueTag tvtag
   instance (Value v, TypedValueTag vtag) => TypedValue (TappedValue vtag v) vtag v
