@@ -1,10 +1,5 @@
 
----
-
-[Draft Version]
-[Name] TOGA Smart contract
-
----
+_Draft Version_
 
 ## Objective:
 
