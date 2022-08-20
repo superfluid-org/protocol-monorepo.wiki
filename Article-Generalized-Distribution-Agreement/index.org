@@ -6,7 +6,6 @@
 #+HTML_HEAD: <style>pre.src {background-color: #303030; color: #e5e5e5;}</style>
 
 * Generalized Distribution Payment Semantics
-
 Think of the following hypothetical payment requests:
 
 - Microsoft requests to send _$0.42 per share_ to _all its share holders_ /on the next ex-dividend date/.
@@ -20,16 +19,11 @@ And this is the central question to the design of the generalized distribution a
 its payment semantics[fn:denotational-design].
 
 In this article we will go through some maths in its specification.
-
 * General Constructions
-
 The key concepts of a distribution agreement are: /publishers/, /subscribers/ and /indexes/, whereby:
-
 - A publisher distributes money through a index to the subscribers of the index.
 - An index records proportions of distributions at which each of its subscribers should receive.
-
 ** Proportional Distribution and Units
-
 For the purpose of this article, the index is limited to being /proportional distribution index/. In this form, each
 subscriber subscribes to a number of /units/ of the index. And number of units determines the proportional amounts
 subscribers should receive from the distributions. You can think of dividend payments from Microsoft to its share
@@ -37,9 +31,7 @@ holders is such example, where the number of shares at ex-div date determines yo
 date.
 
 The name of the semantic function for subscribers is ~updateSubscription~.
-
 ** Distribution Curve
-
 The function of which how the publisher distributes money is the /distribution curve/.
 
 Distribution curve can be any arbitrary continuous function, but for a practical solvency response system (in this case,
@@ -54,24 +46,24 @@ For the purpose of this article, we will also explore the constant flow distribu
 one big flow at a constant flow rate to all its subscribers, where subscribers proportionally gets smaller flows
 according to their number of units. The name of the semantic function for the publisher of a constant flow distribution
 index is ~updateConstantFlowDistributionRate~.
-
 ** Computation Complexity
-
 On a note of space complexity, for a publisher, the cost of storing its indexes is constant ~O(1).~ But for the
 subscribers, it is rather of linear ~O(N)~, for reasons this article will not elaborate more on.
 
 Since to calculate current balance of a subscriber, it is necessary to iterate through all its subscriptions, the time
 complexity story is the same for subscribers.
-
 ** General Principles
-
-Key common variables:
+*Common variables*
 
 - ~t_s~: settled at
 - ~sv~: settled value
-- For publisher:
+
+*Variables for publisher*
+
   - ~vpu~: value per unit (of the index).
-- For subscriber:
+
+*Variable For subscriber*
+
   - ~svpu~: settled value per unit (of each subscriber).
 
 How these variables are updated:
@@ -81,38 +73,28 @@ How these variables are updated:
 2. Publisher's balance curve is indistinguishable between sending to 1 participant to N subscribers. This observation
    also leads to the design of using "lens abstraction"[fn:lens-abstraction] when defining the specification.
 3. A subscriber's ~svpu~ is updated only when a subscriber operation applied to it.
-
 * Instant Distribution Operations
-
 Let's first have a look how the instant distribution index work for its operations (~updateSubscription~ &
 ~distributeValue~). This will solve the puzzle of how can Microsoft sends dividends to all its shareholders using the
 least amount of transactions.
-
 ** Publisher Balance Function
 Per principle (2), balance function for publisher is the same as a simple 1 to 1 instant transfer, which is simply
 a constant function of a fixed value settled per principle (1).
-
 ** Subscriber Balance Function
 Balance function for subscriber is:
 
 #+begin_src haskell
 sv + floor (u * fromIntegral (vpu - svpu))
 #+end_src
-
 ** Example
-
 Here is an illustrate an example case per principle (1):
 
 [[./ida-example1.png]]
-
 * Constant Flow Distribution
-
 Now let's have a look of a more complex case, the constant flow distribution operations (~updateSubscription~ &
 ~updateConstantFlowDistribution~). This will solve the puzzle of how can Elon Musk sends a flow of dividends to all of his
 "followers".
-
 ** Constant Flow Formula and Its Lenses
-
 First of all, the constant flow formula are provided through the lens abstraction, it is just a fancy way of saying some
 of the values of the formula are provided are a set of functions themselves:
 
@@ -133,9 +115,7 @@ of the values of the formula are provided are a set of functions themselves:
 
 What really matters above is the formula in *b*, and knowing that it needs three set of lenses: ~settledAt~, ~settledValue~
 and ~netFlowRate~ to be able to compute.
-
 ** Publisher Balance Function
-
 Per principle (2), balance function for publisher is the same as the 1 to 1 constant flow, hence its lenses are trivial:
 
 #+begin_src haskell
@@ -150,9 +130,7 @@ data PublisherData sft = PublisherData
     settledValue = $(field 'pub_settled_value)
     netFlowRate  = $(field 'pub_total_flow_rate)
 #+end_src
-
 ** Subscriber Balance Function
-
 Balance function for subscriber is a tad more complex but still succinct. It is also provided through a set of constant
 flow lenses:
 
@@ -178,18 +156,14 @@ In addition to the common variables:
 - In ~settledValue~ function, ~t_dc~ is the ~s_t~ of the publisher side, while ~t_sc~ is the ~s_t~ of the subscriber side.
 
 The following visual example should show you how all these formulas compose together nicely.
-
 ** Example
-
 Here is an illustrate an example case per principle (1):
 
 [[./cfda-example1.png]]
 
 It should show why ~compensatedVpuΔ~ was needed behind the lens abstraction in the "bar sticks algebra" on the bottom
 right side.
-
 * Inductively Covering All Cases
-
 Now that we seem to have the basic formulas for both Instant Distribution and Constant Flow Distributions figured
 out, how do we know it can work for all cases?
 
@@ -257,9 +231,7 @@ tests = describe "ConstantFlowDistributionAgreement properties" $ do
     it "CFDA operations produces zero balance sum between 1 pub & 2 subs" $ property ao_1pub2subs_zero_sum_balance
     it "CFDA operations produces zero balance sum between 2 pubs & 1 sub" $ property ao_2pubs1sub_zero_sum_balance
 #+end_src
-
 * What Is Next
-
 The maths covered here form the foundation of how general distribution can work in practice, hence enabling new payment
 semantics that can be performed efficiently in superfluid-style payment system.
 
@@ -277,6 +249,8 @@ Other Useful Links:
 - Build with Superfluid, [[http://docs.superfluid.finance/][read our docs]] and [[http://discord.superfluid.finance/][join the conversation]].
 - Visit our [[https://www.superfluid.finance/][Website]] or [[https://github.com/superfluid-finance][GitHub]], follow us on [[https://twitter.com/intent/follow?screen_name=Superfluid_HQ][Twitter]], [[http://discord.superfluid.finance/][Discord]] or [[https://www.linkedin.com/company/superfluid/][LinkedIn]].
 
+Article source code:
+https://raw.githubusercontent.com/wiki/superfluid-finance/protocol-monorepo/Presentation-denotational-payment/index.org
 * Footnotes
 
 [fn:lens-abstraction] https://golem.ph.utexas.edu/category/2020/01/profunctor_optics_the_categori.html
@@ -285,5 +259,3 @@ Other Useful Links:
 (2009).
 
 [fn:quickcheck] https://en.wikipedia.org/wiki/QuickCheck
-
-Article source code: https://raw.githubusercontent.com/wiki/superfluid-finance/protocol-monorepo/Presentation-denotational-payment/index.org

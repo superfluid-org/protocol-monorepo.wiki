@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2022-08-20 Sat 20:33 -->
+<!-- 2022-08-20 Sat 20:39 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Superfluid Tech Deep Dives - Maths of Generalized Distribution Agreements</title>
@@ -16,6 +16,10 @@
 <script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/lib/js/jquery.stickytableheaders.min.js"></script>
 <script type="text/javascript" src="https://fniessen.github.io/org-html-themes/src/readtheorg_theme/js/readtheorg.js"></script>
 <style>pre.src {background-color: #303030; color: #e5e5e5;}</style>
+<style type="text/css">
+ pre.src {background-color: #2e3436; color: #eeeeec;}</style>
+<style type="text/css">
+ pre.src {background-color: #2e3436; color: #eeeeec;}</style>
 <style type="text/css">
  pre.src {background-color: #2e3436; color: #eeeeec;}</style>
 <script type="text/javascript">
@@ -72,38 +76,38 @@ for the JavaScript code in this tag.
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents">
 <ul>
-<li><a href="#org83eb7ac">1. Generalized Distribution Payment Semantics</a></li>
-<li><a href="#org5c68efd">2. General Constructions</a>
+<li><a href="#orga7a1103">1. Generalized Distribution Payment Semantics</a></li>
+<li><a href="#org46d9ff9">2. General Constructions</a>
 <ul>
-<li><a href="#orgc14396a">2.1. Proportional Distribution and Units</a></li>
-<li><a href="#orgfc47946">2.2. Distribution Curve</a></li>
-<li><a href="#org6f1ff00">2.3. Computation Complexity</a></li>
-<li><a href="#orgdb2f2c2">2.4. General Principles</a></li>
+<li><a href="#orgf58fb58">2.1. Proportional Distribution and Units</a></li>
+<li><a href="#orgf0b8170">2.2. Distribution Curve</a></li>
+<li><a href="#orgef5739c">2.3. Computation Complexity</a></li>
+<li><a href="#org07b8441">2.4. General Principles</a></li>
 </ul>
 </li>
-<li><a href="#org4409f73">3. Instant Distribution Operations</a>
+<li><a href="#org469ea24">3. Instant Distribution Operations</a>
 <ul>
-<li><a href="#org716aa63">3.1. Publisher Balance Function</a></li>
-<li><a href="#orgfe47248">3.2. Subscriber Balance Function</a></li>
-<li><a href="#org4d13b45">3.3. Example</a></li>
+<li><a href="#org7580405">3.1. Publisher Balance Function</a></li>
+<li><a href="#org3c28751">3.2. Subscriber Balance Function</a></li>
+<li><a href="#org7d0a4ab">3.3. Example</a></li>
 </ul>
 </li>
-<li><a href="#org2bf4964">4. Constant Flow Distribution</a>
+<li><a href="#orgdf35f3d">4. Constant Flow Distribution</a>
 <ul>
-<li><a href="#org10ede83">4.1. Constant Flow Formula and Its Lenses</a></li>
-<li><a href="#org5d3352b">4.2. Publisher Balance Function</a></li>
-<li><a href="#orgbf787d7">4.3. Subscriber Balance Function</a></li>
-<li><a href="#orgaa785aa">4.4. Example</a></li>
+<li><a href="#org5094f87">4.1. Constant Flow Formula and Its Lenses</a></li>
+<li><a href="#orgf6ecaa4">4.2. Publisher Balance Function</a></li>
+<li><a href="#org91c2af8">4.3. Subscriber Balance Function</a></li>
+<li><a href="#org6369666">4.4. Example</a></li>
 </ul>
 </li>
-<li><a href="#orgdd245ee">5. Inductively Covering All Cases</a></li>
-<li><a href="#org09b85c9">6. What Is Next</a></li>
+<li><a href="#org3fd21f7">5. Inductively Covering All Cases</a></li>
+<li><a href="#orgf6d13ed">6. What Is Next</a></li>
 </ul>
 </div>
 </div>
 
-<div id="outline-container-org83eb7ac" class="outline-2">
-<h2 id="org83eb7ac"><span class="section-number-2">1</span> Generalized Distribution Payment Semantics</h2>
+<div id="outline-container-orga7a1103" class="outline-2">
+<h2 id="orga7a1103"><span class="section-number-2">1</span> Generalized Distribution Payment Semantics</h2>
 <div class="outline-text-2" id="text-1">
 <p>
 Think of the following hypothetical payment requests:
@@ -130,22 +134,19 @@ In this article we will go through some maths in its specification.
 </p>
 </div>
 </div>
-
-<div id="outline-container-org5c68efd" class="outline-2">
-<h2 id="org5c68efd"><span class="section-number-2">2</span> General Constructions</h2>
+<div id="outline-container-org46d9ff9" class="outline-2">
+<h2 id="org46d9ff9"><span class="section-number-2">2</span> General Constructions</h2>
 <div class="outline-text-2" id="text-2">
 <p>
 The key concepts of a distribution agreement are: <i>publishers</i>, <i>subscribers</i> and <i>indexes</i>, whereby:
 </p>
-
 <ul class="org-ul">
 <li>A publisher distributes money through a index to the subscribers of the index.</li>
 <li>An index records proportions of distributions at which each of its subscribers should receive.</li>
 </ul>
 </div>
-
-<div id="outline-container-orgc14396a" class="outline-3">
-<h3 id="orgc14396a"><span class="section-number-3">2.1</span> Proportional Distribution and Units</h3>
+<div id="outline-container-orgf58fb58" class="outline-3">
+<h3 id="orgf58fb58"><span class="section-number-3">2.1</span> Proportional Distribution and Units</h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 For the purpose of this article, the index is limited to being <i>proportional distribution index</i>. In this form, each
@@ -160,9 +161,8 @@ The name of the semantic function for subscribers is <code>updateSubscription</c
 </p>
 </div>
 </div>
-
-<div id="outline-container-orgfc47946" class="outline-3">
-<h3 id="orgfc47946"><span class="section-number-3">2.2</span> Distribution Curve</h3>
+<div id="outline-container-orgf0b8170" class="outline-3">
+<h3 id="orgf0b8170"><span class="section-number-3">2.2</span> Distribution Curve</h3>
 <div class="outline-text-3" id="text-2-2">
 <p>
 The function of which how the publisher distributes money is the <i>distribution curve</i>.
@@ -188,9 +188,8 @@ index is <code>updateConstantFlowDistributionRate</code>.
 </p>
 </div>
 </div>
-
-<div id="outline-container-org6f1ff00" class="outline-3">
-<h3 id="org6f1ff00"><span class="section-number-3">2.3</span> Computation Complexity</h3>
+<div id="outline-container-orgef5739c" class="outline-3">
+<h3 id="orgef5739c"><span class="section-number-3">2.3</span> Computation Complexity</h3>
 <div class="outline-text-3" id="text-2-3">
 <p>
 On a note of space complexity, for a publisher, the cost of storing its indexes is constant <code>O(1).</code> But for the
@@ -203,25 +202,32 @@ complexity story is the same for subscribers.
 </p>
 </div>
 </div>
-
-<div id="outline-container-orgdb2f2c2" class="outline-3">
-<h3 id="orgdb2f2c2"><span class="section-number-3">2.4</span> General Principles</h3>
+<div id="outline-container-org07b8441" class="outline-3">
+<h3 id="org07b8441"><span class="section-number-3">2.4</span> General Principles</h3>
 <div class="outline-text-3" id="text-2-4">
 <p>
-Key common variables:
+<b>Common variables</b>
 </p>
 
 <ul class="org-ul">
 <li><code>t_s</code>: settled at</li>
 <li><code>sv</code>: settled value</li>
-<li>For publisher:
+</ul>
+
+<p>
+<b>Variables for publisher</b>
+</p>
+
 <ul class="org-ul">
 <li><code>vpu</code>: value per unit (of the index).</li>
-</ul></li>
-<li>For subscriber:
+</ul>
+
+<p>
+<b>Variable For subscriber</b>
+</p>
+
 <ul class="org-ul">
 <li><code>svpu</code>: settled value per unit (of each subscriber).</li>
-</ul></li>
 </ul>
 
 <p>
@@ -238,9 +244,8 @@ also leads to the design of using "lens abstraction"<sup><a id="fnr.2" class="fo
 </div>
 </div>
 </div>
-
-<div id="outline-container-org4409f73" class="outline-2">
-<h2 id="org4409f73"><span class="section-number-2">3</span> Instant Distribution Operations</h2>
+<div id="outline-container-org469ea24" class="outline-2">
+<h2 id="org469ea24"><span class="section-number-2">3</span> Instant Distribution Operations</h2>
 <div class="outline-text-2" id="text-3">
 <p>
 Let's first have a look how the instant distribution index work for its operations (<code>updateSubscription</code> &amp;
@@ -248,9 +253,8 @@ Let's first have a look how the instant distribution index work for its operatio
 least amount of transactions.
 </p>
 </div>
-
-<div id="outline-container-org716aa63" class="outline-3">
-<h3 id="org716aa63"><span class="section-number-3">3.1</span> Publisher Balance Function</h3>
+<div id="outline-container-org7580405" class="outline-3">
+<h3 id="org7580405"><span class="section-number-3">3.1</span> Publisher Balance Function</h3>
 <div class="outline-text-3" id="text-3-1">
 <p>
 Per principle (2), balance function for publisher is the same as a simple 1 to 1 instant transfer, which is simply
@@ -258,9 +262,8 @@ a constant function of a fixed value settled per principle (1).
 </p>
 </div>
 </div>
-
-<div id="outline-container-orgfe47248" class="outline-3">
-<h3 id="orgfe47248"><span class="section-number-3">3.2</span> Subscriber Balance Function</h3>
+<div id="outline-container-org3c28751" class="outline-3">
+<h3 id="org3c28751"><span class="section-number-3">3.2</span> Subscriber Balance Function</h3>
 <div class="outline-text-3" id="text-3-2">
 <p>
 Balance function for subscriber is:
@@ -272,9 +275,8 @@ Balance function for subscriber is:
 </div>
 </div>
 </div>
-
-<div id="outline-container-org4d13b45" class="outline-3">
-<h3 id="org4d13b45"><span class="section-number-3">3.3</span> Example</h3>
+<div id="outline-container-org7d0a4ab" class="outline-3">
+<h3 id="org7d0a4ab"><span class="section-number-3">3.3</span> Example</h3>
 <div class="outline-text-3" id="text-3-3">
 <p>
 Here is an illustrate an example case per principle (1):
@@ -288,9 +290,8 @@ Here is an illustrate an example case per principle (1):
 </div>
 </div>
 </div>
-
-<div id="outline-container-org2bf4964" class="outline-2">
-<h2 id="org2bf4964"><span class="section-number-2">4</span> Constant Flow Distribution</h2>
+<div id="outline-container-orgdf35f3d" class="outline-2">
+<h2 id="orgdf35f3d"><span class="section-number-2">4</span> Constant Flow Distribution</h2>
 <div class="outline-text-2" id="text-4">
 <p>
 Now let's have a look of a more complex case, the constant flow distribution operations (<code>updateSubscription</code> &amp;
@@ -298,9 +299,8 @@ Now let's have a look of a more complex case, the constant flow distribution ope
 "followers".
 </p>
 </div>
-
-<div id="outline-container-org10ede83" class="outline-3">
-<h3 id="org10ede83"><span class="section-number-3">4.1</span> Constant Flow Formula and Its Lenses</h3>
+<div id="outline-container-org5094f87" class="outline-3">
+<h3 id="org5094f87"><span class="section-number-3">4.1</span> Constant Flow Formula and Its Lenses</h3>
 <div class="outline-text-3" id="text-4-1">
 <p>
 First of all, the constant flow formula are provided through the lens abstraction, it is just a fancy way of saying some
@@ -329,9 +329,8 @@ and <code>netFlowRate</code> to be able to compute.
 </p>
 </div>
 </div>
-
-<div id="outline-container-org5d3352b" class="outline-3">
-<h3 id="org5d3352b"><span class="section-number-3">4.2</span> Publisher Balance Function</h3>
+<div id="outline-container-orgf6ecaa4" class="outline-3">
+<h3 id="orgf6ecaa4"><span class="section-number-3">4.2</span> Publisher Balance Function</h3>
 <div class="outline-text-3" id="text-4-2">
 <p>
 Per principle (2), balance function for publisher is the same as the 1 to 1 constant flow, hence its lenses are trivial:
@@ -352,9 +351,8 @@ Per principle (2), balance function for publisher is the same as the 1 to 1 cons
 </div>
 </div>
 </div>
-
-<div id="outline-container-orgbf787d7" class="outline-3">
-<h3 id="orgbf787d7"><span class="section-number-3">4.3</span> Subscriber Balance Function</h3>
+<div id="outline-container-org91c2af8" class="outline-3">
+<h3 id="org91c2af8"><span class="section-number-3">4.3</span> Subscriber Balance Function</h3>
 <div class="outline-text-3" id="text-4-3">
 <p>
 Balance function for subscriber is a tad more complex but still succinct. It is also provided through a set of constant
@@ -392,9 +390,8 @@ The following visual example should show you how all these formulas compose toge
 </p>
 </div>
 </div>
-
-<div id="outline-container-orgaa785aa" class="outline-3">
-<h3 id="orgaa785aa"><span class="section-number-3">4.4</span> Example</h3>
+<div id="outline-container-org6369666" class="outline-3">
+<h3 id="org6369666"><span class="section-number-3">4.4</span> Example</h3>
 <div class="outline-text-3" id="text-4-4">
 <p>
 Here is an illustrate an example case per principle (1):
@@ -413,9 +410,8 @@ right side.
 </div>
 </div>
 </div>
-
-<div id="outline-container-orgdd245ee" class="outline-2">
-<h2 id="orgdd245ee"><span class="section-number-2">5</span> Inductively Covering All Cases</h2>
+<div id="outline-container-org3fd21f7" class="outline-2">
+<h2 id="org3fd21f7"><span class="section-number-2">5</span> Inductively Covering All Cases</h2>
 <div class="outline-text-2" id="text-5">
 <p>
 Now that we seem to have the basic formulas for both Instant Distribution and Constant Flow Distributions figured
@@ -505,9 +501,8 @@ properties:
 </div>
 </div>
 </div>
-
-<div id="outline-container-org09b85c9" class="outline-2">
-<h2 id="org09b85c9"><span class="section-number-2">6</span> What Is Next</h2>
+<div id="outline-container-orgf6d13ed" class="outline-2">
+<h2 id="orgf6d13ed"><span class="section-number-2">6</span> What Is Next</h2>
 <div class="outline-text-2" id="text-6">
 <p>
 The maths covered here form the foundation of how general distribution can work in practice, hence enabling new payment
@@ -535,6 +530,11 @@ Other Useful Links:
 <li>Build with Superfluid, <a href="http://docs.superfluid.finance/">read our docs</a> and <a href="http://discord.superfluid.finance/">join the conversation</a>.</li>
 <li>Visit our <a href="https://www.superfluid.finance/">Website</a> or <a href="https://github.com/superfluid-finance">GitHub</a>, follow us on <a href="https://twitter.com/intent/follow?screen_name=Superfluid_HQ">Twitter</a>, <a href="http://discord.superfluid.finance/">Discord</a> or <a href="https://www.linkedin.com/company/superfluid/">LinkedIn</a>.</li>
 </ul>
+
+<p>
+Article source code:
+<a href="https://raw.githubusercontent.com/wiki/superfluid-finance/protocol-monorepo/Presentation-denotational-payment/index.org">https://raw.githubusercontent.com/wiki/superfluid-finance/protocol-monorepo/Presentation-denotational-payment/index.org</a>
+</p>
 </div>
 </div>
 <div id="footnotes">
@@ -552,10 +552,7 @@ Elliott, Conal. "Denotational design with type class morphisms." extended versio
 
 <div class="footdef"><sup><a id="fn.3" class="footnum" href="#fnr.3">3</a></sup> <div class="footpara"><p class="footpara">
 <a href="https://en.wikipedia.org/wiki/QuickCheck">https://en.wikipedia.org/wiki/QuickCheck</a>
-</p>
-
-<p class="footpara">
-Article source code: <a href="https://raw.githubusercontent.com/wiki/superfluid-finance/protocol-monorepo/Presentation-denotational-payment/index.org">https://raw.githubusercontent.com/wiki/superfluid-finance/protocol-monorepo/Presentation-denotational-payment/index.org</a></p></div></div>
+</p></div></div>
 
 
 </div>
@@ -563,7 +560,7 @@ Article source code: <a href="https://raw.githubusercontent.com/wiki/superfluid-
 <div id="postamble" class="status">
 <p class="date">Date: 2022-08-18</p>
 <p class="author">Author: Miao, ZhiCheng (hellwolf)</p>
-<p class="date">Created: 2022-08-20 Sat 20:33</p>
+<p class="date">Created: 2022-08-20 Sat 20:39</p>
 <p class="validation"><a href="http://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>
