@@ -3,7 +3,7 @@
 #+Email: miao@superfluid.finance
 #+Date: 2022-08-18
 #+SETUPFILE: https://raw.githubusercontent.com/fniessen/org-html-themes/master/org/theme-readtheorg.setup
-
+#+HTML_HEAD: <style>pre.src {background-color: #303030; color: #e5e5e5;}</style>
 
 * Generalized Distribution Payment Semantics
 
@@ -285,3 +285,5 @@ Other Useful Links:
 (2009).
 
 [fn:quickcheck] https://en.wikipedia.org/wiki/QuickCheck
+
+Article source code: https://raw.githubusercontent.com/wiki/superfluid-finance/protocol-monorepo/Presentation-denotational-payment/index.org
