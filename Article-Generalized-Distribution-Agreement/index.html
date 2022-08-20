@@ -1,0 +1,743 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<!-- 2022-08-20 Sat 19:41 -->
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Superfluid Tech Deep Dives - Maths of Generalized Distribution Agreements</title>
+<meta name="generator" content="Org mode" />
+<meta name="author" content="Miao, ZhiCheng (hellwolf)" />
+<style type="text/css">
+ <!--/*--><![CDATA[/*><!--*/
+  .title  { text-align: center;
+             margin-bottom: .2em; }
+  .subtitle { text-align: center;
+              font-size: medium;
+              font-weight: bold;
+              margin-top:0; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { font-family: monospace; color: green; }
+  .priority { font-family: monospace; color: orange; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #ccc;
+    box-shadow: 3px 3px 3px #eee;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: visible;
+    padding-top: 1.2em;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    background-color: white;
+    top: -10px;
+    right: 10px;
+    padding: 3px;
+    border: 1px solid black;
+  }
+  pre.src:hover:before { display: inline;}
+  /* Languages per Org manual */
+  pre.src-asymptote:before { content: 'Asymptote'; }
+  pre.src-awk:before { content: 'Awk'; }
+  pre.src-C:before { content: 'C'; }
+  /* pre.src-C++ doesn't work in CSS */
+  pre.src-clojure:before { content: 'Clojure'; }
+  pre.src-css:before { content: 'CSS'; }
+  pre.src-D:before { content: 'D'; }
+  pre.src-ditaa:before { content: 'ditaa'; }
+  pre.src-dot:before { content: 'Graphviz'; }
+  pre.src-calc:before { content: 'Emacs Calc'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-fortran:before { content: 'Fortran'; }
+  pre.src-gnuplot:before { content: 'gnuplot'; }
+  pre.src-haskell:before { content: 'Haskell'; }
+  pre.src-hledger:before { content: 'hledger'; }
+  pre.src-java:before { content: 'Java'; }
+  pre.src-js:before { content: 'Javascript'; }
+  pre.src-latex:before { content: 'LaTeX'; }
+  pre.src-ledger:before { content: 'Ledger'; }
+  pre.src-lisp:before { content: 'Lisp'; }
+  pre.src-lilypond:before { content: 'Lilypond'; }
+  pre.src-lua:before { content: 'Lua'; }
+  pre.src-matlab:before { content: 'MATLAB'; }
+  pre.src-mscgen:before { content: 'Mscgen'; }
+  pre.src-ocaml:before { content: 'Objective Caml'; }
+  pre.src-octave:before { content: 'Octave'; }
+  pre.src-org:before { content: 'Org mode'; }
+  pre.src-oz:before { content: 'OZ'; }
+  pre.src-plantuml:before { content: 'Plantuml'; }
+  pre.src-processing:before { content: 'Processing.js'; }
+  pre.src-python:before { content: 'Python'; }
+  pre.src-R:before { content: 'R'; }
+  pre.src-ruby:before { content: 'Ruby'; }
+  pre.src-sass:before { content: 'Sass'; }
+  pre.src-scheme:before { content: 'Scheme'; }
+  pre.src-screen:before { content: 'Gnu Screen'; }
+  pre.src-sed:before { content: 'Sed'; }
+  pre.src-sh:before { content: 'shell'; }
+  pre.src-sql:before { content: 'SQL'; }
+  pre.src-sqlite:before { content: 'SQLite'; }
+  /* additional languages in org.el's org-babel-load-languages alist */
+  pre.src-forth:before { content: 'Forth'; }
+  pre.src-io:before { content: 'IO'; }
+  pre.src-J:before { content: 'J'; }
+  pre.src-makefile:before { content: 'Makefile'; }
+  pre.src-maxima:before { content: 'Maxima'; }
+  pre.src-perl:before { content: 'Perl'; }
+  pre.src-picolisp:before { content: 'Pico Lisp'; }
+  pre.src-scala:before { content: 'Scala'; }
+  pre.src-shell:before { content: 'Shell Script'; }
+  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
+  /* additional language identifiers per "defun org-babel-execute"
+       in ob-*.el */
+  pre.src-cpp:before  { content: 'C++'; }
+  pre.src-abc:before  { content: 'ABC'; }
+  pre.src-coq:before  { content: 'Coq'; }
+  pre.src-groovy:before  { content: 'Groovy'; }
+  /* additional language identifiers from org-babel-shell-names in
+     ob-shell.el: ob-shell is the only babel language using a lambda to put
+     the execution function name together. */
+  pre.src-bash:before  { content: 'bash'; }
+  pre.src-csh:before  { content: 'csh'; }
+  pre.src-ash:before  { content: 'ash'; }
+  pre.src-dash:before  { content: 'dash'; }
+  pre.src-ksh:before  { content: 'ksh'; }
+  pre.src-mksh:before  { content: 'mksh'; }
+  pre.src-posh:before  { content: 'posh'; }
+  /* Additional Emacs modes also supported by the LaTeX listings package */
+  pre.src-ada:before { content: 'Ada'; }
+  pre.src-asm:before { content: 'Assembler'; }
+  pre.src-caml:before { content: 'Caml'; }
+  pre.src-delphi:before { content: 'Delphi'; }
+  pre.src-html:before { content: 'HTML'; }
+  pre.src-idl:before { content: 'IDL'; }
+  pre.src-mercury:before { content: 'Mercury'; }
+  pre.src-metapost:before { content: 'MetaPost'; }
+  pre.src-modula-2:before { content: 'Modula-2'; }
+  pre.src-pascal:before { content: 'Pascal'; }
+  pre.src-ps:before { content: 'PostScript'; }
+  pre.src-prolog:before { content: 'Prolog'; }
+  pre.src-simula:before { content: 'Simula'; }
+  pre.src-tcl:before { content: 'tcl'; }
+  pre.src-tex:before { content: 'TeX'; }
+  pre.src-plain-tex:before { content: 'Plain TeX'; }
+  pre.src-verilog:before { content: 'Verilog'; }
+  pre.src-vhdl:before { content: 'VHDL'; }
+  pre.src-xml:before { content: 'XML'; }
+  pre.src-nxml:before { content: 'XML'; }
+  /* add a generic configuration mode; LaTeX export needs an additional
+     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
+  pre.src-conf:before { content: 'Configuration File'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.org-right  { text-align: center;  }
+  th.org-left   { text-align: center;   }
+  th.org-center { text-align: center; }
+  td.org-right  { text-align: right;  }
+  td.org-left   { text-align: left;   }
+  td.org-center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara { display: inline; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .equation-container {
+    display: table;
+    text-align: center;
+    width: 100%;
+  }
+  .equation {
+    vertical-align: middle;
+  }
+  .equation-label {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  .org-svg { width: 90%; }
+  /*]]>*/-->
+</style>
+<style>pre.src {background-color: #303030; color: #e5e5e5;}</style>
+<script type="text/javascript">
+/*
+@licstart  The following is the entire license notice for the
+JavaScript code in this tag.
+
+Copyright (C) 2012-2020 Free Software Foundation, Inc.
+
+The JavaScript code in this tag is free software: you can
+redistribute it and/or modify it under the terms of the GNU
+General Public License (GNU GPL) as published by the Free Software
+Foundation, either version 3 of the License, or (at your option)
+any later version.  The code is distributed WITHOUT ANY WARRANTY;
+without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE.  See the GNU GPL for more details.
+
+As additional permission under GNU GPL version 3 section 7, you
+may distribute non-source (e.g., minimized or compacted) forms of
+that code without the copy of the GNU GPL normally required by
+section 4, provided you include this license notice and a URL
+through which recipients can access the Corresponding Source.
+
+
+@licend  The above is the entire license notice
+for the JavaScript code in this tag.
+*/
+<!--/*--><![CDATA[/*><!--*/
+ function CodeHighlightOn(elem, id)
+ {
+   var target = document.getElementById(id);
+   if(null != target) {
+     elem.cacheClassElem = elem.className;
+     elem.cacheClassTarget = target.className;
+     target.className = "code-highlighted";
+     elem.className   = "code-highlighted";
+   }
+ }
+ function CodeHighlightOff(elem, id)
+ {
+   var target = document.getElementById(id);
+   if(elem.cacheClassElem)
+     elem.className = elem.cacheClassElem;
+   if(elem.cacheClassTarget)
+     target.className = elem.cacheClassTarget;
+ }
+/*]]>*///-->
+</script>
+</head>
+<body>
+<div id="content">
+<h1 class="title">Superfluid Tech Deep Dives - Maths of Generalized Distribution Agreements</h1>
+<div id="table-of-contents">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents">
+<ul>
+<li><a href="#orgcb4ae05">1. Generalized Distribution Payment Semantics</a></li>
+<li><a href="#orgc1966ba">2. General Constructions</a>
+<ul>
+<li><a href="#orgcade4fd">2.1. Proportional Distribution and Units</a></li>
+<li><a href="#orgbadc0a5">2.2. Distribution Curve</a></li>
+<li><a href="#org9bdb630">2.3. Computation Complexity</a></li>
+<li><a href="#org13af9cb">2.4. General Principles</a></li>
+</ul>
+</li>
+<li><a href="#orgcce3f4b">3. Instant Distribution Operations</a>
+<ul>
+<li><a href="#orgd754697">3.1. Publisher Balance Function</a></li>
+<li><a href="#org71b0087">3.2. Subscriber Balance Function</a></li>
+<li><a href="#org5c7e5d1">3.3. Example</a></li>
+</ul>
+</li>
+<li><a href="#org41d3707">4. Constant Flow Distribution</a>
+<ul>
+<li><a href="#orge4ea99a">4.1. Constant Flow Formula and Its Lenses</a></li>
+<li><a href="#org6e64669">4.2. Publisher Balance Function</a></li>
+<li><a href="#org2b9d207">4.3. Subscriber Balance Function</a></li>
+<li><a href="#org24c4d67">4.4. Example</a></li>
+</ul>
+</li>
+<li><a href="#org8375007">5. Inductively Covering All Cases</a></li>
+<li><a href="#org1e2df8b">6. What Is Next</a></li>
+</ul>
+</div>
+</div>
+
+<div id="outline-container-orgcb4ae05" class="outline-2">
+<h2 id="orgcb4ae05"><span class="section-number-2">1</span> Generalized Distribution Payment Semantics</h2>
+<div class="outline-text-2" id="text-1">
+<p>
+Think of the following hypothetical payment requests:
+</p>
+
+<ul class="org-ul">
+<li>Microsoft requests to send <span class="underline">$0.42 per share</span> to <span class="underline">all its share holders</span> <i>on the next ex-dividend date</i>.</li>
+<li>Elon Musk requests to send a <span class="underline">constant flow of money</span> at €4.2B per 360 days <span class="underline">to all its share holders</span> with individual
+flow rates <span class="underline">proportional</span> to their number of share units, <i>from 20st April</i>.</li>
+</ul>
+
+<p>
+How do we perform these payment requests in a payment system in a way that there are as least amount messages
+(transactions) happening as possible?
+</p>
+
+<p>
+And this is the central question to the design of the generalized distribution agreements, and those are the examples of
+its payment semantics<sup><a id="fnr.1" class="footref" href="#fn.1">1</a></sup>.
+</p>
+
+<p>
+In this article we will go through some maths in its specification.
+</p>
+</div>
+</div>
+
+<div id="outline-container-orgc1966ba" class="outline-2">
+<h2 id="orgc1966ba"><span class="section-number-2">2</span> General Constructions</h2>
+<div class="outline-text-2" id="text-2">
+<p>
+The key concepts of a distribution agreement are: <i>publishers</i>, <i>subscribers</i> and <i>indexes</i>, whereby:
+</p>
+
+<ul class="org-ul">
+<li>A publisher distributes money through a index to the subscribers of the index.</li>
+<li>An index records proportions of distributions at which each of its subscribers should receive.</li>
+</ul>
+</div>
+
+<div id="outline-container-orgcade4fd" class="outline-3">
+<h3 id="orgcade4fd"><span class="section-number-3">2.1</span> Proportional Distribution and Units</h3>
+<div class="outline-text-3" id="text-2-1">
+<p>
+For the purpose of this article, the index is limited to being <i>proportional distribution index</i>. In this form, each
+subscriber subscribes to a number of <i>units</i> of the index. And number of units determines the proportional amounts
+subscribers should receive from the distributions. You can think of dividend payments from Microsoft to its share
+holders is such example, where the number of shares at ex-div date determines your dividend payout amount at the payout
+date.
+</p>
+
+<p>
+The name of the semantic function for subscribers is <code>updateSubscription</code>.
+</p>
+</div>
+</div>
+
+<div id="outline-container-orgbadc0a5" class="outline-3">
+<h3 id="orgbadc0a5"><span class="section-number-3">2.2</span> Distribution Curve</h3>
+<div class="outline-text-3" id="text-2-2">
+<p>
+The function of which how the publisher distributes money is the <i>distribution curve</i>.
+</p>
+
+<p>
+Distribution curve can be any arbitrary continuous function, but for a practical solvency response system (in this case,
+a system that can check if the publisher still have positive balance left), it is desirable to have a distribution
+curve that is monotonically non-decreasing.
+</p>
+
+<p>
+However, instant distribution is a special case even though it is not a continuous function. It can still work because
+it doesn't have a curve at all hence some specialization in implementation could be done to accommodate that fact. The
+name of the semantic function for the publisher of a instant distribution index is <code>distributeValue</code>.
+</p>
+
+<p>
+For the purpose of this article, we will also explore the constant flow distribution curve, where publisher distribute
+one big flow at a constant flow rate to all its subscribers, where subscribers proportionally gets smaller flows
+according to their number of units. The name of the semantic function for the publisher of a constant flow distribution
+index is <code>updateConstantFlowDistributionRate</code>.
+</p>
+</div>
+</div>
+
+<div id="outline-container-org9bdb630" class="outline-3">
+<h3 id="org9bdb630"><span class="section-number-3">2.3</span> Computation Complexity</h3>
+<div class="outline-text-3" id="text-2-3">
+<p>
+On a note of space complexity, for a publisher, the cost of storing its indexes is constant <code>O(1).</code> But for the
+subscribers, it is rather of linear <code>O(N)</code>, for reasons this article will not elaborate more on.
+</p>
+
+<p>
+Since to calculate current balance of a subscriber, it is necessary to iterate through all its subscriptions, the time
+complexity story is the same for subscribers.
+</p>
+</div>
+</div>
+
+<div id="outline-container-org13af9cb" class="outline-3">
+<h3 id="org13af9cb"><span class="section-number-3">2.4</span> General Principles</h3>
+<div class="outline-text-3" id="text-2-4">
+<p>
+Key common variables:
+</p>
+
+<ul class="org-ul">
+<li><code>t_s</code>: settled at</li>
+<li><code>sv</code>: settled value</li>
+<li>For publisher:
+<ul class="org-ul">
+<li><code>vpu</code>: value per unit (of the index).</li>
+</ul></li>
+<li>For subscriber:
+<ul class="org-ul">
+<li><code>svpu</code>: settled value per unit (of each subscriber).</li>
+</ul></li>
+</ul>
+
+<p>
+How these variables are updated:
+</p>
+
+<ol class="org-ol">
+<li>Publisher <code>vpu</code> is always updated for either a publisher operation (<code>distributeFlow</code>, or <code>updateConstantFlowDistribution</code>)
+or a subscriber operation (<code>updateSubscription</code> units).</li>
+<li>Publisher's balance curve is indistinguishable between sending to 1 participant to N subscribers. This observation
+also leads to the design of using "lens abstraction"<sup><a id="fnr.2" class="footref" href="#fn.2">2</a></sup> when defining the specification.</li>
+<li>A subscriber's <code>svpu</code> is updated only when a subscriber operation applied to it.</li>
+</ol>
+</div>
+</div>
+</div>
+
+<div id="outline-container-orgcce3f4b" class="outline-2">
+<h2 id="orgcce3f4b"><span class="section-number-2">3</span> Instant Distribution Operations</h2>
+<div class="outline-text-2" id="text-3">
+<p>
+Let's first have a look how the instant distribution index work for its operations (<code>updateSubscription</code> &amp;
+<code>distributeValue</code>). This will solve the puzzle of how can Microsoft sends dividends to all its shareholders using the
+least amount of transactions.
+</p>
+</div>
+
+<div id="outline-container-orgd754697" class="outline-3">
+<h3 id="orgd754697"><span class="section-number-3">3.1</span> Publisher Balance Function</h3>
+<div class="outline-text-3" id="text-3-1">
+<p>
+Per principle (2), balance function for publisher is the same as a simple 1 to 1 instant transfer, which is simply
+a constant function of a fixed value settled per principle (1).
+</p>
+</div>
+</div>
+
+<div id="outline-container-org71b0087" class="outline-3">
+<h3 id="org71b0087"><span class="section-number-3">3.2</span> Subscriber Balance Function</h3>
+<div class="outline-text-3" id="text-3-2">
+<p>
+Balance function for subscriber is:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-haskell">sv <span style="color: #fce94f;">+</span> floor (u <span style="color: #fcaf3e;">*</span> fromIntegral (vpu <span style="color: #fcaf3e;">-</span> svpu))
+</pre>
+</div>
+</div>
+</div>
+
+<div id="outline-container-org5c7e5d1" class="outline-3">
+<h3 id="org5c7e5d1"><span class="section-number-3">3.3</span> Example</h3>
+<div class="outline-text-3" id="text-3-3">
+<p>
+Here is an illustrate an example case per principle (1):
+</p>
+
+
+<div class="figure">
+<p><img src="./ida-example1.png" alt="ida-example1.png" />
+</p>
+</div>
+</div>
+</div>
+</div>
+
+<div id="outline-container-org41d3707" class="outline-2">
+<h2 id="org41d3707"><span class="section-number-2">4</span> Constant Flow Distribution</h2>
+<div class="outline-text-2" id="text-4">
+<p>
+Now let's have a look of a more complex case, the constant flow distribution operations (<code>updateSubscription</code> &amp;
+<code>updateConstantFlowDistribution</code>). This will solve the puzzle of how can Elon Musk sends a flow of dividends to all of his
+"followers".
+</p>
+</div>
+
+<div id="outline-container-orge4ea99a" class="outline-3">
+<h3 id="orge4ea99a"><span class="section-number-3">4.1</span> Constant Flow Formula and Its Lenses</h3>
+<div class="outline-text-3" id="text-4-1">
+<p>
+First of all, the constant flow formula are provided through the lens abstraction, it is just a fancy way of saying some
+of the values of the formula are provided are a set of functions themselves:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-haskell"><span style="color: #73d216;">-- </span><span style="color: #73d216;">... (omitted noisy details)</span>
+    settledAt          <span style="color: #fcaf3e;">::</span> <span style="color: #8cc4ff;">Lens'</span> amuLs (<span style="color: #8cc4ff;">SFT_TS</span> sft)
+    settledValue       <span style="color: #fcaf3e;">::</span> <span style="color: #8cc4ff;">Lens'</span> amuLs (<span style="color: #8cc4ff;">UntappedValue</span> (<span style="color: #8cc4ff;">SFT_MVAL</span> sft))
+    netFlowRate        <span style="color: #fcaf3e;">::</span> <span style="color: #8cc4ff;">Lens'</span> amuLs (<span style="color: #8cc4ff;">SFT_MVAL</span> sft)
+<span style="color: #73d216;">-- </span><span style="color: #73d216;">... (omitted noisy details)</span>
+    balanceProvided (<span style="color: #8cc4ff;">MkMonetaryUnitData</span> a) t <span style="color: #fcaf3e;">=</span>
+        <span style="color: #b4fa70;">let</span> b <span style="color: #fcaf3e;">=</span> sv <span style="color: #fcaf3e;">+</span> coerce (fr <span style="color: #fcaf3e;">*</span> fromIntegral (t <span style="color: #fcaf3e;">-</span> t_s))
+        <span style="color: #b4fa70;">in</span>  <span style="color: #73d216;">-- </span><span style="color: #73d216;">... (omitted noisy details)</span>
+        <span style="color: #73d216;">-- </span><span style="color: #73d216;">(.^) is the lens accessor/getter function, similar to "." in OO languages.</span>
+        <span style="color: #b4fa70;">where</span> t_s <span style="color: #fcaf3e;">=</span> a<span style="color: #fcaf3e;">^.</span>settledAt
+              sv  <span style="color: #fcaf3e;">=</span> a<span style="color: #fcaf3e;">^.</span>settledValue
+              fr  <span style="color: #fcaf3e;">=</span> a<span style="color: #fcaf3e;">^.</span>netFlowRate
+</pre>
+</div>
+
+<p>
+What really matters above is the formula in <b>b</b>, and knowing that it needs three set of lenses: <code>settledAt</code>, <code>settledValue</code>
+and <code>netFlowRate</code> to be able to compute.
+</p>
+</div>
+</div>
+
+<div id="outline-container-org6e64669" class="outline-3">
+<h3 id="org6e64669"><span class="section-number-3">4.2</span> Publisher Balance Function</h3>
+<div class="outline-text-3" id="text-4-2">
+<p>
+Per principle (2), balance function for publisher is the same as the 1 to 1 constant flow, hence its lenses are trivial:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-haskell"><span style="color: #73d216;">-- </span><span style="color: #73d216;">... the data record for publisher</span>
+<span style="color: #b4fa70;">data</span> <span style="color: #8cc4ff;">PublisherData</span> sft <span style="color: #fcaf3e;">=</span> <span style="color: #8cc4ff;">PublisherData</span>
+    { pub_settled_at      <span style="color: #fcaf3e;">::</span> <span style="color: #8cc4ff;">SFT_TS</span> sft
+    , pub_settled_value   <span style="color: #fcaf3e;">::</span> <span style="color: #8cc4ff;">UntappedValue</span> (<span style="color: #8cc4ff;">SFT_MVAL</span> sft)
+    , pub_total_flow_rate <span style="color: #fcaf3e;">::</span> <span style="color: #8cc4ff;">SFT_MVAL</span> sft
+    }
+<span style="color: #73d216;">-- </span><span style="color: #73d216;">... use field template to generated lenses</span>
+    settledAt    <span style="color: #fcaf3e;">=</span> <span style="color: #fcaf3e;">$</span>(field 'pub_settled_at)
+    settledValue <span style="color: #fcaf3e;">=</span> <span style="color: #fcaf3e;">$</span>(field 'pub_settled_value)
+    netFlowRate  <span style="color: #fcaf3e;">=</span> <span style="color: #fcaf3e;">$</span>(field 'pub_total_flow_rate)
+</pre>
+</div>
+</div>
+</div>
+
+<div id="outline-container-org2b9d207" class="outline-3">
+<h3 id="org2b9d207"><span class="section-number-3">4.3</span> Subscriber Balance Function</h3>
+<div class="outline-text-3" id="text-4-3">
+<p>
+Balance function for subscriber is a tad more complex but still succinct. It is also provided through a set of constant
+flow lenses:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-haskell">    settledAt     <span style="color: #fcaf3e;">=</span> readOnlyLens
+        (<span style="color: #fcaf3e;">\</span>(<span style="color: #73d216;">-- </span><span style="color: #73d216;">... syntaticcal pattern matching noise omitted</span>
+          ) <span style="color: #fcaf3e;">-&gt;</span> s_t)
+
+    netFlowRate   <span style="color: #fcaf3e;">=</span> readOnlyLens
+        (<span style="color: #fcaf3e;">\</span>(( <span style="color: #73d216;">-- </span><span style="color: #73d216;">... syntaticcal pattern matching noise omitted</span>
+           ) <span style="color: #fcaf3e;">-&gt;</span> <span style="color: #b4fa70;">if</span> tu <span style="color: #fcaf3e;">/=</span> 0 <span style="color: #b4fa70;">then</span> floor <span style="color: #fcaf3e;">$</span> fromIntegral dcfr <span style="color: #fcaf3e;">*</span> u <span style="color: #fcaf3e;">/</span> tu <span style="color: #b4fa70;">else</span> 0)
+
+    settledValue <span style="color: #fcaf3e;">=</span> readOnlyLens
+        (<span style="color: #fcaf3e;">\</span>( <span style="color: #73d216;">-- </span><span style="color: #73d216;">... syntaticcal pattern matching noise omitted</span>
+          ) <span style="color: #fcaf3e;">-&gt;</span> <span style="color: #b4fa70;">let</span> compensated&#916; <span style="color: #fcaf3e;">=</span> dcfr <span style="color: #fcaf3e;">*</span> fromIntegral (t_dc <span style="color: #fcaf3e;">-</span> t_sc)
+                   compensatedVpu&#916; <span style="color: #fcaf3e;">=</span> <span style="color: #b4fa70;">if</span> tu <span style="color: #fcaf3e;">/=</span> 0 <span style="color: #b4fa70;">then</span> floor <span style="color: #fcaf3e;">$</span> fromIntegral compensated&#916; <span style="color: #fcaf3e;">/</span> tu <span style="color: #b4fa70;">else</span> 0
+               <span style="color: #b4fa70;">in</span>  sv <span style="color: #fcaf3e;">+</span> floor (u <span style="color: #fcaf3e;">*</span> fromIntegral (vpu <span style="color: #fcaf3e;">-</span> svpu <span style="color: #fcaf3e;">-</span> compensatedVpu&#916;)))
+</pre>
+</div>
+
+<p>
+In addition to the common variables:
+</p>
+
+<ul class="org-ul">
+<li>Let <code>fpu</code> be flow per unit, then <code>dcfr</code> is the distribution flow rate of the index: <code>dcfr = fpu * total_units</code>.</li>
+<li>In <code>settledValue</code> function, <code>t_dc</code> is the <code>s_t</code> of the publisher side, while <code>t_sc</code> is the <code>s_t</code> of the subscriber side.</li>
+</ul>
+
+<p>
+The following visual example should show you how all these formulas compose together nicely.
+</p>
+</div>
+</div>
+
+<div id="outline-container-org24c4d67" class="outline-3">
+<h3 id="org24c4d67"><span class="section-number-3">4.4</span> Example</h3>
+<div class="outline-text-3" id="text-4-4">
+<p>
+Here is an illustrate an example case per principle (1):
+</p>
+
+
+<div class="figure">
+<p><img src="./cfda-example1.png" alt="cfda-example1.png" />
+</p>
+</div>
+
+<p>
+It should show why <code>compensatedVpuΔ</code> was needed behind the lens abstraction in the "bar sticks algebra" on the bottom
+right side.
+</p>
+</div>
+</div>
+</div>
+
+<div id="outline-container-org8375007" class="outline-2">
+<h2 id="org8375007"><span class="section-number-2">5</span> Inductively Covering All Cases</h2>
+<div class="outline-text-2" id="text-5">
+<p>
+Now that we seem to have the basic formulas for both Instant Distribution and Constant Flow Distributions figured
+out, how do we know it can work for all cases?
+</p>
+
+<p>
+Like many formal proofs, we need to use inductions and come up with base cases.
+</p>
+
+<p>
+Using constant flow distribution as the example, there are two base cases:
+</p>
+
+<ul class="org-ul">
+<li>A publisher the distribute constant flow to two subscribers.</li>
+<li>A subscriber receives constant flow distributions from two publishers.</li>
+</ul>
+
+<p>
+Along with the following laws that need to be satisfied:
+</p>
+
+<ul class="org-ul">
+<li>Publisher data forms a semigroup. That means it has a binary operator (for combining publisher data) and it should be
+associative.</li>
+<li>Each base case always yields zero balance in total, that means all balances sent from publisher should go to the
+subscribers, no more no less (apart from precision errors may rise from the actual float data type).</li>
+</ul>
+
+<p>
+As a lazy engineer we sometimes do, omitting all the actual formal proof steps, the claim is that with two base cases
+and assuming the above laws are satisfied, then we can inductively covering all the cases of constant flow distribution
+agreement.
+</p>
+
+<p>
+To make things even more informal, noting that we are still assuming those laws are actually satisfied. Since the
+specification does not use dependently typed languages such as Agda nor dependently-typed haskell, there is no way to
+prove the laws using types.
+</p>
+
+<p>
+In the end we will need to resort to using the technique such as quickcheck<sup><a id="fnr.3" class="footref" href="#fn.3">3</a></sup> for fuzzing as many cases as
+possible to get higher confidence on the correctness of implementation. For example this algebraic type would allow you
+to tell quickcheck to test a random combinations of all these operations and hence test the desired laws through the
+properties:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-haskell"><span style="color: #73d216;">-- </span><span style="color: #73d216;">algebraic type of all possible operations</span>
+<span style="color: #b4fa70;">data</span> <span style="color: #8cc4ff;">TestOperations</span> <span style="color: #fcaf3e;">=</span> <span style="color: #8cc4ff;">Nop</span> <span style="color: #8cc4ff;">()</span>
+                    <span style="color: #fcaf3e;">|</span> <span style="color: #8cc4ff;">PubOp1</span> <span style="color: #8cc4ff;">T_CFDAPublisherOperation</span>
+                    <span style="color: #fcaf3e;">|</span> <span style="color: #8cc4ff;">PubOp2</span> <span style="color: #8cc4ff;">T_CFDAPublisherOperation</span>
+                    <span style="color: #fcaf3e;">|</span> <span style="color: #8cc4ff;">SubOp1</span> <span style="color: #8cc4ff;">T_PDIDXSubscriberOperation</span>
+                    <span style="color: #fcaf3e;">|</span> <span style="color: #8cc4ff;">SubOp2</span> <span style="color: #8cc4ff;">T_PDIDXSubscriberOperation</span>
+                    <span style="color: #b4fa70;">deriving</span> <span style="color: #8cc4ff;">Show</span>
+
+<span style="color: #73d216;">-- </span><span style="color: #73d216;">Testing 1 pub 2 subs scenario</span>
+<span style="color: #b4fa70;">newtype</span> <span style="color: #8cc4ff;">TO_1Pub2Subs</span> <span style="color: #fcaf3e;">=</span> <span style="color: #8cc4ff;">TO_1Pub2Subs</span> <span style="color: #8cc4ff;">TestOperations</span> <span style="color: #b4fa70;">deriving</span> <span style="color: #8cc4ff;">Show</span>
+<span style="color: #b4fa70;">instance</span> <span style="color: #8cc4ff;">Arbitrary</span> <span style="color: #8cc4ff;">TO_1Pub2Subs</span> <span style="color: #b4fa70;">where</span>
+    arbitrary <span style="color: #fcaf3e;">=</span> oneof [ (arbitrary <span style="color: #fcaf3e;">::</span> <span style="color: #8cc4ff;">Gen</span> <span style="color: #8cc4ff;">()</span>) <span style="color: #fcaf3e;">&lt;&amp;&gt;</span> <span style="color: #8cc4ff;">TO_1Pub2Subs</span> <span style="color: #fcaf3e;">.</span> <span style="color: #8cc4ff;">Nop</span>
+                      , (arbitrary <span style="color: #fcaf3e;">::</span> <span style="color: #8cc4ff;">Gen</span> <span style="color: #8cc4ff;">T_CFDAPublisherOperation</span>) <span style="color: #fcaf3e;">&lt;&amp;&gt;</span> <span style="color: #8cc4ff;">TO_1Pub2Subs</span> <span style="color: #fcaf3e;">.</span> <span style="color: #8cc4ff;">PubOp1</span>
+                      , (arbitrary <span style="color: #fcaf3e;">::</span> <span style="color: #8cc4ff;">Gen</span> <span style="color: #8cc4ff;">T_PDIDXSubscriberOperation</span>) <span style="color: #fcaf3e;">&lt;&amp;&gt;</span> <span style="color: #8cc4ff;">TO_1Pub2Subs</span> <span style="color: #fcaf3e;">.</span> <span style="color: #8cc4ff;">SubOp1</span>
+                      , (arbitrary <span style="color: #fcaf3e;">::</span> <span style="color: #8cc4ff;">Gen</span> <span style="color: #8cc4ff;">T_PDIDXSubscriberOperation</span>) <span style="color: #fcaf3e;">&lt;&amp;&gt;</span> <span style="color: #8cc4ff;">TO_1Pub2Subs</span> <span style="color: #fcaf3e;">.</span> <span style="color: #8cc4ff;">SubOp2</span>
+                      ]
+<span style="color: #fce94f;">ao_1pub2subs_zero_sum_balance</span> <span style="color: #fcaf3e;">::</span> <span style="color: #8cc4ff;">T_Timestamp</span> <span style="color: #fcaf3e;">-&gt;</span> <span style="color: #8cc4ff;">NonEmptyList</span> (<span style="color: #8cc4ff;">TO_1Pub2Subs</span>, <span style="color: #8cc4ff;">T_Timestamp</span>) <span style="color: #fcaf3e;">-&gt;</span> <span style="color: #8cc4ff;">Bool</span>
+
+<span style="color: #73d216;">-- </span><span style="color: #73d216;">testing 2 pubs 1 sub scenario</span>
+<span style="color: #b4fa70;">newtype</span> <span style="color: #8cc4ff;">TO_2Pubs1Sub</span> <span style="color: #fcaf3e;">=</span> <span style="color: #8cc4ff;">TO_2Pubs1Sub</span> <span style="color: #8cc4ff;">TestOperations</span> <span style="color: #b4fa70;">deriving</span> <span style="color: #8cc4ff;">Show</span>
+<span style="color: #b4fa70;">instance</span> <span style="color: #8cc4ff;">Arbitrary</span> <span style="color: #8cc4ff;">TO_2Pubs1Sub</span> <span style="color: #b4fa70;">where</span>
+    arbitrary <span style="color: #fcaf3e;">=</span> oneof [(arbitrary <span style="color: #fcaf3e;">::</span> <span style="color: #8cc4ff;">Gen</span> <span style="color: #8cc4ff;">()</span>) <span style="color: #fcaf3e;">&lt;&amp;&gt;</span> <span style="color: #8cc4ff;">TO_2Pubs1Sub</span> <span style="color: #fcaf3e;">.</span> <span style="color: #8cc4ff;">Nop</span>
+                      , (arbitrary <span style="color: #fcaf3e;">::</span> <span style="color: #8cc4ff;">Gen</span> <span style="color: #8cc4ff;">T_CFDAPublisherOperation</span>) <span style="color: #fcaf3e;">&lt;&amp;&gt;</span> <span style="color: #8cc4ff;">TO_2Pubs1Sub</span> <span style="color: #fcaf3e;">.</span> <span style="color: #8cc4ff;">PubOp1</span>
+                      , (arbitrary <span style="color: #fcaf3e;">::</span> <span style="color: #8cc4ff;">Gen</span> <span style="color: #8cc4ff;">T_CFDAPublisherOperation</span>) <span style="color: #fcaf3e;">&lt;&amp;&gt;</span> <span style="color: #8cc4ff;">TO_2Pubs1Sub</span> <span style="color: #fcaf3e;">.</span> <span style="color: #8cc4ff;">PubOp2</span>
+                      , (arbitrary <span style="color: #fcaf3e;">::</span> <span style="color: #8cc4ff;">Gen</span> <span style="color: #8cc4ff;">T_PDIDXSubscriberOperation</span>) <span style="color: #fcaf3e;">&lt;&amp;&gt;</span> <span style="color: #8cc4ff;">TO_2Pubs1Sub</span> <span style="color: #fcaf3e;">.</span> <span style="color: #8cc4ff;">SubOp1</span>
+                      , (arbitrary <span style="color: #fcaf3e;">::</span> <span style="color: #8cc4ff;">Gen</span> <span style="color: #8cc4ff;">T_PDIDXSubscriberOperation</span>) <span style="color: #fcaf3e;">&lt;&amp;&gt;</span> <span style="color: #8cc4ff;">TO_2Pubs1Sub</span> <span style="color: #fcaf3e;">.</span> <span style="color: #8cc4ff;">SubOp2</span>
+                      ]
+<span style="color: #fce94f;">ao_2pubs1sub_zero_sum_balance</span> <span style="color: #fcaf3e;">::</span> <span style="color: #8cc4ff;">T_Timestamp</span> <span style="color: #fcaf3e;">-&gt;</span> <span style="color: #8cc4ff;">NonEmptyList</span> (<span style="color: #8cc4ff;">TO_2Pubs1Sub</span>, <span style="color: #8cc4ff;">T_Timestamp</span>) <span style="color: #fcaf3e;">-&gt;</span> <span style="color: #8cc4ff;">Bool</span>
+
+<span style="color: #73d216;">-- </span><span style="color: #73d216;">...</span>
+<span style="color: #fce94f;">tests</span> <span style="color: #fcaf3e;">=</span> describe <span style="color: #e9b96e;">"ConstantFlowDistributionAgreement properties"</span> <span style="color: #fcaf3e;">$</span> <span style="color: #b4fa70;">do</span>
+    it <span style="color: #e9b96e;">"CFDA semigroup Publisher MUD associativity"</span>                       <span style="color: #fcaf3e;">$</span> property semigroup_pubmud_associativity
+    it <span style="color: #e9b96e;">"CFDA semigroup Publisher MUD settles pi"</span>                          <span style="color: #fcaf3e;">$</span> property semigroup_pubmud_settles_pi
+    it <span style="color: #e9b96e;">"CFDA operations produces zero balance sum between 1 pub &amp; 2 subs"</span> <span style="color: #fcaf3e;">$</span> property ao_1pub2subs_zero_sum_balance
+    it <span style="color: #e9b96e;">"CFDA operations produces zero balance sum between 2 pubs &amp; 1 sub"</span> <span style="color: #fcaf3e;">$</span> property ao_2pubs1sub_zero_sum_balance
+</pre>
+</div>
+</div>
+</div>
+
+<div id="outline-container-org1e2df8b" class="outline-2">
+<h2 id="org1e2df8b"><span class="section-number-2">6</span> What Is Next</h2>
+<div class="outline-text-2" id="text-6">
+<p>
+The maths covered here form the foundation of how general distribution can work in practice, hence enabling new payment
+semantics that can be performed efficiently in superfluid-style payment system.
+</p>
+
+<p>
+There is still much to be said about how the agreement should be structured in general, for example what does it mean
+that the publisher data need to have the semigroup structure? This will be explained in a future article answering the
+question "what makes an agreement a well behaved agreement?".
+</p>
+
+<p>
+The specification of these new payment semantics will be ported to the current EVM implementation too. For both the EVM
+implementation and the work-in-progress Haskell specification, you can find them at:
+<a href="https://github.com/superfluid-finance/protocol-monorepo/">https://github.com/superfluid-finance/protocol-monorepo/</a>.
+</p>
+
+
+<p>
+Other Useful Links:
+</p>
+
+<ul class="org-ul">
+<li>Build with Superfluid, <a href="http://docs.superfluid.finance/">read our docs</a> and <a href="http://discord.superfluid.finance/">join the conversation</a>.</li>
+<li>Visit our <a href="https://www.superfluid.finance/">Website</a> or <a href="https://github.com/superfluid-finance">GitHub</a>, follow us on <a href="https://twitter.com/intent/follow?screen_name=Superfluid_HQ">Twitter</a>, <a href="http://discord.superfluid.finance/">Discord</a> or <a href="https://www.linkedin.com/company/superfluid/">LinkedIn</a>.</li>
+</ul>
+</div>
+</div>
+<div id="footnotes">
+<h2 class="footnotes">Footnotes: </h2>
+<div id="text-footnotes">
+
+<div class="footdef"><sup><a id="fn.1" class="footnum" href="#fnr.1">1</a></sup> <div class="footpara"><p class="footpara">
+Elliott, Conal. "Denotational design with type class morphisms." extended version), LambdaPix
+(2009).
+</p></div></div>
+
+<div class="footdef"><sup><a id="fn.2" class="footnum" href="#fnr.2">2</a></sup> <div class="footpara"><p class="footpara">
+<a href="https://golem.ph.utexas.edu/category/2020/01/profunctor_optics_the_categori.html">https://golem.ph.utexas.edu/category/2020/01/profunctor_optics_the_categori.html</a>
+</p></div></div>
+
+<div class="footdef"><sup><a id="fn.3" class="footnum" href="#fnr.3">3</a></sup> <div class="footpara"><p class="footpara">
+<a href="https://en.wikipedia.org/wiki/QuickCheck">https://en.wikipedia.org/wiki/QuickCheck</a>
+</p></div></div>
+
+
+</div>
+</div></div>
+<div id="postamble" class="status">
+<p class="date">Date: 2022-08-18</p>
+<p class="author">Author: Miao, ZhiCheng (hellwolf)</p>
+<p class="date">Created: 2022-08-20 Sat 19:41</p>
+<p class="validation"><a href="http://validator.w3.org/check?uri=referer">Validate</a></p>
+</div>
+</body>
+</html>
