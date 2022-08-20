@@ -2,7 +2,8 @@
 #+Author: Miao, ZhiCheng (hellwolf)
 #+Email: miao@superfluid.finance
 #+Date: 2022-08-18
-#+HTML_HEAD: <style>pre.src {background-color: #303030; color: #e5e5e5;}</style>
+#+SETUPFILE: https://raw.githubusercontent.com/fniessen/org-html-themes/master/org/theme-readtheorg.setup
+
 
 * Generalized Distribution Payment Semantics
 
