@@ -14,27 +14,29 @@
 #+end_notes
 
 * What You Will Hear About
+#+ATTR_REVEAL: :frag (roll-in)
 - What is Superfluid Money?
 - What's needed to build it?
 - Where are we?
 - How to get involved?
 * Concepts of Superfluid Money
-** New Payment Semantic
+** New Payment Semantics
 *** Instant 1to1
 Bob requests to send _€42 to Alice_ /now/.
-*** Streaming
+*** Streaming 1to1
 Bob requests to send a _constant flow of money_ at €420 per 30 day _to Alice_ /now/.
-*** Instant 1to1
+*** Instant 1toN
 Microsoft requests to send _$0.42 per share_ to _all its share holders_ /on the next ex-dividend date/.
 *** Streaming 1toN
-Elon Musk requests to send a _constant flow of money_ at €4.2B per 360 days _to all its share holders_ with individual flow
+Elon Musk requests to send a _constant flow of money_ at €4.2B per 360 days _to all Dogecoin hodlers_ with individual flow
 rates _proportional_ to their number of share units, /from 20st April/.
 *** And More Ideas!
 #+ATTR_REVEAL: :frag (roll-in)
-- Sending money at a slower rate over time.
-- Quadratic funding between 3 groups: the matcher, receipients, voters:
-  - recipients receives funding from the matcher and voters.
-  - proportions sending from the matcher and recipients are determined by voters' streams.
+- Sending money at a slower rate over time. (E.g. half-life time in Radioactivity)
+- Quadratic funding between 3 groups: the matcher, receipients and voters:
+  #+ATTR_REVEAL: :frag (roll-in)
+  - recipients receive funding from the matcher and voters.
+  - proportions sent from the matcher to recipients are determined by voters' streams.
   - voters' influence is not linear, hence small voters matter too.
 *** Defining Characteristics of Its Implementation
 - Network Efficiency
@@ -43,6 +45,7 @@ rates _proportional_ to their number of share units, /from 20st April/.
 #+ATTR_REVEAL: :frag (roll-in)
 - Micro transactions vs. Function of time:
 - Ad-hoc Automation vs. Built-in Automation:
+  #+ATTR_REVEAL: :frag (roll-in)
   - Ad-hoc automation: permission system + off-chain backends.
   - Built-in automation:
     - smart contract level: callbacks/hooks.
@@ -57,14 +60,15 @@ rates _proportional_ to their number of share units, /from 20st April/.
 #+ATTR_REVEAL: :frag (roll-in)
 - Payment at a future date:
   - Lack of EVM-level support.
-  - access control (analogy to ERC20.approve).
+  - Access control (analogous to ERC20.approve).
   - Off-chain automation.
 - Collateral as a condition:
   - A "buffer" to be reserved for each stream, and can be taken away by anyone if sender of the stream runs out of
     money.
 *** Bundled Payments
 - Conditional payment + atomicity:
-  - If a stream of $DAI is being sent from Bob to a investment contract, a stream of $ETH is sent back to Bob.
+  #+ATTR_REVEAL: :frag (roll-in)
+  - If a stream of $DAI is being sent from Bob to an investment contract, a stream of $ETH is sent back to Bob.
   - At the event the stream is stopped from Bob, the stream of $ETH is stopped in the same transaction.
 ** New Paradigm
 *** Continuous > Discrete
@@ -84,7 +88,8 @@ rates _proportional_ to their number of share units, /from 20st April/.
 - "Category theory is the study of compositionality: building big things out of little things, preserving guarantees. -
   Ken Scambler
 ** Ethereum & EVM
-- A internet native smart contract platform that is censorship resistant.
+#+ATTR_REVEAL: :frag (roll-in)
+- An internet native smart contract platform that is censorship resistant.
 - Awash with capital historically.
 - Most developed tooling.
 - Vibrant developer community.
