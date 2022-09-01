@@ -118,3 +118,6 @@ It is still early Let's build real time finance together.
 - https://github.com/superfluid-finance/protocol-monorepo
 - https://docs.superfluid.finance/superfluid/resources/contribute
 - http://discord.superfluid.finance
+
+#+ATTR_HTML: :height 300
+[[file:superfluid-wants-you.jpg]]
