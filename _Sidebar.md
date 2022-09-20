@@ -38,5 +38,6 @@
   * Other Topics
     * [[About Resolver]]
     * [[About Contracts Verification]]
+    * [[Network specific behavior]]
 * Subgraph
   * [[Superfluid Subgraph Quirks]]
