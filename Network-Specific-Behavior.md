@@ -1,4 +1,4 @@
-# Network specific behavior
+# Network Specific Behavior
 
 This page is about EVM network specific characteristics which in some way affect the Superfluid protocol and/or the UX when interacting with it.
 
