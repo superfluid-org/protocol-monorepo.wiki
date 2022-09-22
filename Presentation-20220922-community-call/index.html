@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Superfluid Protocol Update</title>
+<meta name="author" content="Miao, ZhiCheng"/>
+<meta name="description" content=""/>
+<meta name="keywords" content=""/>
+<style type="text/css">
+.underline { text-decoration: underline; }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reveal.css"/>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/theme/night.css" id="theme"/>
+
+<link rel="stylesheet" href="../css/sf-slide-dark2022.css"/>
+
+<!-- If the query includes 'print-pdf', include the PDF print sheet -->
+<script>
+    if( window.location.search.match( /print-pdf/gi ) ) {
+        var link = document.createElement( 'link' );
+        link.rel = 'stylesheet';
+        link.type = 'text/css';
+        link.href = 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/css/print/pdf.css';
+        document.getElementsByTagName( 'head' )[0].appendChild( link );
+    }
+</script>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+<section id="sec-title-slide" data-background="../images/sf-slide-dark2022-bg1.png"><h1 class="title">Superfluid Protocol Update</h1><p class="subtitle">At Superfluid community call</p>
+<h2 class="author">Miao, ZhiCheng</h2><h2 class="date">2022-05-20</h2>
+</section>
+
+
+<section>
+<section id="slide-org5209d34" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org5209d34">Ethereum Contracts v1.4</h2>
+<div class="outline-text-2" id="text-org5209d34">
+</div>
+</section>
+<section id="slide-org154d798" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org154d798">Subscribe to Our News Letter!</h3>
+</section>
+<section id="slide-org0a7f5b3" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org0a7f5b3">Highlights of v1.4</h3>
+<div class="outline-text-3" id="text-org0a7f5b3">
+</div>
+</section>
+<section id="slide-org973192a" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org973192a">Migrated all revert messages to solidity custom errors.</h4>
+<ul>
+<li>Some gas savings.</li>
+<li>Better development ergonomics.</li>
+
+</ul>
+</section>
+<section id="slide-org409f18e" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org409f18e">Minimum buffer support for tokens</h4>
+<ul>
+<li>Protocol readiness for ETH Mainnet.</li>
+
+</ul>
+</section>
+<section id="slide-orgdcb2614" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgdcb2614">App credit rule extension</h4>
+<ul>
+<li>Solve the long standing warts for super apps that deal with multiple outgoing streams.</li>
+<li>App credit model improved. Read protocol monorepo wiki "About App Credit" for details.</li>
+
+</ul>
+</section>
+<section id="slide-orgdf31322" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgdf31322">New utility: agreement forwarder.</h4>
+<p>
+<img src="agreement-forwarder.png" alt="agreement-forwarder.png" />
+<img src="agreement-forwarder-etherscan.png" alt="agreement-forwarder-etherscan.png" />
+</p>
+<ul>
+<li>Friendlier block scanner experience.</li>
+<li>Update flows without using Superfluid dashboard.</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-org1616da1" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org1616da1">What's Next</h2>
+<div class="outline-text-2" id="text-org1616da1">
+</div>
+</section>
+<section id="slide-orgd980a48" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgd980a48">Yellow paper is coming:</h3>
+<ul>
+<li>Try to find out the progress in our monorepo :)</li>
+
+</ul>
+</section>
+<section id="slide-orge8ead7c" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orge8ead7c">We Are Leveling Up Our Super App Games</h3>
+<ul>
+<li class="fragment appear">Building a few:
+<ul>
+<li>Essential SuperToken Gadgets:
+<ul>
+<li>EIP-1620 alternative.</li>
+<li>Disperse alternative.</li>
+<li>&#x2026;</li>
+
+</ul></li>
+<li>Exotic SuperToken Games:
+<ul>
+<li>Checkout: <a href="https://github.com/superfluid-finance/protocol-monorepo/discussions/categories/esg">https://github.com/superfluid-finance/protocol-monorepo/discussions/categories/esg</a></li>
+
+</ul></li>
+
+</ul></li>
+<li class="fragment appear">with best practices and tooling.</li>
+<li class="fragment appear">as example projects but with usable purposes and can be deployed by community members.</li>
+
+</ul>
+</section>
+<section id="slide-orgf8bac7c" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgf8bac7c">Proposing EIPs</h3>
+<ul>
+<li class="fragment appear">Super Token has lots of super powers, but many don't have ERCs.</li>
+<li class="fragment appear">We will change that:
+<ul>
+<li>Adopting promising existing ERCs.</li>
+<li>Proposing new ERCs that have been spearheaded by Superfluid
+<ul>
+<li>Constant flow payment primitive.</li>
+<li>Proportional distribution payment primitive.</li>
+<li>&#x2026;</li>
+
+</ul></li>
+
+</ul></li>
+<li class="fragment appear">Adapting Super Token to these ERCs over time.</li>
+
+</ul>
+</section>
+</section>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reveal.js"></script>
+
+<script>
+// Full list of configuration options available here:
+// https://github.com/hakimel/reveal.js#configuration
+Reveal.initialize({
+
+// Optional libraries used to extend on reveal.js
+dependencies: [
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/markdown/marked.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/markdown/markdown.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; } }]
+
+});
+
+</script>
+</body>
+</html>
