@@ -45,13 +45,13 @@ cp -a node_modules/@superfluid-finance/ethereum-contracts/build .
 ```
 
 Now you are ready to go!  
-You may want to do a sanity check by inspecting a protocol already deployed, e.g. for Polygon mainnet:
+You may want to do a sanity check by inspecting a protocol already deployed, e.g. for Ethereum mainnet:
 
 ```bash
-POLYGON_MAINNET_PROVIDER_URL=https://polygon-rpc.com npx truffle --network polygon-mainnet exec node_modules/@superfluid-finance/ethereum-contracts/scripts/info-print-contract-addresses.js : >(cat)
+ETH_MAINNET_PROVIDER_URL=https://eth-rpc.gateway.pokt.network npx truffle exec --network eth-mainnet node_modules/@superfluid-finance/ethereum-contracts/scripts/info-print-contract-addresses.js : >(cat)
 ```
 
-This should print the protocol v1 contract addresses of the Superfluid deployment on Polygon.
+This should print the protocol v1 contract addresses of the Superfluid deployment on Ethereum.
 
 Before going on with the actual deployment, make sure the deployer account has enough funds for the transaction fees.  
 The deployment of the whole framework involves approximately 20 transactions of varying size. To get an idea: on a typical EVM chain, the overall gas consumed for a protocol deployment is currently approximately 20M gas. (Note that this value may not be comparable for all EVM chains, e.g. on Arbitrum the gas pricing differs considerably and values are typically more than an order of magnitude larger.)  
@@ -62,7 +62,7 @@ Also make sure you're using an RPC node without tight rate limits. Public RPC no
 7. Deploy superfluid framework (replace *<network>* with the name of the network you want to deploy to, e.g. with *optimism-kovan* or *arbitrum-one* or *avalanche-c*):
 
 ```bash
-CREATE_NEW_RESOLVER=1 npx truffle --network <network> exec node_modules/@superfluid-finance/ethereum-contracts/scripts/deploy-framework.js
+CREATE_NEW_RESOLVER=1 npx truffle exec --network <network> node_modules/@superfluid-finance/ethereum-contracts/scripts/deploy-framework.js
 ```
 
 This will take a few minutes, depending on the speed of the network.  
@@ -95,7 +95,7 @@ The native asset of the chain (e.g. ETH on Ethereum and its L2's) requires a dif
 ```bash
 # optional: provide native token symbol via ENV var if not yet known the the framework
 # export NATIVE_TOKEN_SYMBOL="XYZ"
-npx truffle --network <network> exec node_modules/@superfluid-finance/ethereum-contracts/scripts/deploy-super-token.js : 0x0000000000000000000000000000000000000000
+npx truffle exec --network <network> node_modules/@superfluid-finance/ethereum-contracts/scripts/deploy-super-token.js : 0x0000000000000000000000000000000000000000
 ```
 
 10. Hand over protocol governance to the community
@@ -103,7 +103,7 @@ npx truffle --network <network> exec node_modules/@superfluid-finance/ethereum-c
 After deployment, the protocol governance initially belongs to the deployer contract. In order to hand it over, do
 
 ```bash
-npx truffle --network <network> exec node_modules/@superfluid-finance/ethereum-contracts/scripts/gov-transfer-framework-ownership.js : 0xCcA090FD60d405a10b786559933daEEc4e2053Af 0xCcA090FD60d405a10b786559933daEEc4e2053Af
+npx truffle exec --network <network> node_modules/@superfluid-finance/ethereum-contracts/scripts/gov-transfer-framework-ownership.js : 0xCcA090FD60d405a10b786559933daEEc4e2053Af 0xCcA090FD60d405a10b786559933daEEc4e2053Af
 ```
 This transfers admin privileges for protocol governance and the resolver contract to a handover account which will then forward them to network specific accounts managed by the community.  
 
