@@ -115,6 +115,23 @@ A reusable workflow to run unit and integration tests on the subgraph, it also t
 - `packages/subgraph/src/addresses.template.ts`
 </details>
 
+### call.test-automation-contracts.yml
+
+A reusable workflow that builds and tests the automation contracts.
+
+<details>
+<summary>Expand</summary>
+
+#### Used in:
+- `ci.feature`
+- `ci.canary`
+
+#### Satellite Files: 
+- `packages/automation-contracts/autowrap/*`
+- `packages/automation-contracts/scheduler/*`
+</details>
+
+
 ### call.test-sdk-core.yml
 
 A reusable workflow that builds and tests SDK-Core.
