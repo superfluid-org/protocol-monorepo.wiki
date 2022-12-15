@@ -76,3 +76,19 @@ STEP 1.c => append actualCtx
 96 : &actualCtx :: data (32B)
 128: actualCtx: [CTX_LENGTH, CTX_RAW_DATA]
 ```
+
+## Standalone callAppAction
+
+Purpose: A way for the target contract to get msgSender (at the time this method is created, EIP-2771 was not popular yet).
+
+How does it work:
+
+- The target function should have a function signature with the last parameter of type `bytes ctx`.
+- The `ctx` should initialized as placeHolderCtx (zero length bytes), and host contract will replace it with the actual `ctx`.
+- The target function should also follow the linear-type (use at least once, and always return the latest value) convention of using ctx.
+
+## Batch Call Operation
+
+### call app action
+
+### forward 2771 call
