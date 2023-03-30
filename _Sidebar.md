@@ -41,4 +41,4 @@
     * [[About Contracts Verification]]
     * [[Network Specific Behavior]]
 * Subgraph
-  * [[Superfluid Subgraph Quirks]]
+  * [[Subgraph Data Integrity Reference]]
