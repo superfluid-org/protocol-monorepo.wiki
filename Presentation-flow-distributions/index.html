@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Flow Distributions Overview</title>
+<meta name="author" content=""/>
+<meta name="description" content=""/>
+<meta name="keywords" content=""/>
+<style type="text/css">
+.underline { text-decoration: underline; }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reveal.css"/>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/theme/night.css" id="theme"/>
+
+<link rel="stylesheet" href="../css/sf-slide-dark2022.css"/>
+
+<!-- If the query includes 'print-pdf', include the PDF print sheet -->
+<script>
+    if( window.location.search.match( /print-pdf/gi ) ) {
+        var link = document.createElement( 'link' );
+        link.rel = 'stylesheet';
+        link.type = 'text/css';
+        link.href = 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/css/print/pdf.css';
+        document.getElementsByTagName( 'head' )[0].appendChild( link );
+    }
+</script>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+<section id="sec-title-slide" data-background="../images/sf-slide-dark2022-bg1.png"><h1 class="title">Flow Distributions Overview</h1><p class="subtitle"></p>
+
+</section>
+<aside class="notes">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-right" />
+
+<col  class="org-left" />
+</colgroup>
+<tbody>
+<tr>
+<td class="org-right">Date</td>
+<td class="org-left">Notes</td>
+</tr>
+
+<tr>
+<td class="org-right">2023-03-30</td>
+<td class="org-left">Internal demo day presentation</td>
+</tr>
+</tbody>
+</table>
+
+</aside>
+
+<section>
+<section id="slide-org45fc24a" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org45fc24a">New Concepts</h2>
+<div class="outline-text-2" id="text-org45fc24a">
+</div>
+</section>
+<section id="slide-orgb07aa21" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgb07aa21">Overview</h3>
+
+<div id="orgf447c15" class="figure">
+<p><img src="distributeflow-overview-new-concepts.drawio.png" alt="distributeflow-overview-new-concepts.drawio.png" width="40%" height="40%" />
+</p>
+</div>
+
+<ul>
+<li class="fragment appear">Proportional Distribution Pools.</li>
+<li class="fragment appear">Flow Distributions.</li>
+<li class="fragment appear">What About Instant Distribution? Yes.</li>
+
+</ul>
+</section>
+<section id="slide-org4caf755" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org4caf755">An Example</h3>
+<ul>
+<li class="fragment appear">Microsoft is distributing dividends as <b>flows to all their sharehodlers</b>.</li>
+<li class="fragment appear">Each quarter Mictrosoft adjusts the distribution flow rate <b>once</b>, and all shareholders' flow rates get updated!</li>
+
+</ul>
+</section>
+<section id="slide-orga854753" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orga854753">Another Example: Aqueduct!</h3>
+</section>
+</section>
+<section>
+<section id="slide-org276aef3" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org276aef3">Payment Primitives-First vs Agreements-First</h2>
+<div class="outline-text-2" id="text-org276aef3">
+</div>
+</section>
+<section id="slide-orgf637ebc" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgf637ebc">Overview</h3>
+
+<div id="org17faf8d" class="figure">
+<p><img src="supertoken-v1-vs-v2.drawio.png" alt="supertoken-v1-vs-v2.drawio.png" width="50%" height="50%" />
+</p>
+</div>
+
+<ul>
+<li class="fragment appear">In SuperToken v1: We Think of Agreements (Data/Objects)</li>
+<li class="fragment appear">In SuperToken v2: We Think of Payment Primitives (Functions)</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-org4ebd0d0" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org4ebd0d0">GDA (SuperToken v1)</h2>
+<div class="outline-text-2" id="text-org4ebd0d0">
+</div>
+</section>
+<section id="slide-orgefb34b0" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgefb34b0">New Agreement: General Distribution Agreement</h3>
+</section>
+<section id="slide-orgffe095b" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgffe095b">Functionality: Instant Distributions + Flow Distributions</h3>
+</section>
+<section id="slide-org6991a61" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org6991a61">Deprecating: IDA</h3>
+</section>
+</section>
+<section>
+<section id="slide-org0c3e071" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org0c3e071">Formal Verifiability</h2>
+<ul>
+<li>To prove the following properties mathematically:
+<ol>
+<li>Total Sum of Flow Rates is ALWAYS ZERO.</li>
+<li>You always get deposit back, modulo liquidation rules.</li>
+<li>Liquidation rules.</li>
+
+</ol></li>
+<li>Yes, Certora has already been able to prove property (1)</li>
+
+</ul>
+</section>
+</section>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reveal.js"></script>
+
+<script>
+// Full list of configuration options available here:
+// https://github.com/hakimel/reveal.js#configuration
+Reveal.initialize({
+
+// Optional libraries used to extend on reveal.js
+dependencies: [
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/markdown/marked.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/markdown/markdown.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; } }]
+
+});
+
+</script>
+</body>
+</html>
