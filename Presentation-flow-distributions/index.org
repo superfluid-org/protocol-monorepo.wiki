@@ -48,3 +48,12 @@
   2) You always get deposit back, modulo liquidation rules.
   3) Liquidation rules.
 - Yes, Certora has already been able to prove property (1)
+* Current Status & Demo Time
+** Starknet
+#+ATTR_REVEAL: :frag (appear)
+- We are half way into the project, and we are on good track.
+- @godspower also has a UI demo for our work in progress smart contracts.
+- *Demo*
+** GDA in SuperToken v1
+#+ATTR_REVEAL: :frag (appear)
+- *Demo*
