@@ -1,9 +1,8 @@
 [Superfluid Protocol Wiki](Home)
 
 * [[Governance Overview]]
-  * [[Governance Records]]
   * [[Governance Process: Contracts Upgrade]]
-  * [[Governance Process: Update Parameters]]
+  * [[Governance Process: Minimum Deposit Rate]]
   * [[Governance Process: Deploy to a New EVM Chain]]
 * For Contributors
   * [[Contributor Modifications Guide]]
