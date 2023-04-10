@@ -2,7 +2,8 @@ FILES = \
 	Presentation-2022_05_20-What-Is-Next-For-Superfluid-Protocol.org \
 	Presentation-Composability-Extremists.org \
 	Presentation-How-To-Test-Your-Super-App.org \
-	Presentation-flow-distributions.org
+	Presentation-flow-distributions.org \
+	Presentation-functional-solidity.org
 
 build: $(FILES)
 
@@ -11,6 +12,8 @@ clean:
 
 .PHONY: build clean
 
+Presentation-functional-solidity.org: Presentation-functional-solidity/index.org
+	./utils/normalize-org-file.sh "$<" "$@"
 Presentation-flow-distributions.org: Presentation-flow-distributions/index.org
 	./utils/normalize-org-file.sh "$<" "$@"
 Presentation-2022_05_20-What-Is-Next-For-Superfluid-Protocol.org : Presentation-2022reactor-whatsnext/index.org

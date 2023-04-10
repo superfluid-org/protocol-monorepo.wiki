@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Pure Functional Solidity for Fun and Profit</title>
+<meta name="author" content="Miao, ZhiCheng (@hellwolf) / Superfluid"/>
+<meta name="description" content=""/>
+<meta name="keywords" content=""/>
+<style type="text/css">
+.underline { text-decoration: underline; }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.4.0/dist/reveal.css"/>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.4.0/dist/theme/night.css" id="theme"/>
+
+<link rel="stylesheet" href="../css/sf-slide-dark2022.css"/>
+
+<!-- If the query includes 'print-pdf', include the PDF print sheet -->
+<script>
+    if( window.location.search.match( /print-pdf/gi ) ) {
+        var link = document.createElement( 'link' );
+        link.rel = 'stylesheet';
+        link.type = 'text/css';
+        link.href = 'https://cdn.jsdelivr.net/npm/reveal.js@4.4.0/css/print/pdf.css';
+        document.getElementsByTagName( 'head' )[0].appendChild( link );
+    }
+</script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+<section id="sec-title-slide" data-background="../images/sf-slide-dark2022-bg1.png"><h1 class="title">Pure Functional Solidity for Fun and Profit</h1><p class="subtitle">EthereumZüri.ch 2023</p>
+<h2 class="author">Miao, ZhiCheng (@hellwolf) / Superfluid</h2>
+</section>
+<aside class="notes">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-right" />
+
+<col  class="org-left" />
+</colgroup>
+<tbody>
+<tr>
+<td class="org-right">Date</td>
+<td class="org-left">Notes</td>
+</tr>
+
+<tr>
+<td class="org-right">2023-04-06</td>
+<td class="org-left">Draft for <a href="https://ethereumzuri.ch/">EthereumZüri.ch</a></td>
+</tr>
+</tbody>
+</table>
+
+</aside>
+
+<section>
+<section id="slide-orgeda618d" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgeda618d">The Goal of The Talk</h2>
+<ul>
+<li>Demonstrate the possibility of limited functional programming in Solidity.</li>
+<li>Use the new paradigm to build a simple super token step by step.</li>
+<li>An example of using Certora to formally verify the code.</li>
+<li>Make you curious about functional programming in general.</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-orgadd75dd" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgadd75dd">Re-imagine What Is a Token</h2>
+<div class="outline-text-2" id="text-orgadd75dd">
+</div>
+</section>
+<section id="slide-orga9859c2" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orga9859c2">Mental Model for a Super Token</h3>
+<ol>
+<li>Token is like a bank, containing a collection of <b><i>accounts</i></b>.</li>
+<li>Each account has an owner, representing the owner's wallet with a collection of <b><i>monetary units</i></b>.</li>
+<li>Each <b><i>monetary unit</i></b> provides a <i>balance</i> and a set of <i>payment primitives</i>.</li>
+
+</ol>
+</section>
+<section id="slide-org1d783ea" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org1d783ea">Generalized Payment Primitives</h3>
+<ul>
+<li><code>shift</code> (ERC20.transfer, 1 to 1 instant transfer of value)</li>
+<li><code>flow</code> (1 to 1 constant flow of value, aka. "money streaming")</li>
+<li><code>distribute</code> (1 to N instant transfer of value)</li>
+<li><code>distributeFlow</code> (1 to N constant flow of value)</li>
+
+</ul>
+<p>
+&#x2014;
+</p>
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-center" />
+
+<col  class="org-center" />
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">&#xa0;</th>
+<th scope="col" class="org-center">1 to 1</th>
+<th scope="col" class="org-center">1 to N</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">instant</td>
+<td class="org-center"><code>shift</code></td>
+<td class="org-center"><code>distribute</code></td>
+</tr>
+
+<tr>
+<td class="org-left">consta flow</td>
+<td class="org-center"><code>flow</code></td>
+<td class="org-center"><code>distributeFlow</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="slide-orgc7a8cce" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgc7a8cce">Frictionless Value</h3>
+<ul>
+<li><p>
+<b>Real time</b>: modeled as moving per second (per block in effect).
+</p>
+
+<div id="org4358bcd" class="figure">
+<p><img src="frictionless-movement.png" alt="frictionless-movement.png" class="right inline" style="width: 250px" />
+</p>
+</div></li>
+<li><b>Composable</b>: can be "chained" with other payment primitives; using the value the same moment its received.</li>
+
+</ul>
+</section>
+<section id="slide-org9a3cd42" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org9a3cd42">Programmability</h3>
+<ul>
+<li><b>On-chain Mechanism</b>: using callbacks to perform conditional logic (e.g. a incoming flow changed).</li>
+<li><b>Off-chain Incentives</b>: any other conditional logic that is impossible to do on-chain (e.g. time condition).</li>
+
+</ul>
+</section>
+<section id="slide-org1d44aa6" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org1d44aa6">More Thoughts about Super Token</h3>
+<ul>
+<li><p>
+As a helpful analogy, think of these <i>monetary units</i> as smarter "coins/cards/notes" in your
+wallets.
+</p>
+
+<div id="org3d6ef5a" class="figure">
+<p><img src="wallet-with-bitcoins.png" alt="wallet-with-bitcoins.png" class="right inline" style="width: 250px" />
+</p>
+</div></li>
+<li>Optionally, in some a UTXO-based systems, the on-chain representation of account could be completely bypassed.</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-orgeedc900" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgeedc900">Let's Build a Simple Super Token Today</h2>
+<ul>
+<li><p>
+With all generalized payment primitives.
+</p>
+
+<div id="org7decdfa" class="figure">
+<p><img src="super-token-go.png" alt="super-token-go.png" class="right inline" style="width: 300px" />
+</p>
+</div></li>
+<li>For fun!</li>
+<li>Disclaimer: many things missing, not for production!</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-org1a26abe" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org1a26abe">Steps of Building a Simple Super Token</h2>
+<ol>
+<li><b>Monetary Type</b></li>
+<li>The Smallest Monetary Unit Type: Basic Particle</li>
+<li>Laws for Monetary Units</li>
+<li>Monetary Unit Type for a Pool of Money</li>
+<li>The 2-primitives</li>
+<li>Make It Actually Do Something</li>
+
+</ol>
+</section>
+</section>
+<section>
+<section id="slide-orgd45644b" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgd45644b">Monetary Types</h2>
+<ul>
+<li>Domain-specific numerical values,</li>
+<li>using custom types,</li>
+<li>and operator overloading (since 0.8.19).</li>
+
+</ul>
+</section>
+<section id="slide-org12a2f03" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org12a2f03">Time</h3>
+<div class="org-src-container">
+
+<pre  class="src src-solidity"   ><code trim><span style="color: #73d216;">/// </span><span style="color: #73d216;">Time value represented by uint32 unix timestamp.</span>
+<span style="color: #b4fa70;">type</span> <span style="color: #fcaf3e;">Time</span> <span style="color: #b4fa70;">is</span> <span style="color: #8cc4ff;">uint32</span>;
+
+<span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">mt_t_add_t</span>(Time a, Time b) <span style="color: #b4fa70;">pure</span> <span style="color: #b4fa70;">returns</span> (Time) {
+    <span style="color: #b4fa70;">return</span> Time.wrap(Time.unwrap(a) + Time.unwrap(b));
+}
+
+<span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">mt_t_sub_t</span>(Time a, Time b) <span style="color: #b4fa70;">pure</span> <span style="color: #b4fa70;">returns</span> (Time) {
+    <span style="color: #b4fa70;">return</span> Time.wrap(Time.unwrap(a) - Time.unwrap(b));
+}
+
+<span style="color: #b4fa70;">using</span> { mt_t_add_t <span style="color: #b4fa70;">as</span> +, mt_t_sub_t <span style="color: #b4fa70;">as</span> - } <span style="color: #b4fa70;">for</span> Time global;
+</code></pre>
+</div>
+</section>
+<section id="slide-org791b909" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org791b909">Value</h3>
+<div class="org-src-container">
+
+<pre  class="src src-solidity"   ><code trim><span style="color: #73d216;">/// </span><span style="color: #73d216;">Monetary value represented with signed integer.</span>
+<span style="color: #b4fa70;">type</span> <span style="color: #fcaf3e;">Value</span> <span style="color: #b4fa70;">is</span> <span style="color: #8cc4ff;">int256</span>;
+
+<span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">mt_v_add_v</span>(Value a, Value b) <span style="color: #b4fa70;">pure</span> <span style="color: #b4fa70;">returns</span> (Value) {
+    <span style="color: #b4fa70;">return</span> Value.wrap(Value.unwrap(a) + Value.unwrap(b));
+}
+
+<span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">mt_v_sub_v</span>(Value a, Value b) <span style="color: #b4fa70;">pure</span> <span style="color: #b4fa70;">returns</span> (Value) {
+    <span style="color: #b4fa70;">return</span> Value.wrap(Value.unwrap(a) - Value.unwrap(b));
+}
+
+<span style="color: #b4fa70;">using</span> { mt_v_add_v <span style="color: #b4fa70;">as</span> +, mt_v_sub_v <span style="color: #b4fa70;">as</span> - } <span style="color: #b4fa70;">for</span> Value global;
+</code></pre>
+</div>
+</section>
+<section id="slide-org0356a2e" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org0356a2e">FlowRate</h3>
+<div class="org-src-container">
+
+<pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">type</span> <span style="color: #fcaf3e;">FlowRate</span> <span style="color: #b4fa70;">is</span> <span style="color: #8cc4ff;">int128</span>;
+
+<span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">mt_r_add_r</span>(FlowRate a, FlowRate b) <span style="color: #b4fa70;">pure</span> <span style="color: #b4fa70;">returns</span> (FlowRate) {
+    <span style="color: #b4fa70;">return</span> FlowRate.wrap(FlowRate.unwrap(a) + FlowRate.unwrap(b));
+}
+
+<span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">mt_r_sub_r</span>(FlowRate a, FlowRate b) <span style="color: #b4fa70;">pure</span> <span style="color: #b4fa70;">returns</span> (FlowRate) {
+    <span style="color: #b4fa70;">return</span> FlowRate.wrap(FlowRate.unwrap(a) - FlowRate.unwrap(b));
+}
+
+<span style="color: #b4fa70;">using</span> { mt_r_add_r <span style="color: #b4fa70;">as</span> +, mt_r_sub_r <span style="color: #b4fa70;">as</span> - } <span style="color: #b4fa70;">for</span> FlowRate global;
+</code></pre>
+</div>
+</section>
+<section id="slide-org8325780" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org8325780">Unit</h3>
+<div class="org-src-container">
+
+<pre  class="src src-solidity"   ><code trim><span style="color: #73d216;">/// </span><span style="color: #73d216;">Unit value represented with half the size of `Value`.</span>
+<span style="color: #b4fa70;">type</span> <span style="color: #fcaf3e;">Unit</span> <span style="color: #b4fa70;">is</span> <span style="color: #8cc4ff;">int128</span>;
+
+<span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">mt_u_add_u</span>(Unit a, Unit b) <span style="color: #b4fa70;">pure</span> <span style="color: #b4fa70;">returns</span> (Unit) {
+    <span style="color: #b4fa70;">return</span> Unit.wrap(Unit.unwrap(a) + Unit.unwrap(b));
+}
+
+<span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">mt_u_sub_u</span>(Unit a, Unit b) <span style="color: #b4fa70;">pure</span> <span style="color: #b4fa70;">returns</span> (Unit) {
+    <span style="color: #b4fa70;">return</span> Unit.wrap(Unit.unwrap(a) - Unit.unwrap(b));
+}
+
+<span style="color: #b4fa70;">using</span> { mt_u_add_u <span style="color: #b4fa70;">as</span> +, mt_u_sub_u <span style="color: #b4fa70;">as</span> - } <span style="color: #b4fa70;">for</span> Unit global;
+</code></pre>
+</div>
+</section>
+<section id="slide-orgf6463b2" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgf6463b2">Using Additional Library for Mixed-Types Operators</h3>
+<div class="org-src-container">
+
+<pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">library</span> <span style="color: #fcaf3e;">AdditionalMonetaryTypeHelpers</span> {
+    <span style="color: #73d216;">//</span><span style="color: #73d216;">...</span>
+    <span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">inv</span>(FlowRate r) <span style="color: #b4fa70;">internal</span> <span style="color: #b4fa70;">pure</span> <span style="color: #b4fa70;">returns</span> (FlowRate) {
+        <span style="color: #b4fa70;">return</span> FlowRate.wrap(-FlowRate.unwrap(r));
+    }
+    <span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">mul</span>(FlowRate r, Time t) <span style="color: #b4fa70;">internal</span> <span style="color: #b4fa70;">pure</span> <span style="color: #b4fa70;">returns</span> (Value) {
+        <span style="color: #b4fa70;">return</span> Value.wrap(FlowRate.unwrap(r) * <span style="color: #8cc4ff;">int</span>(<span style="color: #8cc4ff;">uint</span>(Time.unwrap(t))));
+    }
+    <span style="color: #73d216;">//</span><span style="color: #73d216;">...</span>
+}
+<span style="color: #b4fa70;">using</span> AdditionalMonetaryTypeHelpers <span style="color: #b4fa70;">for</span> Time global;
+<span style="color: #b4fa70;">using</span> AdditionalMonetaryTypeHelpers <span style="color: #b4fa70;">for</span> Value global;
+<span style="color: #b4fa70;">using</span> AdditionalMonetaryTypeHelpers <span style="color: #b4fa70;">for</span> Unit global;
+<span style="color: #b4fa70;">using</span> AdditionalMonetaryTypeHelpers <span style="color: #b4fa70;">for</span> FlowRate global;
+</code></pre>
+</div>
+</section>
+</section>
+<section>
+<section id="slide-orgfd631e7" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgfd631e7">Steps of Building a Simple Super Token</h2>
+<ol>
+<li>Monetary Type</li>
+<li><b>The Smallest Monetary Unit Type: "Basic Particle"</b></li>
+<li>Laws for Monetary Units</li>
+<li>Monetary Unit Type for a Pool of Money</li>
+<li>The 2-primitives</li>
+<li>Make It Actually Do Something</li>
+
+</ol>
+</section>
+</section>
+<section>
+<section id="slide-org51ca435" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org51ca435">The Smallest Monetary Unit: "Basic Particle"</h2>
+<p>
+The building block for payment primitives.
+</p>
+</section>
+<section id="slide-orgc59ee6e" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgc59ee6e">Data Definition</h3>
+<div class="org-src-container">
+
+<pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">struct</span> <span style="color: #fcaf3e;">BasicParticle</span> {
+    Time     _settled_at;
+    Value    _settled_value;
+    FlowRate _flow_rate;
+}
+</code></pre>
+</div>
+</section>
+<section id="slide-org3ec0f15" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org3ec0f15"><code>clone</code>: make it purer (let's call it "strictly pure")</h3>
+<p>
+<b>NB!</b> References types passed with the "memory" keyword can be modified by pure functions! We use clone semantics
+ rigorously to support even purer solidity functions.
+</p>
+
+<div class="org-src-container">
+
+<pre  class="src src-solidity"   ><code trim><span style="color: #73d216;">/// </span><span style="color: #73d216;">Pure data clone function.</span>
+<span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">clone</span>(BasicParticle <span style="color: #b4fa70;">memory</span> a) <span style="color: #b4fa70;">internal</span> <span style="color: #b4fa70;">pure</span>
+    <span style="color: #b4fa70;">returns</span> (BasicParticle <span style="color: #b4fa70;">memory</span> b)
+{
+    b._settled_at = a._settled_at;
+    b._settled_value = a._settled_value;
+    b._flow_rate = a._flow_rate;
+}
+</code></pre>
+</div>
+
+<p>
+Note the boilerplate needed, there is no general way to do "memcpy" in Solidity (sizeof?, EVM opcode?).
+</p>
+</section>
+<section id="slide-org50df5dd" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org50df5dd"><code>rtb</code>: the real time balance function</h3>
+<div class="org-src-container">
+
+<pre  class="src src-solidity"   ><code trim><span style="color: #73d216;">/// </span><span style="color: #73d216;">Monetary unit rtb function for basic particle/universal index.</span>
+<span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">rtb</span>(BasicParticle <span style="color: #b4fa70;">memory</span> a, Time t) <span style="color: #b4fa70;">internal</span> <span style="color: #b4fa70;">pure</span>
+    <span style="color: #b4fa70;">returns</span> (Value v)
+{
+    <span style="color: #b4fa70;">return</span> a._flow_rate.mul(t - a._settled_at) + a._settled_value;
+}
+</code></pre>
+</div>
+</section>
+<section id="slide-org83248c6" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org83248c6"><code>settle</code>: synchronize values to a specific time</h3>
+<p>
+<b>NB!</b> This is the most important operation, other operations must be applied to monetary units settled to the same time.
+</p>
+<div class="org-src-container">
+
+<pre  class="src src-solidity"   ><code trim><span style="color: #73d216;">/// </span><span style="color: #73d216;">Monetary unit settle function for basic particle/universal index.</span>
+<span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">settle</span>(BasicParticle <span style="color: #b4fa70;">memory</span> a, Time t) <span style="color: #b4fa70;">internal</span> <span style="color: #b4fa70;">pure</span>
+    <span style="color: #b4fa70;">returns</span> (BasicParticle <span style="color: #b4fa70;">memory</span> b)
+{
+    b = a.clone();
+    b._settled_value = rtb(a, t);
+    b._settled_at = t;
+}
+</code></pre>
+</div>
+</section>
+</section>
+<section>
+<section id="slide-org638fb46" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org638fb46">Steps of Building a Simple Super Token</h2>
+<ol>
+<li>Monetary Type</li>
+<li>The Smallest Monetary Unit Type: Basic Particle</li>
+<li><b>Laws for Monetary Units</b></li>
+<li>Monetary Unit Type for a Pool of Money</li>
+<li>The 2-primitives</li>
+<li>Make It Actually Do Something</li>
+
+</ol>
+</section>
+</section>
+<section>
+<section id="slide-org420819d" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org420819d">Laws for Monetary Units</h2>
+<ul>
+<li>Mathematical laws that governs how these functions should work together.</li>
+<li>Tested through property testing,
+<ul>
+<li>through <i>foundry</i> fuzzing testing framework,</li>
+<li>or formally verified using SMTChecker or tools like <i>Certora</i>.</li>
+
+</ul></li>
+
+</ul>
+</section>
+<section id="slide-org335b70a" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org335b70a">All Monetary Units Are Monoid</h3>
+<p>
+Monoid: a data type that's equipped with a binary operator "\(\times\)" ("mappend") and satisfies these laws:
+</p>
+</section>
+<section id="slide-orgcbeb014" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgcbeb014">Monoidal Identity Law</h4>
+<p>
+\[ \emptyset \times x = x\ and\ x \times \emptyset = x \]
+</p>
+<div class="org-src-container">
+
+<pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">test_u_monoid_identity</span>(BasicParticle <span style="color: #b4fa70;">memory</span> p1) <span style="color: #b4fa70;">external</span>
+{
+    BasicParticle <span style="color: #b4fa70;">memory</span> id;
+    assertEq(p1, p1.mappend(id), <span style="color: #e9b96e;">"e1"</span>);
+    assertEq(p1, id.mappend(p1), <span style="color: #e9b96e;">"e2"</span>);
+}
+</code></pre>
+</div>
+</section>
+<section id="slide-org05cacaa" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org05cacaa">Monoidal Associativity Law</h4>
+<p>
+\[ (a \times b) \times c = a \times (b \times c) \]
+</p>
+<div class="org-src-container">
+
+<pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">test_u_monoid_assoc</span>(BasicParticle <span style="color: #b4fa70;">memory</span> p1,
+                             BasicParticle <span style="color: #b4fa70;">memory</span> p2,
+                             BasicParticle <span style="color: #b4fa70;">memory</span> p3) <span style="color: #b4fa70;">external</span>
+{
+    assertEq(p1.mappend(p2).mappend(p3),
+             p1.mappend(p2.mappend(p3)));
+}
+</code></pre>
+</div>
+</section>
+<section id="slide-orga51fde7" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orga51fde7">Monetary Unit Has Its Own Laws</h3>
+<div class="outline-text-3" id="text-orga51fde7">
+</div>
+</section>
+<section id="slide-org1d6fa8e" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org1d6fa8e">Settle-Idempotence Law</h4>
+<p>
+\[ a.settle(t1).settled\_at() = t1 \]
+\[ a.settle(t1).settle(t1) = a.settle(t1) \]
+</p>
+<div class="org-src-container">
+
+<pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">test_u_settle_idempotence</span>(BasicParticle <span style="color: #b4fa70;">memory</span> p, <span style="color: #8cc4ff;">uint16</span> m) <span style="color: #b4fa70;">external</span>
+{
+    Time t1 = p.settled_at() + Time.wrap(m);
+    BasicParticle <span style="color: #b4fa70;">memory</span> p1 = p.settle(t1);
+    BasicParticle <span style="color: #b4fa70;">memory</span> p2 = p1.settle(t1);
+    assertEq(p1.settled_at(), t1, <span style="color: #e9b96e;">"e1"</span>);
+    assertEq(p1, p2, <span style="color: #e9b96e;">"e2"</span>);
+}
+</code></pre>
+</div>
+
+<ul>
+<li>Fun fact: ChatGPT4 understood the test function name and can generate almost correct test code.</li>
+
+</ul>
+</section>
+<section id="slide-orgfef6f8e" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgfef6f8e">Constant RTB Law</h4>
+<p>
+\[ a.settle(t1).rtb(t3) = a.settle(t2).rtb(t3) = a.rtb(t3) \]
+\[ a.settle(t1).settle(t2).rtb(t3) = a.rtb(t3) \]
+</p>
+<div class="org-src-container">
+
+<pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">test_u_constant_rtb</span>(BasicParticle <span style="color: #b4fa70;">memory</span> p,
+                             <span style="color: #8cc4ff;">uint16</span> m1,
+                             <span style="color: #8cc4ff;">uint16</span> m2,
+                             <span style="color: #8cc4ff;">uint16</span> m3) <span style="color: #b4fa70;">external</span>
+{
+    Time t1 = p.settled_at() + Time.wrap(m1);
+    Time t2 = t1 + Time.wrap(m2);
+    Time t3 = t2 + Time.wrap(m3);
+    assertEq(p.settle(t1).rtb(t3), p.rtb(t3), <span style="color: #e9b96e;">"e1"</span>);
+    assertEq(p.settle(t2).rtb(t3), p.rtb(t3), <span style="color: #e9b96e;">"e2"</span>);
+    assertEq(p.settle(t1).settle(t2).rtb(t3), p.rtb(t3), <span style="color: #e9b96e;">"e3"</span>);
+}
+</code></pre>
+</div>
+</section>
+</section>
+<section>
+<section id="slide-org7091875" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org7091875">Steps of Building a Simple Super Token</h2>
+<ol>
+<li>Monetary Type</li>
+<li>The Smallest Monetary Unit Type: Basic Particle</li>
+<li>Laws for Monetary Units</li>
+<li><b>Monetary Unit Type for a Pool of Money</b></li>
+<li>The 2-primitives</li>
+<li>Make It Actually Do Something</li>
+
+</ol>
+</section>
+</section>
+<section>
+<section id="slide-org7daa0c2" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org7daa0c2">Monetary Units for a Pool of Money</h2>
+<ul>
+<li>Each <i>pool</i> has <i>members</i>.</li>
+<li><p>
+Each member owns some amount of <i>units</i>.
+</p>
+
+<div id="orgb09a45d" class="figure">
+<p><img src="distribution-pool.png" alt="distribution-pool.png" class="right inline" style="width: 200px" />
+</p>
+</div></li>
+<li>Anyone can distribute money through a <i>pool</i> to its members.</li>
+<li>These distributions can be instant or as flows.</li>
+<li>Member's share of these distributions are proportional to number of units relative to others'.</li>
+
+</ul>
+</section>
+<section id="slide-org1ec0b70" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org1ec0b70">Data Definitions</h3>
+<div class="left">
+<div class="org-src-container">
+
+<pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">struct</span> <span style="color: #fcaf3e;">PDPoolIndex</span> {
+    Unit          total_units;
+    <span style="color: #73d216;">// </span><span style="color: #73d216;">measured per unit</span>
+    BasicParticle _wrapped_particle;
+}
+
+<span style="color: #b4fa70;">struct</span> <span style="color: #fcaf3e;">PDPoolMember</span> {
+    Unit          owned_units;
+    Value         _settled_value;
+    <span style="color: #73d216;">// </span><span style="color: #73d216;">a copy of wrapped_particle</span>
+    BasicParticle _synced_particle;
+}
+</code></pre>
+</div>
+</div>
+
+<div class="right">
+<div class="org-src-container">
+
+<pre  class="src src-solidity"   ><code trim><span style="color: #73d216;">/// </span><span style="color: #73d216;">The monetary unit for a pool member</span>
+<span style="color: #b4fa70;">struct</span> <span style="color: #fcaf3e;">PDPoolMemberMU</span> {
+    PDPoolIndex  i;
+    PDPoolMember m;
+}
+</code></pre>
+</div>
+</div>
+</section>
+<section id="slide-orgc87f731" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgc87f731"><code>rtb</code> function</h3>
+<div class="org-src-container">
+
+<pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">rtb</span>(PDPoolMemberMU <span style="color: #b4fa70;">memory</span> a, Time t) <span style="color: #b4fa70;">internal</span> <span style="color: #b4fa70;">pure</span>
+    <span style="color: #b4fa70;">returns</span> (Value v)
+{
+    <span style="color: #b4fa70;">return</span> a.m._settled_value +
+        (a.i._wrapped_particle.rtb(t)
+         - a.m._synced_particle.rtb(a.m._synced_particle.settled_at())
+        ).mul(a.m.owned_units);
+}
+</code></pre>
+</div>
+</section>
+<section id="slide-org038579a" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org038579a"><code>settle</code> function</h3>
+<div class="org-src-container">
+
+<pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">settle</span>(PDPoolIndex <span style="color: #b4fa70;">memory</span> a, Time t) <span style="color: #b4fa70;">internal</span> <span style="color: #b4fa70;">pure</span>
+    <span style="color: #b4fa70;">returns</span> (PDPoolIndex <span style="color: #b4fa70;">memory</span> m)
+{
+    m = a.clone();
+    m.wrapped_particle = m.wrapped_particle.settle(t);
+}
+
+<span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">settle</span>(PDPoolMemberMU <span style="color: #b4fa70;">memory</span> a, Time t) <span style="color: #b4fa70;">internal</span> <span style="color: #b4fa70;">pure</span>
+    <span style="color: #b4fa70;">returns</span> (PDPoolMemberMU <span style="color: #b4fa70;">memory</span> b)
+{
+    b.i = a.i.settle(t);
+    b.m = a.m.clone();
+    b.m.settled_value = a.rtb(t);
+    b.m.synced_particle = b.i.wrapped_particle;
+}
+</code></pre>
+</div>
+</section>
+</section>
+<section>
+<section id="slide-org0e1a7df" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org0e1a7df">Steps of Building a Simple Super Token</h2>
+<ol>
+<li>Monetary Type</li>
+<li>The Smallest Monetary Unit Type: Basic Particle</li>
+<li>Laws for Monetary Units</li>
+<li>Monetary Unit Type for a Pool of Money</li>
+<li><b>The 2-primitives</b></li>
+<li>Make It Actually Do Something</li>
+
+</ol>
+</section>
+</section>
+<section>
+<section id="slide-org16c1b8e" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org16c1b8e">The 2-primitives</h2>
+<p>
+We define <i>2-primitives</i> as payment primitives that involve two monetary units, typically indexed as "from" and "to"
+respectively:
+</p>
+<ul>
+<li><code>shift2b</code>: shift value between from and to.</li>
+<li><code>flow2</code>: set absolute flow rate between from and to.</li>
+<li><code>shift_flow2b</code>: shift flow rate between from and to.</li>
+<li>Nuance: <code>*b</code> means building shift operation based on the "b" side information (indexed by "to").</li>
+
+</ul>
+</section>
+<section id="slide-orgfb7308a" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgfb7308a">Mapping from 2-primitives to Payment Primitives</h3>
+<ul>
+<li><code>BasicParticle</code> can be also known as <code>universal index (uIdx)</code>, meaning every account is expected to have one and
+usually only one.</li>
+<li>In contrast, <code>PDPoolIndex (pdpIdx)</code> is an index for pools.</li>
+<li>Then we have:
+<ul>
+<li><code>transfer = shift2(:uIdx, :uIdx)</code></li>
+<li><code>flow = flow2(:uIdx, :uIdx)</code></li>
+<li><code>distribute = shift2(:uIdx, :pdpIdx)</code></li>
+<li><code>distributeFlow = flow2(:uIdx, :pdpIdx)</code></li>
+
+</ul></li>
+
+</ul>
+</section>
+<section id="slide-org454544a" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org454544a"><code>flow2</code> primitive</h3>
+<div class="left">
+<div class="org-src-container">
+
+<pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">flow2</span>(BasicParticle <span style="color: #b4fa70;">memory</span> a,
+               BasicParticle <span style="color: #b4fa70;">memory</span> b,
+               FlowRate r,
+               Time t) <span style="color: #b4fa70;">internal</span> <span style="color: #b4fa70;">pure</span>
+    <span style="color: #b4fa70;">returns</span> (BasicParticle <span style="color: #b4fa70;">memory</span> m,
+             BasicParticle <span style="color: #b4fa70;">memory</span> n)
+{
+    m = a.settle(t).flow1(r.inv());
+    n = b.settle(t).flow1(r);
+}
+
+<span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">flow1</span>(BasicParticle <span style="color: #b4fa70;">memory</span> a,
+               FlowRate r) <span style="color: #b4fa70;">internal</span> <span style="color: #b4fa70;">pure</span>
+    <span style="color: #b4fa70;">returns</span> (BasicParticle <span style="color: #b4fa70;">memory</span> b)
+{
+    b = a.clone();
+    b._flow_rate = r;
+}
+</code></pre>
+</div>
+</div>
+
+<div class="right">
+<div class="org-src-container">
+
+<pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">flow2</span>(BasicParticle <span style="color: #b4fa70;">memory</span> a,
+               PDPoolIndex <span style="color: #b4fa70;">memory</span> b,
+               FlowRate r,
+               Time t) <span style="color: #b4fa70;">internal</span> <span style="color: #b4fa70;">pure</span>
+    <span style="color: #b4fa70;">returns</span> (BasicParticle <span style="color: #b4fa70;">memory</span> m,
+             PDPoolIndex <span style="color: #b4fa70;">memory</span> n, FlowRate r1)
+{
+    (n, r1) = b.settle(t).flow1(r);
+    m = a.settle(t).flow1(r1.inv());
+}
+
+<span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">flow1</span>(PDPoolIndex <span style="color: #b4fa70;">memory</span> a,
+               FlowRate r) <span style="color: #b4fa70;">internal</span> <span style="color: #b4fa70;">pure</span>
+    <span style="color: #b4fa70;">returns</span> (PDPoolIndex <span style="color: #b4fa70;">memory</span> m, FlowRate r1)
+{
+    m = a.clone();
+    <span style="color: #b4fa70;">if</span> (Unit.unwrap(a.total_units) != 0) {
+        <span style="color: #73d216;">// </span><span style="color: #73d216;">... omitted for brievity</span>
+    }
+}
+</code></pre>
+</div>
+</div>
+
+<ul>
+<li>NB! <code>flow2</code> are almost identical!</li>
+
+</ul>
+</section>
+<section id="slide-orgf1ecc1a" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgf1ecc1a"><code>shift_flow2b</code> 2-primitive</h3>
+<div class="left">
+<div class="org-src-container">
+
+<pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">shift_flow2b</span>
+    (BasicParticle <span style="color: #b4fa70;">memory</span> a,
+     BasicParticle <span style="color: #b4fa70;">memory</span> b,
+     FlowRate dr,
+     Time t) <span style="color: #b4fa70;">internal</span> <span style="color: #b4fa70;">pure</span>
+    <span style="color: #b4fa70;">returns</span>
+        (BasicParticle <span style="color: #b4fa70;">memory</span> m,
+         BasicParticle <span style="color: #b4fa70;">memory</span> n)
+{
+    BasicParticle <span style="color: #b4fa70;">memory</span> mempty;
+    BasicParticle <span style="color: #b4fa70;">memory</span> a1;
+    BasicParticle <span style="color: #b4fa70;">memory</span> a2;
+    FlowRate r = b.flow_rate();
+    (a1,  ) = mempty
+        .flow2(b, r.inv(), t);
+    (a2, n) = mempty
+        .flow2(b, r + dr, t);
+    m = a .mappend(a1).mappend(a2);
+}
+</code></pre>
+</div>
+</div>
+
+<div class="right">
+<div class="org-src-container">
+
+<pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">shift_flow2b</span>
+    (BasicParticle <span style="color: #b4fa70;">memory</span> a,
+     PDPoolIndex <span style="color: #b4fa70;">memory</span> b,
+     FlowRate dr,
+     Time t) <span style="color: #b4fa70;">internal</span> <span style="color: #b4fa70;">pure</span>
+    <span style="color: #b4fa70;">returns</span> (BasicParticle <span style="color: #b4fa70;">memory</span> m,
+             PDPoolIndex <span style="color: #b4fa70;">memory</span> n,
+             FlowRate r1)
+{
+    BasicParticle <span style="color: #b4fa70;">memory</span> mempty;
+    BasicParticle <span style="color: #b4fa70;">memory</span> a1;
+    BasicParticle <span style="color: #b4fa70;">memory</span> a2;
+    FlowRate r = b.flow_rate();
+    (a1,  ,   ) = mempty
+        .flow2(b, r.inv(), t);
+    (a2, n, r1) = mempty
+        .flow2(b, r + dr, t);
+    m = a .mappend(a1).mappend(a2);
+}
+</code></pre>
+</div>
+</div>
+
+<ul>
+<li>NB! They are almost identical too!</li>
+<li>We need generic programming in solidity!</li>
+
+</ul>
+</section>
+<section id="slide-orga4ba4fa" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orga4ba4fa">Laws for <code>flow</code> Primitive</h3>
+<div class="org-src-container">
+
+<pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">run_uu_test</span>(<span style="color: #8cc4ff;">uint16</span> m1, <span style="color: #8cc4ff;">int64</span> x1, <span style="color: #8cc4ff;">uint16</span> m2, <span style="color: #8cc4ff;">int64</span> x2, <span style="color: #8cc4ff;">uint16</span> m3,
+                     <span style="color: #b4fa70;">function</span> (BasicParticle <span style="color: #b4fa70;">memory</span>, BasicParticle <span style="color: #b4fa70;">memory</span>, Time, <span style="color: #8cc4ff;">int64</span>)
+                     <span style="color: #b4fa70;">internal</span> <span style="color: #b4fa70;">pure</span> <span style="color: #b4fa70;">returns</span> (BasicParticle <span style="color: #b4fa70;">memory</span>, BasicParticle <span style="color: #b4fa70;">memory</span>) op1,
+                     <span style="color: #b4fa70;">function</span> (BasicParticle <span style="color: #b4fa70;">memory</span>, BasicParticle <span style="color: #b4fa70;">memory</span>, Time, <span style="color: #8cc4ff;">int64</span>)
+                     <span style="color: #b4fa70;">internal</span> <span style="color: #b4fa70;">pure</span> <span style="color: #b4fa70;">returns</span> (BasicParticle <span style="color: #b4fa70;">memory</span>, BasicParticle <span style="color: #b4fa70;">memory</span>) op2) <span style="color: #b4fa70;">internal</span>;
+
+<span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">test_uu_ss</span>(<span style="color: #8cc4ff;">uint16</span> m1, <span style="color: #8cc4ff;">int64</span> x1, <span style="color: #8cc4ff;">uint16</span> m2, <span style="color: #8cc4ff;">int64</span> x2, <span style="color: #8cc4ff;">uint16</span> m3) <span style="color: #b4fa70;">external</span> {
+    run_uu_test(m1, x1, m2, x2, m3, uu_shift2, uu_shift2);
+}
+<span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">test_uu_ff</span>(<span style="color: #8cc4ff;">uint16</span> m1, <span style="color: #8cc4ff;">int64</span> r1, <span style="color: #8cc4ff;">uint16</span> m2, <span style="color: #8cc4ff;">int64</span> r2, <span style="color: #8cc4ff;">uint16</span> m3) <span style="color: #b4fa70;">external</span> {
+    run_uu_test(m1, r1, m2, r2, m3, uu_flow2, uu_flow2);
+}
+<span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">test_uu_fs</span>(<span style="color: #8cc4ff;">uint16</span> m1, <span style="color: #8cc4ff;">int64</span> r1, <span style="color: #8cc4ff;">uint16</span> m2, <span style="color: #8cc4ff;">int64</span> x2, <span style="color: #8cc4ff;">uint16</span> m3) <span style="color: #b4fa70;">external</span> {
+    run_uu_test(m1, r1, m2, x2, m3, uu_flow2, uu_shift2);
+}
+<span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">test_uu_sf</span>(<span style="color: #8cc4ff;">uint16</span> m1, <span style="color: #8cc4ff;">int64</span> x1, <span style="color: #8cc4ff;">uint16</span> m2, <span style="color: #8cc4ff;">int64</span> r2, <span style="color: #8cc4ff;">uint16</span> m3) <span style="color: #b4fa70;">external</span> {
+    run_uu_test(m1, x1, m2, r2, m3, uu_shift2, uu_flow2);
+}
+</code></pre>
+</div>
+</section>
+</section>
+<section>
+<section id="slide-orgdbc3065" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgdbc3065">Steps of Building a Simple Super Token</h2>
+<ol>
+<li>Monetary Type</li>
+<li>The Smallest Monetary Unit Type: Basic Particle</li>
+<li>Laws for Monetary Units</li>
+<li>Monetary Unit Type for a Pool of Money</li>
+<li>The 2-primitives</li>
+<li><b>Make It Actually Do Something</b></li>
+
+</ol>
+</section>
+</section>
+<section>
+<section id="slide-org65ccc08" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org65ccc08">Make It Actually Do Something</h2>
+<ul>
+<li>So far so good, now we have a strictly pure solidity library (<code>SemanticMoney.sol</code>) for building super tokens with
+generalized payment primitives.</li>
+<li><p>
+One problem: they can't do anything useful!
+</p>
+
+<div id="org68ea80e" class="figure">
+<p><img src="strictly-pure.png" alt="strictly-pure.png" class="right inline" style="width: 400px" />
+</p>
+</div></li>
+<li>Wait for it &#x2026; 🥁</li>
+
+</ul>
+</section>
+<section id="slide-org64134aa" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org64134aa">The M-Word</h3>
+<ul>
+<li><p>
+No one has managed to explain what is a monad.
+</p>
+
+<div id="orgbcbdee5" class="figure">
+<p><img src="what-is-monad.png" alt="what-is-monad.png" class="right inline" style="width: 300px" />
+</p>
+</div></li>
+<li><p>
+But let us focus on what we need at hand:
+</p>
+
+<p>
+<b>A reusable code that uses <code>SemanticMoney.sol</code> for building super tokens</b>
+</p></li>
+
+</ul>
+</section>
+<section id="slide-orgdf36e72" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgdf36e72">Monad for Building Super Tokens</h3>
+<ul>
+<li>Some reusable codes assemble <code>SemanticMoney.sol</code> functions and user extended code in a correct linear sequence.</li>
+<li>That, basically is what monad is about: <b>a linear code sequence of effects woven with pure functions</b>.</li>
+<li>Or in another word: most of programming languages. They are all a sort of giant monad with different syntax and
+ergonomics for achieving computational effects.</li>
+<li>Solidity is a normal programming language, and there are two ways of doing it.</li>
+
+</ul>
+</section>
+<section id="slide-orgdbdf7b8" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgdbdf7b8">TokenMonad with Abstract Contract &amp; Virtual Functions</h3>
+<ul>
+<li><code>TokenMonad</code> is an abstract contract with virtual functions.</li>
+<li>Implement code sequence as <code>_doXYZ</code> function, and calling virtual functions for user injected logic.</li>
+<li>Use <code>bytes memory eff</code> for user defined data passing through calls linearly.</li>
+
+</ul>
+</section>
+<section id="slide-orgc9fc272" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgc9fc272">TokenMonad Snippets</h4>
+<div class="org-src-container">
+
+<pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">abstract</span> <span style="color: #b4fa70;">contract</span> <span style="color: #fcaf3e;">TokenMonad</span> {
+    <span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">_getUIndex</span>(<span style="color: #8cc4ff;">bytes</span> <span style="color: #b4fa70;">memory</span> eff, <span style="color: #8cc4ff;">address</span> owner)
+        <span style="color: #b4fa70;">internal</span> <span style="color: #b4fa70;">view</span> <span style="color: #b4fa70;">virtual</span> <span style="color: #b4fa70;">returns</span> (BasicParticle <span style="color: #b4fa70;">memory</span>);
+    <span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">_setUIndex</span>(<span style="color: #8cc4ff;">bytes</span> <span style="color: #b4fa70;">memory</span> eff, <span style="color: #8cc4ff;">address</span> owner, BasicParticle <span style="color: #b4fa70;">memory</span> p)
+        <span style="color: #b4fa70;">internal</span> <span style="color: #b4fa70;">virtual</span> <span style="color: #b4fa70;">returns</span> (<span style="color: #8cc4ff;">bytes</span> <span style="color: #b4fa70;">memory</span>);
+    <span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">_doFlow</span>(<span style="color: #8cc4ff;">bytes</span> <span style="color: #b4fa70;">memory</span> eff, <span style="color: #8cc4ff;">address</span> from, <span style="color: #8cc4ff;">address</span> to,
+                     <span style="color: #8cc4ff;">bytes32</span> flowHash, FlowRate flowRate, Time t)
+        <span style="color: #b4fa70;">internal</span> <span style="color: #b4fa70;">returns</span> (<span style="color: #8cc4ff;">bytes</span> <span style="color: #b4fa70;">memory</span>)
+    {
+        FlowRate flowRateDelta = flowRate - _getFlowRate(eff, flowHash);
+        BasicParticle <span style="color: #b4fa70;">memory</span> a = _getUIndex(eff, from);
+        BasicParticle <span style="color: #b4fa70;">memory</span> b = _getUIndex(eff, to);
+        (a, b) = a.shift_flow2b(b, flowRateDelta, t);
+        eff = _setUIndex(eff, from, a);
+        eff = _setUIndex(eff, to, b);
+        eff = _setFlowInfo(eff, flowHash, from, to, flowRate);
+        <span style="color: #b4fa70;">return</span> eff;
+    }
+    <span style="color: #73d216;">// </span><span style="color: #73d216;">...</span>
+}
+</code></pre>
+</div>
+</section>
+<section id="slide-orge344054" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orge344054">Implement token.flow Using TokenMonad</h4>
+<div class="org-src-container">
+
+<pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">flow</span>(<span style="color: #8cc4ff;">address</span> from, <span style="color: #8cc4ff;">address</span> to, FlowId flowId, FlowRate flowRate) <span style="color: #b4fa70;">public</span>
+    <span style="color: #b4fa70;">returns</span> (<span style="color: #8cc4ff;">bool</span> success)
+{
+    <span style="color: #73d216;">/// </span><span style="color: #73d216;">check inputs</span>
+    <span style="color: #b4fa70;">require</span>(!_isPool(to), <span style="color: #e9b96e;">"Use distributeFlow to pool"</span>);
+    <span style="color: #b4fa70;">require</span>(FlowRate.unwrap(flowRate) &gt;= 0, <span style="color: #e9b96e;">"Flow rate must not be negative"</span>);
+    <span style="color: #b4fa70;">require</span>(from != to, <span style="color: #e9b96e;">"Shall not send flow to oneself"</span>);
+
+    <span style="color: #73d216;">// </span><span style="color: #73d216;">TODO: plug permission controls</span>
+    <span style="color: #b4fa70;">require</span>(<span style="color: #e090d7;">msg</span>.sender == from, <span style="color: #e9b96e;">"No flow permission"</span>);
+
+    <span style="color: #73d216;">/// </span><span style="color: #73d216;">prepare local variables (let bindings)</span>
+    Time t = Time.wrap(<span style="color: #8cc4ff;">uint32</span>(<span style="color: #e090d7;">block</span>.timestamp));
+    <span style="color: #8cc4ff;">bytes32</span> flowHash = getFlowHash(from, to, flowId);
+
+    <span style="color: #73d216;">// </span><span style="color: #73d216;">Make updates</span>
+    <span style="color: #8cc4ff;">bytes</span> <span style="color: #b4fa70;">memory</span> eff = _tokenEff(<span style="color: #e9b96e;">"flow"</span>, <span style="color: #b4fa70;">new</span> <span style="color: #8cc4ff;">bytes</span>(0));
+    _doFlow(eff, from, to, flowHash, flowRate, t);
+    <span style="color: #b4fa70;">return</span> <span style="color: #e9b2e3;">true</span>;
+}
+</code></pre>
+</div>
+</section>
+<section id="slide-orge59e0bf" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orge59e0bf">TokenEff with Function Pointers &amp; Pipeline Ergonomics</h3>
+<ul>
+<li>Now for something more radical&#x2026;</li>
+<li>Emulating ergonomics of effectful programming
+<ul>
+<li>^&#x2013;hot stuff in functional programming, generalizing try/catch:</li>
+
+</ul></li>
+
+</ul>
+<div class="org-src-container">
+
+<pre  class="src src-typescript"   ><code trim>log {
+  &#8230;
+} handle {
+ <span style="color: #b4fa70;">case</span> (Logger.debug message -&gt; remainderOfProgram ) -&gt;
+   <span style="color: #fce94f;">print</span> (<span style="color: #e9b96e;">"Debug: "</span> ++ message)
+   remainderOfProgram
+ <span style="color: #b4fa70;">case</span> (Logger.warn message -&gt; remainderOfProgram ) -&gt;
+   <span style="color: #fce94f;">print</span> (<span style="color: #e9b96e;">"Warn: "</span> ++ message)
+   remainderOfProgram
+}
+</code></pre>
+</div>
+</section>
+<section id="slide-org245fc1a" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org245fc1a">TokenEff Snippets</h4>
+<div class="org-src-container">
+
+<pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">library</span> <span style="color: #fcaf3e;">TokenEff</span> {
+    <span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">setUIndex</span>(TokenEff <span style="color: #b4fa70;">memory</span> eff, <span style="color: #8cc4ff;">address</span> owner, BasicParticle <span style="color: #b4fa70;">memory</span> p)
+        <span style="color: #b4fa70;">internal</span> <span style="color: #b4fa70;">returns</span> (TokenEff <span style="color: #b4fa70;">memory</span>) {
+        <span style="color: #b4fa70;">return</span> eff.setUIndex(eff, owner, p);
+    }
+}
+<span style="color: #b4fa70;">library</span> <span style="color: #fcaf3e;">TokenEffLib</span> {
+    <span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">setUIndex</span>(TokenEff <span style="color: #b4fa70;">memory</span> eff, <span style="color: #8cc4ff;">address</span> owner, BasicParticle <span style="color: #b4fa70;">memory</span> p)
+        <span style="color: #b4fa70;">internal</span> <span style="color: #b4fa70;">returns</span> (TokenEff <span style="color: #b4fa70;">memory</span>) {
+        <span style="color: #b4fa70;">return</span> eff.setUIndex(eff, owner, p);
+    }
+
+    <span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">flow</span>(TokenEff <span style="color: #b4fa70;">memory</span> eff, <span style="color: #8cc4ff;">address</span> from, <span style="color: #8cc4ff;">address</span> to,
+                  <span style="color: #8cc4ff;">bytes32</span> flowHash, FlowRate flowRate, Time t)
+        <span style="color: #b4fa70;">internal</span> <span style="color: #b4fa70;">returns</span> (TokenEff <span style="color: #b4fa70;">memory</span>) {
+        <span style="color: #73d216;">// </span><span style="color: #73d216;">...</span>
+    }
+}
+<span style="color: #b4fa70;">using</span> TokenEffLib <span style="color: #b4fa70;">for</span> TokenEff global;
+</code></pre>
+</div>
+</section>
+<section id="slide-org4ee0a1a" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org4ee0a1a">Reimplement token.flow Using TokenEff</h4>
+<div class="org-src-container">
+
+<pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">flow</span>(<span style="color: #8cc4ff;">address</span> from, <span style="color: #8cc4ff;">address</span> to, FlowId flowId, FlowRate flowRate) <span style="color: #b4fa70;">public</span>
+    <span style="color: #b4fa70;">returns</span> (<span style="color: #8cc4ff;">bool</span> success)
+{
+    <span style="color: #73d216;">//</span><span style="color: #73d216;">..</span>
+
+    <span style="color: #73d216;">// </span><span style="color: #73d216;">prepare local variables (let bindings)</span>
+    Time t = Time.wrap(<span style="color: #8cc4ff;">uint32</span>(<span style="color: #e090d7;">block</span>.timestamp));
+    <span style="color: #8cc4ff;">bytes32</span> flowHash = getFlowHash(from, to, flowId);
+
+    Value bufferAmount = _calculateRequiredBuffer(flowRate);
+
+    <span style="color: #73d216;">// </span><span style="color: #73d216;">Make updates</span>
+    _eff()
+        .shift(from, <span style="color: #8cc4ff;">address</span>(<span style="color: #b4fa70;">this</span>), bufferAmount)
+        .flow(from, to, flowHash, flowRate, t);
+    <span style="color: #b4fa70;">return</span> <span style="color: #e9b2e3;">true</span>;
+}
+</code></pre>
+</div>
+
+
+</section>
+</section>
+<section>
+<section id="slide-org8d7b37d" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org8d7b37d">What Have We Achieved?</h2>
+<ul>
+<li>A solidity library for building Super Token.
+<ul>
+<li>Strictly pure (all inputs are copied or cloned).</li>
+<li>Using common structure such as monoid leveraging existing laws ("theorem for free")</li>
+<li>Defining new laws and test them with property based testing.</li>
+
+</ul></li>
+<li>Two variants reusable monadic interface reducing further boilerplate needed for building Super Token.
+<ul>
+<li>TokenMonad using abstract contracts and virtual functions for extensions.</li>
+<li>TokenEff using library and emulating a pipeline ergonomics in Solidity.</li>
+
+</ul></li>
+
+</ul>
+</section>
+<section id="slide-orga4260ce" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orga4260ce">"It is all cute and exotic, but why it matters?"</h3>
+</section>
+<section id="slide-org8792ea0" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org8792ea0">Formal Verification Using Certora</h3>
+<ul>
+<li>Properties can also be tested through formal verification tools.</li>
+<li>Solidity has built-in SMTChecker for limited range of verifications.</li>
+<li>Certora is a packaged solution using a more expressive static analysis and constraint solving language called "Certora
+Verification Language".</li>
+
+</ul>
+
+<div class="org-src-container">
+
+<pre  class="src src-c++"   ><code trim><span style="color: #8cc4ff;">invariant</span> <span style="color: #fce94f;">zero_net_flow_rate</span>() totalFlowRate() == 0
+    filtered { f -&gt; f.selector != 0x57587b39 <span style="color: #73d216;">/* </span><span style="color: #73d216;">absorbParticlesFromPool(address[],(uint32,int256,int128)[])</span><span style="color: #73d216;"> */</span>
+               &amp;&amp; f.selector != operatorSetIndex((int128,(uint32,int256,int128))).selector
+               &amp;&amp; f.selector != operatorConnectMember(uint32,address,<span style="color: #8cc4ff;">bool</span>).selector }
+</code></pre>
+</div>
+</section>
+<section id="slide-org60b92fd" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org60b92fd">What Is Functional Programming</h3>
+<ul>
+<li>Implement as much code as possible in data definition, equations and logic formulas (properties).
+-For these codes, strictly pure functions are your friends because of <i>referential transparency</i>!</li>
+<li>To make code actually useful, implement computational strategies:
+<ul>
+<li>typically as sequential programs (aka. Monads!),</li>
+<li>also concurrent and graph computing:
+<ul>
+<li>typically for distributed (UTXO!) and high performance computing;</li>
+<li>think of spreadsheet as an example, in its pure form, it is functional programming and graph computing!</li>
+
+</ul></li>
+
+</ul></li>
+
+</ul>
+</section>
+<section id="slide-org61bfd0a" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org61bfd0a">Why Functional Programming</h3>
+<ul>
+<li>The gateway drug: "Hughes, J., 1989. Why functional programming matters."</li>
+<li>"As software becomes more and more complex, it is more and more important to structure it well. Well-structured
+software is easy to write, easy to debug, and provides a collection of modules that can be re-used to reduce future
+programming costs"</li>
+<li>Keywords: better debugging, better re-usability, less maintenance cost.</li>
+<li><b>AUTHOR'S CLAIM: best suited way to structure write smart contracts.</b></li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-orgd598cb0" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgd598cb0">Let's Make Solidity Code Better Using Functional Programming Now!</h2>
+<p>
+Thank you for listening!
+</p>
+</section>
+</section>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.4.0/dist/reveal.js"></script>
+
+<script>
+// Full list of configuration options available here:
+// https://github.com/hakimel/reveal.js#configuration
+Reveal.initialize({
+
+// Optional libraries used to extend on reveal.js
+dependencies: [
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.4.0/plugin/markdown/marked.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.4.0/plugin/markdown/markdown.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.4.0/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.4.0/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; } }]
+
+});
+
+</script>
+</body>
+</html>
