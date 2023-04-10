@@ -3,7 +3,7 @@
 #+end_quote
 
 #+Title: Pure Functional Solidity for Fun and Profit
-#+Subtitle: EthereumZüri.ch 2023
+#+Subtitle: EthereumZüri.ch 2023 (draft 1)
 #+Author: Miao, ZhiCheng (@hellwolf) / Superfluid
 #+Email: miao@superfluid.finance
 #+STARTUP: overview

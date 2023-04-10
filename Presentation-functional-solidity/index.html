@@ -30,7 +30,7 @@
 <body>
 <div class="reveal">
 <div class="slides">
-<section id="sec-title-slide" data-background="../images/sf-slide-dark2022-bg1.png"><h1 class="title">Pure Functional Solidity for Fun and Profit</h1><p class="subtitle">EthereumZüri.ch 2023</p>
+<section id="sec-title-slide" data-background="../images/sf-slide-dark2022-bg1.png"><h1 class="title">Pure Functional Solidity for Fun and Profit</h1><p class="subtitle">EthereumZüri.ch 2023 (draft 1)</p>
 <h2 class="author">Miao, ZhiCheng (@hellwolf) / Superfluid</h2>
 </section>
 <aside class="notes">
@@ -58,8 +58,8 @@
 </aside>
 
 <section>
-<section id="slide-orgeda618d" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="orgeda618d">The Goal of The Talk</h2>
+<section id="slide-org2aff4ca" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org2aff4ca">The Goal of The Talk</h2>
 <ul>
 <li>Demonstrate the possibility of limited functional programming in Solidity.</li>
 <li>Use the new paradigm to build a simple super token step by step.</li>
@@ -70,13 +70,13 @@
 </section>
 </section>
 <section>
-<section id="slide-orgadd75dd" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="orgadd75dd">Re-imagine What Is a Token</h2>
-<div class="outline-text-2" id="text-orgadd75dd">
+<section id="slide-orgb550930" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgb550930">Re-imagine What Is a Token</h2>
+<div class="outline-text-2" id="text-orgb550930">
 </div>
 </section>
-<section id="slide-orga9859c2" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orga9859c2">Mental Model for a Super Token</h3>
+<section id="slide-org21883db" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org21883db">Mental Model for a Super Token</h3>
 <ol>
 <li>Token is like a bank, containing a collection of <b><i>accounts</i></b>.</li>
 <li>Each account has an owner, representing the owner's wallet with a collection of <b><i>monetary units</i></b>.</li>
@@ -84,8 +84,8 @@
 
 </ol>
 </section>
-<section id="slide-org1d783ea" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org1d783ea">Generalized Payment Primitives</h3>
+<section id="slide-org85d0eb0" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org85d0eb0">Generalized Payment Primitives</h3>
 <ul>
 <li><code>shift</code> (ERC20.transfer, 1 to 1 instant transfer of value)</li>
 <li><code>flow</code> (1 to 1 constant flow of value, aka. "money streaming")</li>
@@ -128,14 +128,14 @@
 </tbody>
 </table>
 </section>
-<section id="slide-orgc7a8cce" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orgc7a8cce">Frictionless Value</h3>
+<section id="slide-orge4dde36" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orge4dde36">Frictionless Value</h3>
 <ul>
 <li><p>
 <b>Real time</b>: modeled as moving per second (per block in effect).
 </p>
 
-<div id="org4358bcd" class="figure">
+<div id="orgd36a57e" class="figure">
 <p><img src="frictionless-movement.png" alt="frictionless-movement.png" class="right inline" style="width: 250px" />
 </p>
 </div></li>
@@ -143,23 +143,23 @@
 
 </ul>
 </section>
-<section id="slide-org9a3cd42" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org9a3cd42">Programmability</h3>
+<section id="slide-orgf721084" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgf721084">Programmability</h3>
 <ul>
 <li><b>On-chain Mechanism</b>: using callbacks to perform conditional logic (e.g. a incoming flow changed).</li>
 <li><b>Off-chain Incentives</b>: any other conditional logic that is impossible to do on-chain (e.g. time condition).</li>
 
 </ul>
 </section>
-<section id="slide-org1d44aa6" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org1d44aa6">More Thoughts about Super Token</h3>
+<section id="slide-org2d51411" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org2d51411">More Thoughts about Super Token</h3>
 <ul>
 <li><p>
 As a helpful analogy, think of these <i>monetary units</i> as smarter "coins/cards/notes" in your
 wallets.
 </p>
 
-<div id="org3d6ef5a" class="figure">
+<div id="orgb8d4391" class="figure">
 <p><img src="wallet-with-bitcoins.png" alt="wallet-with-bitcoins.png" class="right inline" style="width: 250px" />
 </p>
 </div></li>
@@ -169,14 +169,14 @@ wallets.
 </section>
 </section>
 <section>
-<section id="slide-orgeedc900" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="orgeedc900">Let's Build a Simple Super Token Today</h2>
+<section id="slide-orgfe1c8d6" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgfe1c8d6">Let's Build a Simple Super Token Today</h2>
 <ul>
 <li><p>
 With all generalized payment primitives.
 </p>
 
-<div id="org7decdfa" class="figure">
+<div id="org1cff232" class="figure">
 <p><img src="super-token-go.png" alt="super-token-go.png" class="right inline" style="width: 300px" />
 </p>
 </div></li>
@@ -187,8 +187,8 @@ With all generalized payment primitives.
 </section>
 </section>
 <section>
-<section id="slide-org1a26abe" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="org1a26abe">Steps of Building a Simple Super Token</h2>
+<section id="slide-orgc180fc9" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgc180fc9">Steps of Building a Simple Super Token</h2>
 <ol>
 <li><b>Monetary Type</b></li>
 <li>The Smallest Monetary Unit Type: Basic Particle</li>
@@ -201,8 +201,8 @@ With all generalized payment primitives.
 </section>
 </section>
 <section>
-<section id="slide-orgd45644b" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="orgd45644b">Monetary Types</h2>
+<section id="slide-orgb3cc0d7" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgb3cc0d7">Monetary Types</h2>
 <ul>
 <li>Domain-specific numerical values,</li>
 <li>using custom types,</li>
@@ -210,8 +210,8 @@ With all generalized payment primitives.
 
 </ul>
 </section>
-<section id="slide-org12a2f03" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org12a2f03">Time</h3>
+<section id="slide-org8b4c4c8" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org8b4c4c8">Time</h3>
 <div class="org-src-container">
 
 <pre  class="src src-solidity"   ><code trim><span style="color: #73d216;">/// </span><span style="color: #73d216;">Time value represented by uint32 unix timestamp.</span>
@@ -229,8 +229,8 @@ With all generalized payment primitives.
 </code></pre>
 </div>
 </section>
-<section id="slide-org791b909" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org791b909">Value</h3>
+<section id="slide-orgea6af85" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgea6af85">Value</h3>
 <div class="org-src-container">
 
 <pre  class="src src-solidity"   ><code trim><span style="color: #73d216;">/// </span><span style="color: #73d216;">Monetary value represented with signed integer.</span>
@@ -248,8 +248,8 @@ With all generalized payment primitives.
 </code></pre>
 </div>
 </section>
-<section id="slide-org0356a2e" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org0356a2e">FlowRate</h3>
+<section id="slide-orga1d774d" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orga1d774d">FlowRate</h3>
 <div class="org-src-container">
 
 <pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">type</span> <span style="color: #fcaf3e;">FlowRate</span> <span style="color: #b4fa70;">is</span> <span style="color: #8cc4ff;">int128</span>;
@@ -266,8 +266,8 @@ With all generalized payment primitives.
 </code></pre>
 </div>
 </section>
-<section id="slide-org8325780" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org8325780">Unit</h3>
+<section id="slide-org2f826e6" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org2f826e6">Unit</h3>
 <div class="org-src-container">
 
 <pre  class="src src-solidity"   ><code trim><span style="color: #73d216;">/// </span><span style="color: #73d216;">Unit value represented with half the size of `Value`.</span>
@@ -285,8 +285,8 @@ With all generalized payment primitives.
 </code></pre>
 </div>
 </section>
-<section id="slide-orgf6463b2" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orgf6463b2">Using Additional Library for Mixed-Types Operators</h3>
+<section id="slide-org20e4e9a" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org20e4e9a">Using Additional Library for Mixed-Types Operators</h3>
 <div class="org-src-container">
 
 <pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">library</span> <span style="color: #fcaf3e;">AdditionalMonetaryTypeHelpers</span> {
@@ -308,8 +308,8 @@ With all generalized payment primitives.
 </section>
 </section>
 <section>
-<section id="slide-orgfd631e7" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="orgfd631e7">Steps of Building a Simple Super Token</h2>
+<section id="slide-orga1fbcd6" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orga1fbcd6">Steps of Building a Simple Super Token</h2>
 <ol>
 <li>Monetary Type</li>
 <li><b>The Smallest Monetary Unit Type: "Basic Particle"</b></li>
@@ -322,14 +322,14 @@ With all generalized payment primitives.
 </section>
 </section>
 <section>
-<section id="slide-org51ca435" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="org51ca435">The Smallest Monetary Unit: "Basic Particle"</h2>
+<section id="slide-org0cea588" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org0cea588">The Smallest Monetary Unit: "Basic Particle"</h2>
 <p>
 The building block for payment primitives.
 </p>
 </section>
-<section id="slide-orgc59ee6e" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orgc59ee6e">Data Definition</h3>
+<section id="slide-orgf1e41f3" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgf1e41f3">Data Definition</h3>
 <div class="org-src-container">
 
 <pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">struct</span> <span style="color: #fcaf3e;">BasicParticle</span> {
@@ -340,8 +340,8 @@ The building block for payment primitives.
 </code></pre>
 </div>
 </section>
-<section id="slide-org3ec0f15" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org3ec0f15"><code>clone</code>: make it purer (let's call it "strictly pure")</h3>
+<section id="slide-org9086c7e" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org9086c7e"><code>clone</code>: make it purer (let's call it "strictly pure")</h3>
 <p>
 <b>NB!</b> References types passed with the "memory" keyword can be modified by pure functions! We use clone semantics
  rigorously to support even purer solidity functions.
@@ -364,8 +364,8 @@ The building block for payment primitives.
 Note the boilerplate needed, there is no general way to do "memcpy" in Solidity (sizeof?, EVM opcode?).
 </p>
 </section>
-<section id="slide-org50df5dd" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org50df5dd"><code>rtb</code>: the real time balance function</h3>
+<section id="slide-org8dfce27" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org8dfce27"><code>rtb</code>: the real time balance function</h3>
 <div class="org-src-container">
 
 <pre  class="src src-solidity"   ><code trim><span style="color: #73d216;">/// </span><span style="color: #73d216;">Monetary unit rtb function for basic particle/universal index.</span>
@@ -377,8 +377,8 @@ Note the boilerplate needed, there is no general way to do "memcpy" in Solidity 
 </code></pre>
 </div>
 </section>
-<section id="slide-org83248c6" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org83248c6"><code>settle</code>: synchronize values to a specific time</h3>
+<section id="slide-orgd55a6f4" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgd55a6f4"><code>settle</code>: synchronize values to a specific time</h3>
 <p>
 <b>NB!</b> This is the most important operation, other operations must be applied to monetary units settled to the same time.
 </p>
@@ -397,8 +397,8 @@ Note the boilerplate needed, there is no general way to do "memcpy" in Solidity 
 </section>
 </section>
 <section>
-<section id="slide-org638fb46" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="org638fb46">Steps of Building a Simple Super Token</h2>
+<section id="slide-org48465dd" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org48465dd">Steps of Building a Simple Super Token</h2>
 <ol>
 <li>Monetary Type</li>
 <li>The Smallest Monetary Unit Type: Basic Particle</li>
@@ -411,8 +411,8 @@ Note the boilerplate needed, there is no general way to do "memcpy" in Solidity 
 </section>
 </section>
 <section>
-<section id="slide-org420819d" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="org420819d">Laws for Monetary Units</h2>
+<section id="slide-org638afd4" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org638afd4">Laws for Monetary Units</h2>
 <ul>
 <li>Mathematical laws that governs how these functions should work together.</li>
 <li>Tested through property testing,
@@ -424,14 +424,14 @@ Note the boilerplate needed, there is no general way to do "memcpy" in Solidity 
 
 </ul>
 </section>
-<section id="slide-org335b70a" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org335b70a">All Monetary Units Are Monoid</h3>
+<section id="slide-org4c13c97" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org4c13c97">All Monetary Units Are Monoid</h3>
 <p>
 Monoid: a data type that's equipped with a binary operator "\(\times\)" ("mappend") and satisfies these laws:
 </p>
 </section>
-<section id="slide-orgcbeb014" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="orgcbeb014">Monoidal Identity Law</h4>
+<section id="slide-org16e9f21" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org16e9f21">Monoidal Identity Law</h4>
 <p>
 \[ \emptyset \times x = x\ and\ x \times \emptyset = x \]
 </p>
@@ -446,8 +446,8 @@ Monoid: a data type that's equipped with a binary operator "\(\times\)" ("mappen
 </code></pre>
 </div>
 </section>
-<section id="slide-org05cacaa" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org05cacaa">Monoidal Associativity Law</h4>
+<section id="slide-orgee09d58" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgee09d58">Monoidal Associativity Law</h4>
 <p>
 \[ (a \times b) \times c = a \times (b \times c) \]
 </p>
@@ -463,13 +463,13 @@ Monoid: a data type that's equipped with a binary operator "\(\times\)" ("mappen
 </code></pre>
 </div>
 </section>
-<section id="slide-orga51fde7" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orga51fde7">Monetary Unit Has Its Own Laws</h3>
-<div class="outline-text-3" id="text-orga51fde7">
+<section id="slide-org9851691" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org9851691">Monetary Unit Has Its Own Laws</h3>
+<div class="outline-text-3" id="text-org9851691">
 </div>
 </section>
-<section id="slide-org1d6fa8e" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org1d6fa8e">Settle-Idempotence Law</h4>
+<section id="slide-orga68e059" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orga68e059">Settle-Idempotence Law</h4>
 <p>
 \[ a.settle(t1).settled\_at() = t1 \]
 \[ a.settle(t1).settle(t1) = a.settle(t1) \]
@@ -492,8 +492,8 @@ Monoid: a data type that's equipped with a binary operator "\(\times\)" ("mappen
 
 </ul>
 </section>
-<section id="slide-orgfef6f8e" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="orgfef6f8e">Constant RTB Law</h4>
+<section id="slide-org24054b3" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org24054b3">Constant RTB Law</h4>
 <p>
 \[ a.settle(t1).rtb(t3) = a.settle(t2).rtb(t3) = a.rtb(t3) \]
 \[ a.settle(t1).settle(t2).rtb(t3) = a.rtb(t3) \]
@@ -517,8 +517,8 @@ Monoid: a data type that's equipped with a binary operator "\(\times\)" ("mappen
 </section>
 </section>
 <section>
-<section id="slide-org7091875" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="org7091875">Steps of Building a Simple Super Token</h2>
+<section id="slide-org8e732ff" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org8e732ff">Steps of Building a Simple Super Token</h2>
 <ol>
 <li>Monetary Type</li>
 <li>The Smallest Monetary Unit Type: Basic Particle</li>
@@ -531,15 +531,15 @@ Monoid: a data type that's equipped with a binary operator "\(\times\)" ("mappen
 </section>
 </section>
 <section>
-<section id="slide-org7daa0c2" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="org7daa0c2">Monetary Units for a Pool of Money</h2>
+<section id="slide-orgc932b7b" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgc932b7b">Monetary Units for a Pool of Money</h2>
 <ul>
 <li>Each <i>pool</i> has <i>members</i>.</li>
 <li><p>
 Each member owns some amount of <i>units</i>.
 </p>
 
-<div id="orgb09a45d" class="figure">
+<div id="orgb8231ae" class="figure">
 <p><img src="distribution-pool.png" alt="distribution-pool.png" class="right inline" style="width: 200px" />
 </p>
 </div></li>
@@ -549,8 +549,8 @@ Each member owns some amount of <i>units</i>.
 
 </ul>
 </section>
-<section id="slide-org1ec0b70" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org1ec0b70">Data Definitions</h3>
+<section id="slide-org31da9e4" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org31da9e4">Data Definitions</h3>
 <div class="left">
 <div class="org-src-container">
 
@@ -582,8 +582,8 @@ Each member owns some amount of <i>units</i>.
 </div>
 </div>
 </section>
-<section id="slide-orgc87f731" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orgc87f731"><code>rtb</code> function</h3>
+<section id="slide-org68c2353" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org68c2353"><code>rtb</code> function</h3>
 <div class="org-src-container">
 
 <pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">rtb</span>(PDPoolMemberMU <span style="color: #b4fa70;">memory</span> a, Time t) <span style="color: #b4fa70;">internal</span> <span style="color: #b4fa70;">pure</span>
@@ -597,8 +597,8 @@ Each member owns some amount of <i>units</i>.
 </code></pre>
 </div>
 </section>
-<section id="slide-org038579a" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org038579a"><code>settle</code> function</h3>
+<section id="slide-orge9562d4" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orge9562d4"><code>settle</code> function</h3>
 <div class="org-src-container">
 
 <pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">settle</span>(PDPoolIndex <span style="color: #b4fa70;">memory</span> a, Time t) <span style="color: #b4fa70;">internal</span> <span style="color: #b4fa70;">pure</span>
@@ -621,8 +621,8 @@ Each member owns some amount of <i>units</i>.
 </section>
 </section>
 <section>
-<section id="slide-org0e1a7df" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="org0e1a7df">Steps of Building a Simple Super Token</h2>
+<section id="slide-org87e5d98" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org87e5d98">Steps of Building a Simple Super Token</h2>
 <ol>
 <li>Monetary Type</li>
 <li>The Smallest Monetary Unit Type: Basic Particle</li>
@@ -635,8 +635,8 @@ Each member owns some amount of <i>units</i>.
 </section>
 </section>
 <section>
-<section id="slide-org16c1b8e" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="org16c1b8e">The 2-primitives</h2>
+<section id="slide-org8cc9dc9" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org8cc9dc9">The 2-primitives</h2>
 <p>
 We define <i>2-primitives</i> as payment primitives that involve two monetary units, typically indexed as "from" and "to"
 respectively:
@@ -649,8 +649,8 @@ respectively:
 
 </ul>
 </section>
-<section id="slide-orgfb7308a" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orgfb7308a">Mapping from 2-primitives to Payment Primitives</h3>
+<section id="slide-orga17342f" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orga17342f">Mapping from 2-primitives to Payment Primitives</h3>
 <ul>
 <li><code>BasicParticle</code> can be also known as <code>universal index (uIdx)</code>, meaning every account is expected to have one and
 usually only one.</li>
@@ -666,8 +666,8 @@ usually only one.</li>
 
 </ul>
 </section>
-<section id="slide-org454544a" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org454544a"><code>flow2</code> primitive</h3>
+<section id="slide-org0eb6625" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org0eb6625"><code>flow2</code> primitive</h3>
 <div class="left">
 <div class="org-src-container">
 
@@ -725,8 +725,8 @@ usually only one.</li>
 
 </ul>
 </section>
-<section id="slide-orgf1ecc1a" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orgf1ecc1a"><code>shift_flow2b</code> 2-primitive</h3>
+<section id="slide-orgcdb6e1b" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgcdb6e1b"><code>shift_flow2b</code> 2-primitive</h3>
 <div class="left">
 <div class="org-src-container">
 
@@ -785,8 +785,8 @@ usually only one.</li>
 
 </ul>
 </section>
-<section id="slide-orga4ba4fa" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orga4ba4fa">Laws for <code>flow</code> Primitive</h3>
+<section id="slide-org0831f22" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org0831f22">Laws for <code>flow</code> Primitive</h3>
 <div class="org-src-container">
 
 <pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">run_uu_test</span>(<span style="color: #8cc4ff;">uint16</span> m1, <span style="color: #8cc4ff;">int64</span> x1, <span style="color: #8cc4ff;">uint16</span> m2, <span style="color: #8cc4ff;">int64</span> x2, <span style="color: #8cc4ff;">uint16</span> m3,
@@ -812,8 +812,8 @@ usually only one.</li>
 </section>
 </section>
 <section>
-<section id="slide-orgdbc3065" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="orgdbc3065">Steps of Building a Simple Super Token</h2>
+<section id="slide-orgab56fea" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgab56fea">Steps of Building a Simple Super Token</h2>
 <ol>
 <li>Monetary Type</li>
 <li>The Smallest Monetary Unit Type: Basic Particle</li>
@@ -826,8 +826,8 @@ usually only one.</li>
 </section>
 </section>
 <section>
-<section id="slide-org65ccc08" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="org65ccc08">Make It Actually Do Something</h2>
+<section id="slide-orgd272226" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgd272226">Make It Actually Do Something</h2>
 <ul>
 <li>So far so good, now we have a strictly pure solidity library (<code>SemanticMoney.sol</code>) for building super tokens with
 generalized payment primitives.</li>
@@ -835,7 +835,7 @@ generalized payment primitives.</li>
 One problem: they can't do anything useful!
 </p>
 
-<div id="org68ea80e" class="figure">
+<div id="org88a546e" class="figure">
 <p><img src="strictly-pure.png" alt="strictly-pure.png" class="right inline" style="width: 400px" />
 </p>
 </div></li>
@@ -843,14 +843,14 @@ One problem: they can't do anything useful!
 
 </ul>
 </section>
-<section id="slide-org64134aa" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org64134aa">The M-Word</h3>
+<section id="slide-org3843457" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org3843457">The M-Word</h3>
 <ul>
 <li><p>
 No one has managed to explain what is a monad.
 </p>
 
-<div id="orgbcbdee5" class="figure">
+<div id="org17401f8" class="figure">
 <p><img src="what-is-monad.png" alt="what-is-monad.png" class="right inline" style="width: 300px" />
 </p>
 </div></li>
@@ -864,8 +864,8 @@ But let us focus on what we need at hand:
 
 </ul>
 </section>
-<section id="slide-orgdf36e72" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orgdf36e72">Monad for Building Super Tokens</h3>
+<section id="slide-org56f0150" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org56f0150">Monad for Building Super Tokens</h3>
 <ul>
 <li>Some reusable codes assemble <code>SemanticMoney.sol</code> functions and user extended code in a correct linear sequence.</li>
 <li>That, basically is what monad is about: <b>a linear code sequence of effects woven with pure functions</b>.</li>
@@ -875,8 +875,8 @@ ergonomics for achieving computational effects.</li>
 
 </ul>
 </section>
-<section id="slide-orgdbdf7b8" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orgdbdf7b8">TokenMonad with Abstract Contract &amp; Virtual Functions</h3>
+<section id="slide-org7a71823" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org7a71823">TokenMonad with Abstract Contract &amp; Virtual Functions</h3>
 <ul>
 <li><code>TokenMonad</code> is an abstract contract with virtual functions.</li>
 <li>Implement code sequence as <code>_doXYZ</code> function, and calling virtual functions for user injected logic.</li>
@@ -884,8 +884,8 @@ ergonomics for achieving computational effects.</li>
 
 </ul>
 </section>
-<section id="slide-orgc9fc272" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="orgc9fc272">TokenMonad Snippets</h4>
+<section id="slide-org326d2c8" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org326d2c8">TokenMonad Snippets</h4>
 <div class="org-src-container">
 
 <pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">abstract</span> <span style="color: #b4fa70;">contract</span> <span style="color: #fcaf3e;">TokenMonad</span> {
@@ -911,8 +911,8 @@ ergonomics for achieving computational effects.</li>
 </code></pre>
 </div>
 </section>
-<section id="slide-orge344054" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="orge344054">Implement token.flow Using TokenMonad</h4>
+<section id="slide-org9bb1f16" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org9bb1f16">Implement token.flow Using TokenMonad</h4>
 <div class="org-src-container">
 
 <pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">flow</span>(<span style="color: #8cc4ff;">address</span> from, <span style="color: #8cc4ff;">address</span> to, FlowId flowId, FlowRate flowRate) <span style="color: #b4fa70;">public</span>
@@ -938,8 +938,8 @@ ergonomics for achieving computational effects.</li>
 </code></pre>
 </div>
 </section>
-<section id="slide-orge59e0bf" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orge59e0bf">TokenEff with Function Pointers &amp; Pipeline Ergonomics</h3>
+<section id="slide-org21d9724" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org21d9724">TokenEff with Function Pointers &amp; Pipeline Ergonomics</h3>
 <ul>
 <li>Now for something more radical&#x2026;</li>
 <li>Emulating ergonomics of effectful programming
@@ -964,8 +964,8 @@ ergonomics for achieving computational effects.</li>
 </code></pre>
 </div>
 </section>
-<section id="slide-org245fc1a" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org245fc1a">TokenEff Snippets</h4>
+<section id="slide-orgb40e4fa" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgb40e4fa">TokenEff Snippets</h4>
 <div class="org-src-container">
 
 <pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">library</span> <span style="color: #fcaf3e;">TokenEff</span> {
@@ -990,8 +990,8 @@ ergonomics for achieving computational effects.</li>
 </code></pre>
 </div>
 </section>
-<section id="slide-org4ee0a1a" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org4ee0a1a">Reimplement token.flow Using TokenEff</h4>
+<section id="slide-orgb684f6e" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgb684f6e">Reimplement token.flow Using TokenEff</h4>
 <div class="org-src-container">
 
 <pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">flow</span>(<span style="color: #8cc4ff;">address</span> from, <span style="color: #8cc4ff;">address</span> to, FlowId flowId, FlowRate flowRate) <span style="color: #b4fa70;">public</span>
@@ -1018,8 +1018,8 @@ ergonomics for achieving computational effects.</li>
 </section>
 </section>
 <section>
-<section id="slide-org8d7b37d" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="org8d7b37d">What Have We Achieved?</h2>
+<section id="slide-orgd5986ca" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgd5986ca">What Have We Achieved?</h2>
 <ul>
 <li>A solidity library for building Super Token.
 <ul>
@@ -1037,11 +1037,11 @@ ergonomics for achieving computational effects.</li>
 
 </ul>
 </section>
-<section id="slide-orga4260ce" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orga4260ce">"It is all cute and exotic, but why it matters?"</h3>
+<section id="slide-org3cd79f3" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org3cd79f3">"It is all cute and exotic, but why it matters?"</h3>
 </section>
-<section id="slide-org8792ea0" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org8792ea0">Formal Verification Using Certora</h3>
+<section id="slide-org5cbb7de" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org5cbb7de">Formal Verification Using Certora</h3>
 <ul>
 <li>Properties can also be tested through formal verification tools.</li>
 <li>Solidity has built-in SMTChecker for limited range of verifications.</li>
@@ -1059,8 +1059,8 @@ Verification Language".</li>
 </code></pre>
 </div>
 </section>
-<section id="slide-org60b92fd" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org60b92fd">What Is Functional Programming</h3>
+<section id="slide-org3d0971d" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org3d0971d">What Is Functional Programming</h3>
 <ul>
 <li>Implement as much code as possible in data definition, equations and logic formulas (properties).
 -For these codes, strictly pure functions are your friends because of <i>referential transparency</i>!</li>
@@ -1078,8 +1078,8 @@ Verification Language".</li>
 
 </ul>
 </section>
-<section id="slide-org61bfd0a" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org61bfd0a">Why Functional Programming</h3>
+<section id="slide-orgbc41e6a" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgbc41e6a">Why Functional Programming</h3>
 <ul>
 <li>The gateway drug: "Hughes, J., 1989. Why functional programming matters."</li>
 <li>"As software becomes more and more complex, it is more and more important to structure it well. Well-structured
@@ -1092,8 +1092,8 @@ programming costs"</li>
 </section>
 </section>
 <section>
-<section id="slide-orgd598cb0" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="orgd598cb0">Let's Make Solidity Code Better Using Functional Programming Now!</h2>
+<section id="slide-org621af47" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org621af47">Let's Make Solidity Code Better Using Functional Programming Now!</h2>
 <p>
 Thank you for listening!
 </p>
