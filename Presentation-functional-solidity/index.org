@@ -1,5 +1,5 @@
 #+Title: Pure Functional Solidity for Fun and Profit
-#+Subtitle: EthereumZüri.ch 2023 (v1)
+#+Subtitle: EthereumZüri.ch 2023 (v1.1)
 #+Author: Miao, ZhiCheng (@hellwolf) / Superfluid
 #+Email: miao@superfluid.finance
 #+STARTUP: overview
@@ -12,8 +12,9 @@
 #+REVEAL_DEFAULT_SLIDE_BACKGROUND: ../images/sf-slide-dark2022-bg1.png
 
 #+begin_notes :revisions
-|       Date | Notes                     |
-| 2023-04-06 | Draft for [[https://ethereumzuri.ch/][EthereumZüri.ch]] |
+|       Date | Notes                             |
+| 2023-04-06 | Draft started for [[https://ethereumzuri.ch/][EthereumZüri.ch]] |
+| 2023-04-11 | V1.1 for EthereumZürich           |
 #+end_notes
 
 * The Goals of The Talk
@@ -651,8 +652,8 @@ function flow(address from, address to, FlowId flowId, FlowRate flowRate) public
   - TokenEff using library and emulating a pipeline ergonomics in Solidity.
 * "It is all cute and exotic, but why it matters?"
 ** Formal Verification Made Easier
-- Solidity has built-in SMTChecker for limited range of verifications.
 - Properties can also be tested through formal verification tools.
+- Solidity has built-in SMTChecker for limited range of verifications.
 - Modularization and /relentless breakdown/ of code makes these tool work better.
 - Certora is a packaged solution using a more expressive static analysis and constraint solving language called "Certora
   Verification Language".
@@ -695,8 +696,8 @@ invariant zero_net_flow_rate() totalFlowRate() == 0
                    operatorConnectMember(uint32,address,bool).selector }
 #+end_src
 ** What Is Functional Programming
-- Implement as much code as possible in data definition, equations and logic formulas (properties).
-  -For these codes, strictly pure functions are your friends because of /referential transparency/!
+- Implement as much code as possible in data definition, equations and logical formulas (properties).
+  - For these codes, strictly pure functions are your friends because of /referential transparency/!
 - To make code actually useful, implement computational strategies:
   - typically as sequential programs (aka. Monads!),
   - also concurrent and graph computing:
