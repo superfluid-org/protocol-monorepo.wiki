@@ -68,7 +68,7 @@ The exported page can be found from [[https://raw.githack.com/wiki/superfluid-fi
   [[Presentation-functional-solidity/super-token-go.png]]
 - For fun!
 - Disclaimer: many things missing, not for production!
-* Steps of Building a Simple Super Token
+** Steps of Building a Simple Super Token
   1) *Monetary Type*
   2) The Smallest Monetary Unit Type: Basic Particle
   3) Laws for Monetary Units
@@ -154,7 +154,7 @@ using AdditionalMonetaryTypeHelpers for Value global;
 using AdditionalMonetaryTypeHelpers for Unit global;
 using AdditionalMonetaryTypeHelpers for FlowRate global;
 #+end_src
-* Steps of Building a Simple Super Token
+** Steps of Building a Simple Super Token
   1) Monetary Type
   2) *The Smallest Monetary Unit Type: Basic Particle*
   3) Laws for Monetary Units
@@ -209,7 +209,7 @@ function settle(BasicParticle memory a, Time t) internal pure
     b._settled_at = t;
 }
 #+end_src
-* Steps of Building a Simple Super Token
+** Steps of Building a Simple Super Token
   1) Monetary Type
   2) The Smallest Monetary Unit Type: Basic Particle
   3) *Laws for Monetary Units*
@@ -277,7 +277,7 @@ function test_u_constant_rtb(BasicParticle memory p,
     assertEq(p.settle(t1).settle(t2).rtb(t3), p.rtb(t3), "e3");
 }
 #+end_src
-* Steps of Building a Simple Super Token
+** Steps of Building a Simple Super Token
   1) Monetary Type
   2) The Smallest Monetary Unit Type: Basic Particle
   3) Laws for Monetary Units
@@ -352,7 +352,7 @@ function settle(PDPoolMemberMU memory a, Time t) internal pure
 ** The Laws Again
 - PDPoolMemberMU is a type of PDPoolMemberMU.
 - The same monoid Laws & monetary unit laws should be satisfied.
-* Steps of Building a Simple Super Token
+** Steps of Building a Simple Super Token
   1) Monetary Type
   2) The Smallest Monetary Unit Type: Basic Particle
   3) Laws for Monetary Units
@@ -500,7 +500,7 @@ Combine this property and monoid laws, one should be able to reason the law of c
   - ~flow = flow2(:uIdx, :uIdx)~
   - ~distribute = shift2(:uIdx, :pdpIdx)~
   - ~distributeFlow = flow2(:uIdx, :pdpIdx)~
-* Steps of Building a Simple Super Token
+** Steps of Building a Simple Super Token
   1) Monetary Type
   2) The Smallest Monetary Unit Type: Basic Particle
   3) Laws for Monetary Units
@@ -716,23 +716,24 @@ invariant zero_net_flow_rate() totalFlowRate() == 0
                && f.selector !=
                    operatorConnectMember(uint32,address,bool).selector }
 #+end_src
-* Let's Make Solidity Code Better Using Functional Programming Now!
+* Thank you for listening!
+/*Let's Make Solidity Code Better Using Functional Programming Now!!*/
 
-Thank you for listening!
-
+#+REVEAL_HTML: <div class="right"><small>
 Transcript available from ~github-wiki:superfluid-finance/protocol-monorepo~.
+[[Presentation-functional-solidity/download-from-github-wiki.png]]
+#+REVEAL_HTML: </small></div>
 
-* COMMENT 20 minutes time table
-- 0:00 GOAL
-- 0:30 RE-IMAGINE
-- 2:00 LET'S BUILD
-- 2:00 MONETARY TYPES
-- 3:30 BASIC PARTICLE
-- 5:00 LAWS
-- 7:00 POOL
-- 9:00 2-PRIMITIVES
-- 13:00 MONAD
-- 15:00 REVIEW
-- 15:30 WHY FP
-- 17:00 F/V & CERTORA
-- 20:00
+* COMMENT 20-minutes Timetable
+- 00:00 GOAL
+- 00:30 RE-IMAGINE
+- 02:00 LET'S BUILD
+- 04:00 MONETARY TYPES
+- 06:00 BASIC PARTICLE
+- 08:00 LAWS
+- 10:00 POOL
+- 12:00 2-PRIMITIVES
+- 14:00 MONAD
+- 16:00 REVIEW & WHY FP
+- 18:00 F/V & CERTORA
+- 20:00 THANK YOU

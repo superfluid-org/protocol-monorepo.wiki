@@ -1,5 +1,5 @@
 #+Title: Pure Functional Solidity for Fun and Profit
-#+Subtitle: EthereumZüri.ch 2023 (v1.1)
+#+Subtitle: EthereumZüri.ch 2023 (v1.2)
 #+Author: Miao, ZhiCheng (@hellwolf) / Superfluid
 #+Email: miao@superfluid.finance
 #+STARTUP: overview
@@ -10,11 +10,13 @@
 #+REVEAL_EXTRA_CSS: ../css/sf-slide-dark2022.css
 #+REVEAL_TITLE_SLIDE_BACKGROUND: ../images/sf-slide-dark2022-bg1.png
 #+REVEAL_DEFAULT_SLIDE_BACKGROUND: ../images/sf-slide-dark2022-bg1.png
+#+EXCLUDE_TAGS: noexport
 
 #+begin_notes :revisions
 |       Date | Notes                             |
 | 2023-04-06 | Draft started for [[https://ethereumzuri.ch/][EthereumZüri.ch]] |
-| 2023-04-11 | V1.1 for EthereumZürich           |
+| 2023-04-11 | v1.1 for EthereumZürich           |
+| 2023-04-13 | v1.2 for EthereumZürich           |
 #+end_notes
 
 * The Goals of The Talk
@@ -59,14 +61,14 @@
   [[file:super-token-go.png]]
 - For fun!
 - Disclaimer: many things missing, not for production!
-* Steps of Building a Simple Super Token
+** Steps of Building a Simple Super Token
   1) *Monetary Type*
   2) The Smallest Monetary Unit Type: Basic Particle
   3) Laws for Monetary Units
   4) Monetary Unit Type for a Pool of Money
   5) The 2-primitives
   6) Make It Actually Do Something
-* Monetary Types
+* Step 1) Monetary Types
 - Using custom types to wrap numerical values,
 - and operator overloading (since 0.8.19).
 ** Time
@@ -145,14 +147,14 @@ using AdditionalMonetaryTypeHelpers for Value global;
 using AdditionalMonetaryTypeHelpers for Unit global;
 using AdditionalMonetaryTypeHelpers for FlowRate global;
 #+end_src
-* Steps of Building a Simple Super Token
+** Steps of Building a Simple Super Token
   1) Monetary Type
   2) *The Smallest Monetary Unit Type: Basic Particle*
   3) Laws for Monetary Units
   4) Monetary Unit Type for a Pool of Money
   5) The 2-primitives
   6) Make It Actually Do Something
-* The Smallest Monetary Unit: Basic Particle
+* Step 2) The Smallest Monetary Unit: Basic Particle
 The building block for payment primitives.
 ** Data Definition
 #+begin_src solidity
@@ -162,9 +164,10 @@ struct BasicParticle {
     FlowRate _flow_rate;
 }
 #+end_src
-** /clone/: make it purer (let's call it "strictly pure")
-*NB!* References types passed with the "memory" keyword can be modified by pure functions! We use clone semantics
- rigorously to support even purer solidity functions.
+** ~clone~: make it purer
+- "Strictly Pure":
+  - *NB!* References types passed with the "memory" keyword can be modified by pure functions!
+  - We use clone semantics rigorously to support even purer solidity functions.
 
 #+begin_src solidity
 /// Pure data clone function.
@@ -177,8 +180,8 @@ function clone(BasicParticle memory a) internal pure
 }
 #+end_src
 
-Note the boilerplate needed, there is no general way to do "memcpy" in Solidity (sizeof?, EVM opcode?).
-** /rtb/: the real time balance function
+Note the boilerplate needed. There is no general way to do "memcpy" in Solidity (lack of sizeof and a EVM opcode?).
+** ~rtb~: the real time balance function
 #+begin_src solidity
 /// Monetary unit rtb function for basic particle/universal index.
 function rtb(BasicParticle memory a, Time t) internal pure
@@ -187,7 +190,7 @@ function rtb(BasicParticle memory a, Time t) internal pure
     return a._flow_rate.mul(t - a._settled_at) + a._settled_value;
 }
 #+end_src
-** /settle/: synchronize values to a specific time
+** ~settle~: synchronize values to a specific time
 *NB!* This is the most important operation, other operations must be applied to monetary units settled to the same time.
 #+begin_src solidity
 /// Monetary unit settle function for basic particle/universal index.
@@ -199,14 +202,14 @@ function settle(BasicParticle memory a, Time t) internal pure
     b._settled_at = t;
 }
 #+end_src
-* Steps of Building a Simple Super Token
+** Steps of Building a Simple Super Token
   1) Monetary Type
   2) The Smallest Monetary Unit Type: Basic Particle
   3) *Laws for Monetary Units*
   4) Monetary Unit Type for a Pool of Money
   5) The 2-primitives
   6) Make It Actually Do Something
-* Laws for Monetary Units
+* Step 3) Laws for Monetary Units
 - Mathematical laws that governs how these functions should work together.
 - Tested through property testing,
   - through /foundry/ fuzzing testing framework,
@@ -249,7 +252,7 @@ function test_u_settle_idempotence(BasicParticle memory p, uint16 m) external
 }
 #+end_src
 
-- Fun fact: ChatGPT4 understood the test function name and can generate almost correct test code.
+Fun fact: ChatGPT4 understood the test function name and can generate almost correct test code.
 *** Constant RTB Law
 $$ a.settle(t1).rtb(t3) = a.settle(t2).rtb(t3) = a.rtb(t3) $$
 $$ a.settle(t1).settle(t2).rtb(t3) = a.rtb(t3) $$
@@ -267,14 +270,14 @@ function test_u_constant_rtb(BasicParticle memory p,
     assertEq(p.settle(t1).settle(t2).rtb(t3), p.rtb(t3), "e3");
 }
 #+end_src
-* Steps of Building a Simple Super Token
+** Steps of Building a Simple Super Token
   1) Monetary Type
   2) The Smallest Monetary Unit Type: Basic Particle
   3) Laws for Monetary Units
   4) *Monetary Unit Type for a Pool of Money*
   5) The 2-primitives
   6) Make It Actually Do Something
-* Monetary Units for a Pool of Money
+* Step 4) Monetary Units for a Pool of Money
 - What can be a good data structure for 1 to N payment primitives?
 - Each /pool/ has /members/.
 - Each member owns some amount of /units/.
@@ -310,7 +313,7 @@ struct PDPoolMemberMU {
 }
 #+end_src
 #+REVEAL_HTML: </div>
-** /rtb/ function
+** ~rtb~ function
 #+begin_src solidity
 function rtb(PDPoolMemberMU memory a, Time t) internal pure
     returns (Value v)
@@ -321,7 +324,7 @@ function rtb(PDPoolMemberMU memory a, Time t) internal pure
         ).mul(a.m.owned_units);
 }
 #+end_src
-** /settle/ function
+** ~settle~ function
 #+begin_src solidity
 function settle(PDPoolIndex memory a, Time t) internal pure
     returns (PDPoolIndex memory m)
@@ -339,30 +342,23 @@ function settle(PDPoolMemberMU memory a, Time t) internal pure
     b.m.synced_particle = b.i.wrapped_particle;
 }
 #+end_src
-* Steps of Building a Simple Super Token
+** The Laws Again
+- PDPoolMemberMU is a type of PDPoolMemberMU.
+- The same monoid Laws & monetary unit laws should be satisfied.
+** Steps of Building a Simple Super Token
   1) Monetary Type
   2) The Smallest Monetary Unit Type: Basic Particle
   3) Laws for Monetary Units
   4) Monetary Unit Type for a Pool of Money
   5) *The 2-primitives*
   6) Make It Actually Do Something
-* The 2-primitives
+* Step 5) The 2-primitives
 We define /2-primitives/ as payment primitives that involve two monetary units, typically indexed as "from" and "to"
 respectively:
-- ~shift2b~: shift value between from and to.
+- ~shift2~: shift value between from and to.
 - ~flow2~: set absolute flow rate between from and to.
-- ~shift_flow2b~: shift flow rate between from and to.
-- Nuance: ~*b~ means building shift operation based on the "b" side information (indexed by "to").
-** Mapping from 2-primitives to Payment Primitives
-- ~BasicParticle~ can be also known as ~universal index (uIdx)~, meaning every account is expected to have one and
-  usually only one.
-- In contrast, ~PDPoolIndex (pdpIdx)~ is an index for pools.
-- Then we have:
-  - ~transfer = shift2(:uIdx, :uIdx)~
-  - ~flow = flow2(:uIdx, :uIdx)~
-  - ~distribute = shift2(:uIdx, :pdpIdx)~
-  - ~distributeFlow = flow2(:uIdx, :pdpIdx)~
-** /flow2/ primitive
+  - ~shift_flow2~: a variant to shift flow rate between from and to.
+** ~flow2~ primitive
 #+REVEAL_HTML: <div class="left">
 #+begin_src solidity
 function flow2(BasicParticle memory a,
@@ -374,14 +370,6 @@ function flow2(BasicParticle memory a,
 {
     m = a.settle(t).flow1(r.inv());
     n = b.settle(t).flow1(r);
-}
-
-function flow1(BasicParticle memory a,
-               FlowRate r) internal pure
-    returns (BasicParticle memory b)
-{
-    b = a.clone();
-    b._flow_rate = r;
 }
 #+end_src
 #+REVEAL_HTML: </div>
@@ -398,21 +386,11 @@ function flow2(BasicParticle memory a,
     (n, r1) = b.settle(t).flow1(r);
     m = a.settle(t).flow1(r1.inv());
 }
-
-function flow1(PDPoolIndex memory a,
-               FlowRate r) internal pure
-    returns (PDPoolIndex memory m, FlowRate r1)
-{
-    m = a.clone();
-    if (Unit.unwrap(a.total_units) != 0) {
-        // ... omitted for brievity
-    }
-}
 #+end_src
 #+REVEAL_HTML: </div>
 
-- NB! Both implementations of ~flow2~ are almost identical!
-** /shift_flow2b/ 2-primitive
+NB! Both implementations of ~flow2~ are almost identical!
+** ~shift_flow2b~ 2-primitive
 #+REVEAL_HTML: <div class="left">
 #+begin_src solidity
 function shift_flow2b
@@ -463,8 +441,8 @@ function shift_flow2b
 
 - NB! They are almost identical too!
 - We need generic programming in solidity!
-** Laws for /flow-2/ Primitive
-*** Law of Conservation of Value
+** Laws for ~flow-2~ Primitive
+*** Law of Conservation of Value (LCV)
 Any combination of payment primitives should yield a constant sum of balances of all involved accounts at any time.
 *** Property for Two Accounts + Two Ops
 The following property proves that the LCV is true for two accounts and any combination of two consecutive payment
@@ -506,14 +484,23 @@ function test_uu_sf(uint16 m1, int64 x1, uint16 m2, int64 r2, uint16 m3) externa
 #+end_src
 
 Combine this property and monoid laws, one should be able to reason the law of conservation of value is satisfied.
-* Steps of Building a Simple Super Token
+** Mapping from 2-primitives to Payment Primitives
+- ~BasicParticle~ can be also known as ~universal index (uIdx)~, meaning every account is expected to have one and
+  usually only one.
+- In contrast, ~PDPoolIndex (pdpIdx)~ is an index for pools.
+- Then we have can compose two 2-premitives and different index types to get all four payment primitives:
+  - ~transfer = shift2(:uIdx, :uIdx)~
+  - ~flow = flow2(:uIdx, :uIdx)~
+  - ~distribute = shift2(:uIdx, :pdpIdx)~
+  - ~distributeFlow = flow2(:uIdx, :pdpIdx)~
+** Steps of Building a Simple Super Token
   1) Monetary Type
   2) The Smallest Monetary Unit Type: Basic Particle
   3) Laws for Monetary Units
   4) Monetary Unit Type for a Pool of Money
   5) The 2-primitives
   6) *Make It Actually Do Something*
-* Make It Actually Do Something
+* Step 6) Make It Actually Do Something
 - So far so good, now we have a strictly pure solidity library (~SemanticMoney.sol~) for building super tokens with
   generalized payment primitives.
 - One problem: they can't do anything useful!
@@ -529,21 +516,20 @@ Combine this property and monoid laws, one should be able to reason the law of c
   *A reusable code that uses ~SemanticMoney.sol~ for building super tokens*
 ** Monad for Building Super Tokens
 - Some reusable codes assemble ~SemanticMoney.sol~ functions and user extended code in a correct linear sequence.
-- That, basically is what monad is about: *a linear code sequence of effects woven with pure functions*.
-- Or in another word: most of programming languages. They are all a sort of giant monad with different syntax and
-  ergonomics for achieving computational effects.
-- Solidity is a normal programming language, and there are two ways of doing it.
+  - That, basically is what monad is about: *a linear code sequence of effects woven with pure functions*.
+- *Most of programming languages is giant monad* with different syntaxes and ergonomics for achieving computational
+  effects.
+  - Solidity is a normal programming language, and there are two ways of expressing the reusable linear code sequence.
 ** TokenMonad with Abstract Contract & Virtual Functions
-- ~TokenMonad~ is an abstract contract with virtual functions.
-- Implement code sequence as ~_doXYZ~ function, and calling virtual functions for user injected logic.
-- Use ~bytes memory eff~ for user defined data passing through calls linearly.
+- ~TokenMonad~: an abstract contract with virtual functions.
+- ~_doXYZ~ functions: linear sequence of effects calling virtual functions for user injected logic.
+- ~bytes memory eff~: for user defined data passing through calls linearly.
 *** TokenMonad Snippets
 #+begin_src solidity
-abstract contract TokenMonad {
-    function _getUIndex(bytes memory eff, address owner)
-        internal view virtual returns (BasicParticle memory);
+abstract contract TokenMonad { /* ... */
     function _setUIndex(bytes memory eff, address owner, BasicParticle memory p)
         internal virtual returns (bytes memory);
+
     function _doFlow(bytes memory eff, address from, address to,
                      bytes32 flowHash, FlowRate flowRate, Time t)
         internal returns (bytes memory)
@@ -557,36 +543,35 @@ abstract contract TokenMonad {
         eff = _setFlowInfo(eff, flowHash, from, to, flowRate);
         return eff;
     }
-    // ...
-}
+/* ... */ }
 #+end_src
 *** Implement token.flow Using TokenMonad
 #+begin_src solidity
 function flow(address from, address to, FlowId flowId, FlowRate flowRate) public
     returns (bool success)
 {
-    /// check inputs
+    // check inputs
     require(!_isPool(to), "Use distributeFlow to pool");
     require(FlowRate.unwrap(flowRate) >= 0, "Flow rate must not be negative");
     require(from != to, "Shall not send flow to oneself");
 
-    // TODO: plug permission controls
+    // simple permission control
     require(msg.sender == from, "No flow permission");
 
-    /// prepare local variables (let bindings)
+    // prepare local variables (let bindings)
     Time t = Time.wrap(uint32(block.timestamp));
     bytes32 flowHash = getFlowHash(from, to, flowId);
 
     // Make updates
-    bytes memory eff = _tokenEff("flow", new bytes(0));
+    bytes memory eff = _tokenEff(/* your own extra contexts put here */);
     _doFlow(eff, from, to, flowHash, flowRate, t);
     return true;
 }
 #+end_src
 ** TokenEff with Function Pointers & Pipeline Ergonomics
 - Now for something more radical...
-- Emulating ergonomics of effectful programming
- - ^--hot stuff in functional programming, generalizing try/catch:
+- Emulating ergonomics of /effectful programming/.
+ - *hot stuff* in functional programming; generalized ~try/catch~:
 #+begin_src typescript
 log {
   …
@@ -599,27 +584,40 @@ log {
    remainderOfProgram
 }
 #+end_src
-*** TokenEff Snippets
+*** TokenEff Snippet (1) Eff Data & Function Pointers
 #+begin_src solidity
-library TokenEff {
-    function setUIndex(TokenEff memory eff, address owner, BasicParticle memory p)
-        internal returns (TokenEff memory) {
-        return eff.setUIndex(eff, owner, p);
-    }
-}
-library TokenEffLib {
-    function setUIndex(TokenEff memory eff, address owner, BasicParticle memory p)
-        internal returns (TokenEff memory) {
-        return eff.setUIndex(eff, owner, p);
-    }
+struct TokenEff {/* ... */
+    function (TokenEff memory, address /*owner*/, BasicParticle memory)
+        internal returns (TokenEff memory) setUIndex;
+/* ... */}
 
-    function flow(TokenEff memory eff, address from, address to,
-                  bytes32 flowHash, FlowRate flowRate, Time t)
-        internal returns (TokenEff memory) {
-        // ...
+library TokenEffLib {
+    // wrapping function pointer (handler)
+    function setUIndex (TokenEff memory eff, address owner,
+                        BasicParticle memory p)
+        internal returns (TokenEff memory)
+    {
+        return eff.setUIndex(eff, owner, p);
     }
 }
 using TokenEffLib for TokenEff global;
+#+end_src
+*** TokenEff Snippet (2) ~TokenEffLib.flow~
+#+begin_src solidity
+library TokenEffLib {
+    function flow(TokenEff memory eff, address from, address to,
+                  bytes32 flowHash, FlowRate flowRate, Time t)
+        internal returns (TokenEff memory)
+    {
+        FlowRate flowRateDelta = flowRate - eff.getFlowRate(flowHash);
+        BasicParticle memory a = eff.getUIndex(from);
+        BasicParticle memory b = eff.getUIndex(to);
+        (a, b) = a.shift_flow2a(b, flowRateDelta, t);
+        return eff.setUIndex(from, a)
+            .setUIndex(to, b)
+            .setFlowInfo(eff, flowHash, from, to, flowRate);
+    }
+}
 #+end_src
 *** Reimplement token.flow Using TokenEff
 #+begin_src solidity
@@ -634,8 +632,8 @@ function flow(address from, address to, FlowId flowId, FlowRate flowRate) public
 
     Value bufferAmount = _calculateRequiredBuffer(flowRate);
 
-    // Make updates
-    _eff()
+    // Make updates (
+    _tokenEff(/* extra context for setting up handlers*/)
         .shift(from, address(this), bufferAmount)
         .flow(from, to, flowHash, flowRate, t);
     return true;
@@ -651,13 +649,29 @@ function flow(address from, address to, FlowId flowId, FlowRate flowRate) public
   - TokenMonad using abstract contracts and virtual functions for extensions.
   - TokenEff using library and emulating a pipeline ergonomics in Solidity.
 * "It is all cute and exotic, but why it matters?"
-** Formal Verification Made Easier
+** What Is Functional Programming
+- Implement as much code as possible in data definition, equations and logical formulas (properties).
+  - For these codes, strictly pure functions are your friends because of /referential transparency/!
+- To make code actually useful, implement computational strategies:
+  - typically as sequential programs (aka. Monads!),
+  - also concurrent and graph computing:
+    - typically for distributed (UTXO!) and high performance computing;
+    - think of spreadsheet as an example, in its pure form, it is functional programming and graph computing!
+** Why Functional Programming
+- The gateway drug: "Hughes, J., 1989. Why functional programming matters."
+- "As software becomes more and more complex, it is more and more important to structure it well. Well-structured
+  software is easy to write, easy to debug, and provides a collection of modules that can be re-used to reduce future
+  programming costs"
+- Keywords: better debugging, better re-usability, less maintenance cost.
+- *AUTHOR'S CLAIM: best suited way to structure smart contracts.*
+* Formal Verification Becomes Easier
 - Properties can also be tested through formal verification tools.
-- Solidity has built-in SMTChecker for limited range of verifications.
-- Modularization and /relentless breakdown/ of code makes these tool work better.
-- Certora is a packaged solution using a more expressive static analysis and constraint solving language called "Certora
-  Verification Language".
-*** Rules: Test Property Mathematically
+  - Solidity has built-in SMTChecker for limited range of verifications.
+  - Certora is a packaged solution using a more expressive static analysis and constraint solving language called
+    "Certora Verification Language".
+
+*Relentless modularization and breakdown* of code makes these tools work better.
+*** Magic 1 - Rules: Test Property Mathematically
 ~token.flow~ during any state of the token should result no new net flow rate change:
 
 #+begin_src c++
@@ -682,7 +696,7 @@ rule poolless_flow_constant_flowrate_sum() {
         == to_mathint(br1) - to_mathint(br2);
 }
 #+end_src
-*** Inductive Reasoning Through Invariance
+*** Magic 2 - Inductive Reasoning Through Invariance
 Inductively prove that total flow rate of the system is always ZERO:
 
 #+begin_src c++
@@ -695,21 +709,24 @@ invariant zero_net_flow_rate() totalFlowRate() == 0
                && f.selector !=
                    operatorConnectMember(uint32,address,bool).selector }
 #+end_src
-** What Is Functional Programming
-- Implement as much code as possible in data definition, equations and logical formulas (properties).
-  - For these codes, strictly pure functions are your friends because of /referential transparency/!
-- To make code actually useful, implement computational strategies:
-  - typically as sequential programs (aka. Monads!),
-  - also concurrent and graph computing:
-    - typically for distributed (UTXO!) and high performance computing;
-    - think of spreadsheet as an example, in its pure form, it is functional programming and graph computing!
-** Why Functional Programming
-- The gateway drug: "Hughes, J., 1989. Why functional programming matters."
-- "As software becomes more and more complex, it is more and more important to structure it well. Well-structured
-  software is easy to write, easy to debug, and provides a collection of modules that can be re-used to reduce future
-  programming costs"
-- Keywords: better debugging, better re-usability, less maintenance cost.
-- *AUTHOR'S CLAIM: best suited way to structure smart contracts.*
-* Let's Make Solidity Code Better Using Functional Programming Now!
+* Thank you for listening!
+/*Let's Make Solidity Code Better Using Functional Programming Now!!*/
 
-Thank you for listening!
+#+REVEAL_HTML: <div class="right"><small>
+Transcript available from ~github-wiki:superfluid-finance/protocol-monorepo~.
+[[file:download-from-github-wiki.png]]
+#+REVEAL_HTML: </small></div>
+
+* COMMENT 20-minutes Timetable
+- 00:00 GOAL
+- 00:30 RE-IMAGINE
+- 02:00 LET'S BUILD
+- 04:00 MONETARY TYPES
+- 06:00 BASIC PARTICLE
+- 08:00 LAWS
+- 10:00 POOL
+- 12:00 2-PRIMITIVES
+- 14:00 MONAD
+- 16:00 REVIEW & WHY FP
+- 18:00 F/V & CERTORA
+- 20:00 THANK YOU
