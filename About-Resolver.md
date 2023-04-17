@@ -26,6 +26,11 @@ Additional addressed of the core protocol could be then discovered through the h
 
 - `supertokens.${protocol_release_version}.${super_token_symbol}` - Super tokens are registered here.
 
+## Admin of the Resolver
+
+- It started as the same as the host governance address.
+- Later it devolved to be using a separate multisig.
+
 # Framework Loader
 
 We allow multiple instances of the framework to be registered in the resolver, in order to have testing and staging environment during contract development. They are separated through `protocol_release_version`, of which the public production version is "v1".
@@ -57,6 +62,12 @@ The Framework Loader is also implemented on-chain to use view functions to speed
 `await sf.isSuperTokenListed(key_or_address)`
 
 If an address is used, test if `superTokens.${protocol_release_version}.${super_token_symbol}` matches the provided super token address.
+
+## "Canonical Super Token"
+
+PROBLEM: A ERC20 token can have any number of Super Token Wrappers those have same name/symbol/features. It is a practical problem for smart contract programs to know which one to actually use as the "canonical super token".
+
+CURRENT SOLUTION: it is part of the Super Token Factory feature, by using a specific token factory function, the first-created Super Token Wrapper of the same udnerlying ERC20 token is considered to be the "canonical". The caveat is that the existing super tokens need to be retroactively marked as canonical using the registry information in the resolver.
 
 # New Resolver
 
