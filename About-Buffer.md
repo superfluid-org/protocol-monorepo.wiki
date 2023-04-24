@@ -56,7 +56,8 @@ TODO...
 
 ## Minimum buffer:
 
-**!NB! Minimum buffer is still experimental, and under review**
+Since the high granularity allows for the creation of streams with very small flow rate, it's possible to have streams with a buffer which doesn't cover the transaction cost of its liquidation.  
+In order to mitigate this, the protocol supports the option to configure minimum amounts for the buffer (aka _minimum deposit_). This amount can be set per token by governance, the amount is denominated in the respective token.
 
 ## Buffer Examples
 
