@@ -9,9 +9,9 @@
 <style type="text/css">
 .underline { text-decoration: underline; }
 </style>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reveal.css"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.4.0/dist/reveal.css"/>
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/theme/night.css" id="theme"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.4.0/dist/theme/night.css" id="theme"/>
 
 <link rel="stylesheet" href="../css/sf-slide-dark2022.css"/>
 
@@ -21,7 +21,7 @@
         var link = document.createElement( 'link' );
         link.rel = 'stylesheet';
         link.type = 'text/css';
-        link.href = 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/css/print/pdf.css';
+        link.href = 'https://cdn.jsdelivr.net/npm/reveal.js@4.4.0/css/print/pdf.css';
         document.getElementsByTagName( 'head' )[0].appendChild( link );
     }
 </script>
@@ -29,7 +29,7 @@
 <body>
 <div class="reveal">
 <div class="slides">
-<section id="sec-title-slide" data-background="../images/sf-slide-dark2022-bg1.png"><h1 class="title">Make Frictionless Money</h1><p class="subtitle"></p>
+<section id="sec-title-slide" data-background="../images/sf-slide-dark2022-bg1.png"><h1 class="title">Make Frictionless Money</h1><p class="subtitle">A ETHTallinn 2023 Talk</p>
 <h2 class="author">Miao, ZhiCheng / Co-founder &amp; CTO of Superfluid</h2>
 </section>
 <aside class="notes">
@@ -51,16 +51,21 @@
 <td class="org-right">2022-09-01</td>
 <td class="org-left">ETHWarsaw 2022</td>
 </tr>
+
+<tr>
+<td class="org-right">2023-05-07</td>
+<td class="org-left">ETHTallinn 2023</td>
+</tr>
 </tbody>
 </table>
 
 </aside>
 
 <section>
-<section id="slide-orgaa321d6" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="orgaa321d6">What You Will Hear About</h2>
+<section id="slide-org6835ab2" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org6835ab2">What You Will Hear About</h2>
 <ul>
-<li class="fragment roll-in">What is Superfluid Money?</li>
+<li class="fragment roll-in">What is Super Token?</li>
 <li class="fragment roll-in">What's needed to build it?</li>
 <li class="fragment roll-in">Where are we?</li>
 <li class="fragment roll-in">How to get involved?</li>
@@ -69,43 +74,48 @@
 </section>
 </section>
 <section>
-<section id="slide-org24db31e" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="org24db31e">Concepts of Superfluid Money</h2>
-<div class="outline-text-2" id="text-org24db31e">
+<section id="slide-org4aa09b0" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org4aa09b0">Concepts of Super Token</h2>
+<div class="outline-text-2" id="text-org4aa09b0">
 </div>
 </section>
-<section id="slide-orgcd8e39c" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orgcd8e39c">New Payment Semantics</h3>
-<div class="outline-text-3" id="text-orgcd8e39c">
+<section id="slide-org2097f89" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org2097f89">New Payment Semantics</h3>
+<div class="outline-text-3" id="text-org2097f89">
 </div>
 </section>
-<section id="slide-org5ce0ca0" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org5ce0ca0">Instant 1to1</h4>
+<section id="slide-orgd11659e" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgd11659e">Instant 1to1</h4>
 <p>
 Bob requests to send <span class="underline">€42 to Alice</span> <i>now</i>.
 </p>
 </section>
-<section id="slide-org0518a3d" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org0518a3d">Streaming 1to1</h4>
+<section id="slide-org1a2818f" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org1a2818f">Streaming 1to1</h4>
 <p>
 Bob requests to send a <span class="underline">constant flow of money</span> at €420 per 30 day <span class="underline">to Alice</span> <i>now</i>.
 </p>
 </section>
-<section id="slide-org194ccc9" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org194ccc9">Instant 1toN</h4>
+<section id="slide-orgd9487d2" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgd9487d2">Instant 1toN</h4>
 <p>
 Microsoft requests to send <span class="underline">$0.42 per share</span> to <span class="underline">all its share holders</span> <i>on the next ex-dividend date</i>.
 </p>
 </section>
-<section id="slide-orgffeead7" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="orgffeead7">Streaming 1toN</h4>
+<section id="slide-orgcc1408c" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgcc1408c">Streaming 1toN</h4>
 <p>
 Elon Musk requests to send a <span class="underline">constant flow of money</span> at €4.2B per 360 days <span class="underline">to all Dogecoin hodlers</span> with individual flow
 rates <span class="underline">proportional</span> to their number of share units, <i>from 20st April</i>.
 </p>
+
+<div id="orgea2d856" class="figure">
+<p><img src="FlowDistributionEngine.gif" alt="FlowDistributionEngine.gif" class="right inline" />
+</p>
+</div>
 </section>
-<section id="slide-org72ecf2d" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org72ecf2d">And More Ideas!</h4>
+<section id="slide-orgd7081b5" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgd7081b5">And More Ideas!</h4>
 <ul>
 <li class="fragment roll-in">Sending money at a slower rate over time. (E.g. half-life time in Radioactivity)</li>
 <li class="fragment roll-in">Quadratic funding between 3 groups: the matcher, receipients and voters:
@@ -118,16 +128,16 @@ rates <span class="underline">proportional</span> to their number of share units
 
 </ul>
 </section>
-<section id="slide-org94f0fc2" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org94f0fc2">Defining Characteristics of Its Implementation</h4>
+<section id="slide-orgae2e4e3" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgae2e4e3">Defining Characteristics of Its Implementation</h4>
 <ul>
 <li>Network Efficiency</li>
-<li>Correctness</li>
+<li>Correctness - Law of Conservation of Value</li>
 
 </ul>
 </section>
-<section id="slide-org36d8030" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org36d8030">Characteristic 1: Network Efficiency</h4>
+<section id="slide-orgdc51654" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgdc51654">Characteristic 1: Network Efficiency</h4>
 <ul>
 <li class="fragment roll-in">Micro transactions vs. Function of time:</li>
 <li class="fragment roll-in">Ad-hoc Automation vs. Built-in Automation:
@@ -144,28 +154,28 @@ rates <span class="underline">proportional</span> to their number of share units
 
 </ul>
 </section>
-<section id="slide-org72a150b" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org72a150b">Characteristic 2: Correctness</h4>
+<section id="slide-orgf0e3afd" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgf0e3afd">Characteristic 2: Correctness - Law of Conservation of Value</h4>
 <ul>
-<li>Golden property: constant balance sum of all accounts (== 0).</li>
+<li>Constant balance sum of all accounts (== 0).</li>
 
 </ul>
 </section>
-<section id="slide-org2edcba1" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org2edcba1">Powerful Compositionality</h3>
-<div class="outline-text-3" id="text-org2edcba1">
+<section id="slide-org04755db" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org04755db">Powerful Compositionality</h3>
+<div class="outline-text-3" id="text-org04755db">
 </div>
 </section>
-<section id="slide-org8a7ddf7" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org8a7ddf7">Instant Available Liquidity</h4>
+<section id="slide-org0c01478" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org0c01478">Instant Available Liquidity</h4>
 <ul>
 <li>You should not need to withdraw liquidity from 1000 payees 1000 times, they should be available for you to use
 immediately.</li>
 
 </ul>
 </section>
-<section id="slide-org8ec4a43" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org8ec4a43">Conditional Payments</h4>
+<section id="slide-org4cec309" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org4cec309">Conditional Payments</h4>
 <ul>
 <li class="fragment roll-in">Payment at a future date:
 <ul>
@@ -183,8 +193,8 @@ money.</li>
 
 </ul>
 </section>
-<section id="slide-orgbc6a1ad" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="orgbc6a1ad">Bundled Payments</h4>
+<section id="slide-org57c1fb0" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org57c1fb0">Bundled Payments</h4>
 <ul>
 <li>Conditional payment + atomicity:
 <ul>
@@ -195,42 +205,42 @@ money.</li>
 
 </ul>
 </section>
-<section id="slide-orgd58e0c5" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orgd58e0c5">New Paradigm</h3>
-<div class="outline-text-3" id="text-orgd58e0c5">
+<section id="slide-orgc59f420" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgc59f420">New Paradigm</h3>
+<div class="outline-text-3" id="text-orgc59f420">
 </div>
 </section>
-<section id="slide-orgc2e7c4e" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="orgc2e7c4e">Continuous &gt; Discrete</h4>
+<section id="slide-org8fdaf04" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org8fdaf04">Continuous &gt; Discrete</h4>
 <ul>
 <li>Enables network efficiency.</li>
 <li>On-going relations is useful information available on-chain for free.</li>
 
 </ul>
 </section>
-<section id="slide-org99f5c25" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org99f5c25">Compositionality =&gt; Endless Possibilities</h4>
+<section id="slide-orgf669694" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgf669694">Compositionality =&gt; Endless Possibilities</h4>
 </section>
-<section id="slide-org7be6ccf" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org7be6ccf">Decentralized Ledgers == Platforms for Internet Native Superfluid Money</h4>
+<section id="slide-org46d1a04" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org46d1a04">Decentralized Ledgers == Platforms for Internet Native Superfluid Money</h4>
 </section>
 </section>
 <section>
-<section id="slide-org82ac603" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="org82ac603">What's Needed</h2>
-<div class="outline-text-2" id="text-org82ac603">
+<section id="slide-org3aa0e3a" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org3aa0e3a">What's Needed</h2>
+<div class="outline-text-2" id="text-org3aa0e3a">
 </div>
 </section>
-<section id="slide-org4fbed69" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org4fbed69">Denotational Semantics &amp; Functional Reactive Approach</h3>
+<section id="slide-orgd3fbaa6" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgd3fbaa6">Denotational Semantics &amp; Functional Reactive Approach</h3>
 <ul>
 <li class="fragment roll-in">Denotational: design expressions first, hence the new payment semantics.</li>
 <li class="fragment roll-in">Functional Reactive: model payments over continuous time.</li>
 
 </ul>
 </section>
-<section id="slide-org64d70f2" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org64d70f2">Compositionality &amp; Categories</h3>
+<section id="slide-orgb4e5afe" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgb4e5afe">Compositionality &amp; Categories</h3>
 <ul>
 <li class="fragment roll-in">"Here's a categorical rule of thumb: every time you have composition, you should look for a category" - Bartosz
 Milewski</li>
@@ -239,8 +249,8 @@ Ken Scambler</li>
 
 </ul>
 </section>
-<section id="slide-org43d0934" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org43d0934">Ethereum &amp; EVM</h3>
+<section id="slide-orga2673d9" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orga2673d9">Ethereum &amp; EVM</h3>
 <ul>
 <li class="fragment roll-in">An internet native smart contract platform that is censorship resistant.</li>
 <li class="fragment roll-in">Awash with capital historically.</li>
@@ -252,30 +262,47 @@ Ken Scambler</li>
 </section>
 </section>
 <section>
-<section id="slide-orgcde0c9b" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="orgcde0c9b">Where Are We?</h2>
-<div class="outline-text-2" id="text-orgcde0c9b">
+<section id="slide-orgdaf67c5" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgdaf67c5">Where Are We?</h2>
+<div class="outline-text-2" id="text-orgdaf67c5">
 </div>
 </section>
-<section id="slide-orgc21090f" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orgc21090f">Superfluid Protocol EVMv1</h3>
+<section id="slide-org5eed7ea" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org5eed7ea">Superfluid Protocol v1</h3>
 <ul>
-<li class="fragment roll-in">Developed before the full idea is formed.</li>
 <li class="fragment roll-in">Feature set:
 <ul>
-<li>ERC20 compatible (1to1 instant transfer)</li>
-<li>1to1 constant stream</li>
-<li>1toN instant transfer</li>
-<li>Compositionality framework using callbacks: "Super Apps"</li>
+<li>ERC20 compatible (1to1 instant transfer).</li>
+<li>1to1 constant stream.</li>
+<li>1toN instant transfer.</li>
+<li>1toN constant stream is coming.</li>
+<li>Compositionality framework using callbacks: "Super Apps".</li>
 
 </ul></li>
-<li class="fragment roll-in">Live on: Polygon, Gnosis chain, Arbitrum, Optimism, Avalanche, BSC.</li>
+<li class="fragment roll-in">Live on: Polygon, Gnosis chain, Arbitrum, Optimism, Avalanche, BSC, CELO.</li>
 <li class="fragment roll-in">Continue to develop new features, strengthening its security &amp; bootstrapping the Super App ecosystem.</li>
 
 </ul>
 </section>
-<section id="slide-org61fb8a1" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org61fb8a1">Haskell Specification</h3>
+<section id="slide-org3e64b36" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org3e64b36">Superfluid Starknet Prototype</h3>
+<ul>
+<li>"Starknet is a Validity Rollup Layer 2. It provides high throughput, low gas costs, and retains Ethereum Layer 1 levels
+of security."</li>
+
+</ul>
+</section>
+<section id="slide-org854686a" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org854686a">SuperToken v2</h3>
+<ul>
+<li>Experimenting Functional Programming using Solidity.</li>
+<li>Formal Verification using Certora (.</li>
+<li>Native Many-Chain Streaming Support.</li>
+
+</ul>
+</section>
+<section id="slide-org0ad4160" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org0ad4160">Haskell Specification</h3>
 <ul>
 <li class="fragment roll-in">A project that was born to:
 <ul>
@@ -290,8 +317,8 @@ Ken Scambler</li>
 </section>
 </section>
 <section>
-<section id="slide-org67b4e1b" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="org67b4e1b">Get Involved</h2>
+<section id="slide-orgd058fa3" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgd058fa3">Get Involved</h2>
 <p>
 It is still early Let's build real time finance together.
 </p>
@@ -303,15 +330,17 @@ It is still early Let's build real time finance together.
 
 </ul>
 
-
-<div class="figure">
-<p><img src="superfluid-wants-you.jpg" alt="superfluid-wants-you.jpg" height="300" /></p>
-</div>
+<div class="right"><small>
+<p>
+Transcript available from <code>github-wiki:superfluid-finance/protocol-monorepo</code>.
+<img src="download-from-github-wiki.png" alt="download-from-github-wiki.png" />
+</p>
+</small></div>
 </section>
 </section>
 </div>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.4.0/dist/reveal.js"></script>
 
 <script>
 // Full list of configuration options available here:
@@ -320,10 +349,10 @@ Reveal.initialize({
 
 // Optional libraries used to extend on reveal.js
 dependencies: [
- { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/markdown/marked.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
- { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/markdown/markdown.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
- { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
- { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; } }]
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.4.0/plugin/markdown/marked.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.4.0/plugin/markdown/markdown.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.4.0/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.4.0/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; } }]
 
 });
 

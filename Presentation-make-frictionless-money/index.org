@@ -1,4 +1,5 @@
 #+Title: Make Frictionless Money
+#+Subtitle: A ETHTallinn 2023 Talk
 #+Author: Miao, ZhiCheng / Co-founder & CTO of Superfluid
 #+Email: miao@superfluid.finance
 #+OPTIONS: num:nil toc:nil timestamp:nil
@@ -9,17 +10,18 @@
 #+REVEAL_DEFAULT_SLIDE_BACKGROUND: ../images/sf-slide-dark2022-bg1.png
 
 #+begin_notes :revisions
-|       Date | Notes          |
-| 2022-09-01 | ETHWarsaw 2022 |
+|       Date | Notes           |
+| 2022-09-01 | ETHWarsaw 2022  |
+| 2023-05-07 | ETHTallinn 2023 |
 #+end_notes
 
 * What You Will Hear About
 #+ATTR_REVEAL: :frag (roll-in)
-- What is Superfluid Money?
+- What is Super Token?
 - What's needed to build it?
 - Where are we?
 - How to get involved?
-* Concepts of Superfluid Money
+* Concepts of Super Token
 ** New Payment Semantics
 *** Instant 1to1
 Bob requests to send _€42 to Alice_ /now/.
@@ -30,6 +32,8 @@ Microsoft requests to send _$0.42 per share_ to _all its share holders_ /on the 
 *** Streaming 1toN
 Elon Musk requests to send a _constant flow of money_ at €4.2B per 360 days _to all Dogecoin hodlers_ with individual flow
 rates _proportional_ to their number of share units, /from 20st April/.
+#+ATTR_HTML: :class right inline
+[[file:FlowDistributionEngine.gif]]
 *** And More Ideas!
 #+ATTR_REVEAL: :frag (roll-in)
 - Sending money at a slower rate over time. (E.g. half-life time in Radioactivity)
@@ -40,7 +44,7 @@ rates _proportional_ to their number of share units, /from 20st April/.
   - voters' influence is not linear, hence small voters matter too.
 *** Defining Characteristics of Its Implementation
 - Network Efficiency
-- Correctness
+- Correctness - Law of Conservation of Value
 *** Characteristic 1: Network Efficiency
 #+ATTR_REVEAL: :frag (roll-in)
 - Micro transactions vs. Function of time:
@@ -50,8 +54,8 @@ rates _proportional_ to their number of share units, /from 20st April/.
   - Built-in automation:
     - smart contract level: callbacks/hooks.
     - blockchain level?: conditional executions, state machine transitions.
-*** Characteristic 2: Correctness
-- Golden property: constant balance sum of all accounts (== 0).
+*** Characteristic 2: Correctness - Law of Conservation of Value
+- Constant balance sum of all accounts (== 0).
 ** Powerful Compositionality
 *** Instant Available Liquidity
 - You should not need to withdraw liquidity from 1000 payees 1000 times, they should be available for you to use
@@ -95,16 +99,23 @@ rates _proportional_ to their number of share units, /from 20st April/.
 - Vibrant developer community.
 - But it is just the beginning...
 * Where Are We?
-** Superfluid Protocol EVMv1
+** Superfluid Protocol v1
 #+ATTR_REVEAL: :frag (roll-in)
-- Developed before the full idea is formed.
 - Feature set:
-  - ERC20 compatible (1to1 instant transfer)
-  - 1to1 constant stream
-  - 1toN instant transfer
-  - Compositionality framework using callbacks: "Super Apps"
-- Live on: Polygon, Gnosis chain, Arbitrum, Optimism, Avalanche, BSC.
+  - ERC20 compatible (1to1 instant transfer).
+  - 1to1 constant stream.
+  - 1toN instant transfer.
+  - 1toN constant stream is coming.
+  - Compositionality framework using callbacks: "Super Apps".
+- Live on: Polygon, Gnosis chain, Arbitrum, Optimism, Avalanche, BSC, CELO.
 - Continue to develop new features, strengthening its security & bootstrapping the Super App ecosystem.
+** Superfluid Starknet Prototype
+- "Starknet is a Validity Rollup Layer 2. It provides high throughput, low gas costs, and retains Ethereum Layer 1 levels
+  of security."
+** SuperToken v2
+- Experimenting Functional Programming using Solidity.
+- Formal Verification using Certora (.
+- Native Many-Chain Streaming Support.
 ** Haskell Specification
 #+ATTR_REVEAL: :frag (roll-in)
 - A project that was born to:
@@ -119,5 +130,7 @@ It is still early Let's build real time finance together.
 - https://docs.superfluid.finance/superfluid/resources/contribute
 - http://discord.superfluid.finance
 
-#+ATTR_HTML: :height 300
-[[file:superfluid-wants-you.jpg]]
+#+REVEAL_HTML: <div class="right"><small>
+Transcript available from ~github-wiki:superfluid-finance/protocol-monorepo~.
+[[file:download-from-github-wiki.png]]
+#+REVEAL_HTML: </small></div>

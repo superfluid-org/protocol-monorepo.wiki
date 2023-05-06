@@ -3,7 +3,8 @@ FILES = \
 	Presentation-Composability-Extremists.org \
 	Presentation-How-To-Test-Your-Super-App.org \
 	Presentation-flow-distributions.org \
-	Presentation-functional-solidity.org
+	Presentation-functional-solidity.org \
+	Presentation-make-frictionless-money.org
 
 build: $(FILES)
 
@@ -12,6 +13,8 @@ clean:
 
 .PHONY: build clean
 
+Presentation-make-frictionless-money.org: Presentation-make-frictionless-money/index.org
+	./utils/normalize-org-file.sh "$<" "$@"
 Presentation-functional-solidity.org: Presentation-functional-solidity/index.org
 	./utils/normalize-org-file.sh "$<" "$@"
 Presentation-flow-distributions.org: Presentation-flow-distributions/index.org
