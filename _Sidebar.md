@@ -2,7 +2,7 @@
 
 * [[Governance Overview]]
   * [[Governance Process: Contracts Upgrade]]
-  * [[Governance Process: Minimum Deposit Rate]]
+  * [[Governance Process: Minimum Deposit Policy]]
   * [[Governance Process: Deploy to a New EVM Chain]]
 * For Contributors
   * [[Contributor Modifications Guide]]
