@@ -131,6 +131,6 @@ It is still early Let's build real time finance together.
 - http://discord.superfluid.finance
 
 #+REVEAL_HTML: <div class="right"><small>
-Transcript available from ~github-wiki:superfluid-finance/protocol-monorepo~.
+Transcript available from [[https://github.com/superfluid-finance/protocol-monorepo/wiki]]:
 [[file:download-from-github-wiki.png]]
 #+REVEAL_HTML: </small></div>

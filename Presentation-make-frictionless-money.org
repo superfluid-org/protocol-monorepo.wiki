@@ -39,6 +39,8 @@ Microsoft requests to send _$0.42 per share_ to _all its share holders_ /on the 
 *** Streaming 1toN
 Elon Musk requests to send a _constant flow of money_ at €4.2B per 360 days _to all Dogecoin hodlers_ with individual flow
 rates _proportional_ to their number of share units, /from 20st April/.
+#+ATTR_HTML: :class right inline
+[[Presentation-make-frictionless-money/FlowDistributionEngine.gif]]
 *** And More Ideas!
 #+ATTR_REVEAL: :frag (roll-in)
 - Sending money at a slower rate over time. (E.g. half-life time in Radioactivity)
@@ -136,6 +138,6 @@ It is still early Let's build real time finance together.
 - http://discord.superfluid.finance
 
 #+REVEAL_HTML: <div class="right"><small>
-Transcript available from ~github-wiki:superfluid-finance/protocol-monorepo~.
+Transcript available from [[https://github.com/superfluid-finance/protocol-monorepo/wiki]]:
 [[Presentation-make-frictionless-money/download-from-github-wiki.png]]
 #+REVEAL_HTML: </small></div>
