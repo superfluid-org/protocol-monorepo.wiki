@@ -4,7 +4,8 @@ FILES = \
 	Presentation-How-To-Test-Your-Super-App.org \
 	Presentation-flow-distributions.org \
 	Presentation-functional-solidity.org \
-	Presentation-make-frictionless-money.org
+	Presentation-make-frictionless-money.org \
+	Presentation-functional-solidity-v2.org \
 
 build: $(FILES)
 
@@ -13,6 +14,8 @@ clean:
 
 .PHONY: build clean
 
+Presentation-functional-solidity-v2.org: Presentation-functional-solidity-v2/index.org
+	./utils/normalize-org-file.sh "$<" "$@"
 Presentation-make-frictionless-money.org: Presentation-make-frictionless-money/index.org
 	./utils/normalize-org-file.sh "$<" "$@"
 Presentation-functional-solidity.org: Presentation-functional-solidity/index.org
