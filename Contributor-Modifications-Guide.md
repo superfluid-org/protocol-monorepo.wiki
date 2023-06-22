@@ -1,3 +1,7 @@
+## Writing Tests
+### Ethereum Contracts
+Please refer to [this section](https://github.com/superfluid-finance/protocol-monorepo/blob/dev/packages/ethereum-contracts/README.md#writing-tests) in the README on our conventions for writing tests in Foundry.
+
 ## Adding/Modifying Events in Contracts
 ### Ethereum Contracts
 - When we make upgrades/updates to our contracts, we may choose to add a new event, update the name of the event or the name of one of the fields.
