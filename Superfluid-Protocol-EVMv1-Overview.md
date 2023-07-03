@@ -1,12 +1,10 @@
 Superfluid Protocol is a framework that realizes the real-time finance vision where user accounts are connected together, so that money can move between user accounts continuously en masse as a result.
 
-On EVM ecosystems, Superfluid protocol provides an ERC20-compatible token standard called "Super Token," allowing tokens to do more, including money streaming, distribution, and on-chain cashflow automation (aka. Super App Framework).
-
-The current implementation in production is “Superfluid Protocol EVM V1”, the code is available at: https://github.com/superfluid-finance/protocol-monorepo/tree/dev/packages/ethereum-contracts
+On EVM ecosystems, Superfluid protocol provides an ERC20-compatible token standard called "Super Token," allowing tokens to do more, including money streaming, distribution, and on-chain cashflow automation (aka. Super App Framework). The current implementation in production is “Superfluid Protocol EVM V1”, the code is available at: https://github.com/superfluid-finance/protocol-monorepo/tree/dev/packages/ethereum-contracts
 
 # Status
 
-We are in production on polygon, gnosis chain, arbitrum, optimism and Avalanche.
+We are in production on polygon, gnosis chain, arbitrum, optimism and Avalanche, etc.
 
 # Implementation Overview
 
