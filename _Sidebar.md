@@ -22,7 +22,7 @@
     * [[About Call Proxies]] (WIP)
   * [[Agreement Overview]] (TODO)
     * [[About Agreement Life Cycle]] (TODO)
-  * [[Super Token Overview]] (TODO)
+  * [[Super Token Overview]] (WIP)
     * [[About Super Token Classification]]
     * [[About Real-time Balance]] (WIP)
     * [[About Custom Super Token]] (WIP)
