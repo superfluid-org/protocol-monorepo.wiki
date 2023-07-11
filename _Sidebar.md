@@ -13,6 +13,7 @@
 * Development Process
   * [[Dev Process: Branch Policy]]
   * [[Superfluid GitHub Actions Deep Dive]]
+  * [[NPM Package Release Process]]
 * Protocol EVMv1 Technical Notes (WIP)
   * [[Superfluid Protocol EVMv1 Overview]]
   * [[Superfluid Host Overview]]
