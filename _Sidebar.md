@@ -40,5 +40,6 @@
     * [[About Resolver]]
     * [[About Contracts Verification]]
     * [[Network Specific Behavior]]
+    * [[About Agreement Forwarders]]
 * Subgraph
   * [[Subgraph Data Integrity Reference]]
