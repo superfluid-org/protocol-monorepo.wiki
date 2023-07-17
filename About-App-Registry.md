@@ -1,3 +1,7 @@
+[[Super apps|About Super App]] compose agreements and business logic together.
+
+A contracts may opt-in being a super app through the [[app registry|About App Registry]] provided by the host contract.
+
 There are different ways of having app registered:
 
 - [deprecated] registerApp, same as registerAppWithKey with an empty key.
