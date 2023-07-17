@@ -14,13 +14,14 @@
   * [[Dev Process: Branch Policy]]
   * [[Superfluid GitHub Actions Deep Dive]]
   * [[NPM Package Release Process]]
-* Protocol EVMv1 Technical Notes (WIP)
+* Protocol EVMv1 Technical Notes
   * [[Superfluid Protocol V1 Overview]]
   * [[Superfluid Host Overview]]
-    * [[About Agreement Framework]] (TODO)
-    * [[About Super Token Factory]] (TODO)
-    * [[About App Registry]]
+    * [[About Agreement Framework]] (WIP)
+    * [[About Super Token Factory]] (WIP)
+    * [[About App Registry]] (WIP)
     * [[About Call Proxies]] (WIP)
+    * [[About Batch Call]] (WIP)
   * [[Agreement Overview]] (TODO)
     * [[About Agreement Life Cycle]] (TODO)
   * [[Super Token Overview]] (WIP)
