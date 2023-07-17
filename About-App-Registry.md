@@ -1,4 +1,4 @@
-[[Super apps|About Super App]] compose agreements and business logic together.
+[[Super apps|Super App Overview]] compose agreements and business logic together.
 
 A contracts may opt-in being a super app through the [[app registry|About App Registry]] provided by the host contract.
 
