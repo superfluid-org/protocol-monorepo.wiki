@@ -15,7 +15,7 @@
   * [[Superfluid GitHub Actions Deep Dive]]
   * [[NPM Package Release Process]]
 * Protocol EVMv1 Technical Notes (WIP)
-  * [[Superfluid Protocol EVMv1 Overview]]
+  * [[Superfluid Protocol V1 Overview]]
   * [[Superfluid Host Overview]]
     * [[About Agreement Framework]] (TODO)
     * [[About Super Token Factory]] (TODO)
