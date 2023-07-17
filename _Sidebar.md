@@ -22,8 +22,6 @@
     * [[About App Registry]] (WIP)
     * [[About Batch Call]] (WIP)
     * [[About Call Proxies]] (WIP)
-  * [[Agreement Overview]] (TODO)
-    * [[About Agreement Life Cycle]] (TODO)
   * [[Super Token Overview]] (WIP)
     * [[About Super Token Classification]]
     * [[About Real-time Balance]] (WIP)
@@ -37,6 +35,7 @@
     * [[About Buffer]] (WIP)
     * [[About CFA ACL Feature]]
   * [[IDA Overview]]
+  * [[GDA Overview]]
   * Other Topics
     * [[About Resolver]]
     * [[About Contracts Verification]]
