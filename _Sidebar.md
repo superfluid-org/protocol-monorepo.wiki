@@ -17,7 +17,7 @@
 * Protocol EVMv1 Technical Notes
   * [[Superfluid Protocol V1 Overview]]
   * [[Superfluid Host Overview]]
-    * [[About Agreement Framework]] (WIP)
+    * [[About Agreement Framework]]
     * [[About Super Token Factory]] (WIP)
     * [[About App Registry]] (WIP)
     * [[About Batch Call]] (WIP)
