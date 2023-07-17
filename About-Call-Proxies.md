@@ -1,8 +1,7 @@
 # Stamped Ctx
 
-> Provide a transactional, secure and efficient heap-like shared memory data in EVM
-
-TODO
+It is a technique to provide a transactional, secure and efficient heap-like shared
+memory data in EVM called "stamped Ctx" for both agreements and [[super app actions|About App Action]].
 
 Related: [EIP-1153: Transient storage opcodes](https://eips.ethereum.org/EIPS/eip-1153)
 
