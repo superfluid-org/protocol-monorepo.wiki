@@ -3,7 +3,7 @@ This page goes over how to carry out a package release for an existing npm packa
 
 ## Steps
 1. Make some meaningful changes to a package in the monorepo.
-2. Bump the version of the package within the monorepo, this is done with the command `yarn manage-version` in the root of the monorepo and uses `lerna` to bump the version of the desired package as well as its version in other `package.json` files if it is a dependency in another package in the monorepo.
+2. Bump the version of the package within the monorepo, this is done with the command `yarn manage-versions` in the root of the monorepo and uses `lerna` to bump the version of the desired package as well as its version in other `package.json` files if it is a dependency in another package in the monorepo.
 3. Submit a pull request.
 4. Once the PR is merged, the `cd.packages-stable.create-release-drafts.yml` workflow will run. This file creates a release draft for any packages which have a bumped version compared to the latest published version. 
 
