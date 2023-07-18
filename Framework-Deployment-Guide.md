@@ -79,7 +79,14 @@ The native asset of the chain (e.g. ETH on Ethereum and its L2's) requires a dif
 npx truffle exec --network <network> ops-scripts/deploy-super-token.js : 0x0000000000000000000000000000000000000000
 ```
 
-10. Hand over protocol governance to the community
+10. (Optional): deploy more SuperTokens  
+
+If there's ERC20 tokens you'd like to create SuperToken wrappers for (e.g. popular stablecoins), you can do so with:
+```bash
+npx truffle exec --network <network> ops-scripts/deploy-super-token.js : <ERC20_ADRRESS>
+```
+
+11. Hand over protocol governance to the community
 
 After deployment, the protocol governance initially belongs to the deployer contract. In order to hand it over, do
 
