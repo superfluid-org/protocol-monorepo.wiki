@@ -18,7 +18,7 @@
   * [[Superfluid Protocol V1 Overview]]
   * [[Superfluid Host Overview]]
     * [[About Agreement Framework]]
-    * [[About Super Token Factory]] (WIP)
+    * [[About Super Token Factory]]
     * [[About App Registry]] (WIP)
     * [[About Batch Call]] (WIP)
     * [[About Call Proxies]] (WIP)
