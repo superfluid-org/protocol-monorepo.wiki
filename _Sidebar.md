@@ -20,7 +20,7 @@
     * [[About Agreement Framework]]
     * [[About Super Token Factory]]
     * [[About App Registry]]
-    * [[About Batch Call]] (WIP)
+    * [[About Batch Call]]
     * [[About Call Proxies]] (WIP)
   * [[Super Token Overview]] (WIP)
     * [[About Super Token Classification]]
