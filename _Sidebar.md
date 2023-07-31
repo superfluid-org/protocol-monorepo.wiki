@@ -19,7 +19,7 @@
   * [[Superfluid Host Overview]]
     * [[About Agreement Framework]]
     * [[About Super Token Factory]]
-    * [[About App Registry]] (WIP)
+    * [[About App Registry]]
     * [[About Batch Call]] (WIP)
     * [[About Call Proxies]] (WIP)
   * [[Super Token Overview]] (WIP)
