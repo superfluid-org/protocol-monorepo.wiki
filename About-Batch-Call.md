@@ -37,7 +37,7 @@ By being a trusted forwarder (checked through `getTrustedForwarderConfigKey` gov
 - (To be deployed) https://github.com/superfluid-finance/protocol-monorepo/blob/dev/packages/ethereum-contracts/contracts/utils/IDAv1Forwarder.sol
 - TODO GDAv1 Forwarder.
 
-## (TODO) Account Abstraction Abstraction
+## (TODO) Account Abstraction
 
 - https://eips.ethereum.org/EIPS/eip-4337
 
