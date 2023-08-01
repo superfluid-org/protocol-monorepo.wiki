@@ -1,4 +1,4 @@
-FILES = \
+ORG_FILES = \
 	Presentation-20220922-community-call.org \
 	Presentation-introduce-hot-fuzz.org \
 	Presentation-2022reactor-whatsnext.org \
@@ -10,12 +10,14 @@ FILES = \
 	Presentation-make-frictionless-money.org \
 	Presentation-functional-solidity-v2.org \
 
-build: $(FILES)
+build: build-org-files
+
+build-org-files: $(ORG_FILES)
 
 clean:
-	rm -f $(FILES)
+	rm -f $(ORG_FILES)
 
-.PHONY: build clean
+.PHONY: build build-* clean
 
-%.org: %/index.org
+%.org: %/index.org ./utils/normalize-org-file.sh
 	./utils/normalize-org-file.sh "$<" "$@"
