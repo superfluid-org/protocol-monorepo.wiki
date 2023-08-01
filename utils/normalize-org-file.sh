@@ -7,7 +7,7 @@ GITHACK_URL_BASE=https://raw.githack.com/wiki/superfluid-finance/protocol-monore
 INPUT_FILE=$1
 OUTPUT_FILE=$2
 
-INPUT_DIR=$(basename $(dirname "$INPUT_FILE"))
+INPUT_DIR=$(basename "$(dirname "$INPUT_FILE")")
 
 handle_err() {
     rm -f "$OUTPUT_FILE"
