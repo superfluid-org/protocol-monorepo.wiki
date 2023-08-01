@@ -1,6 +1,8 @@
 FILES = \
+	Presentation-20220922-community-call.org \
 	Presentation-introduce-hot-fuzz.org \
 	Presentation-2022reactor-whatsnext.org \
+	Presentation-denotational-payment.org \
 	Presentation-compoextreme.org \
 	Presentation-how-to-test-super-app.org \
 	Presentation-flow-distributions.org \
