@@ -13,7 +13,7 @@
 
 set -ex
 
-source "$(dirname "$0")"/config.rc
+source "$(dirname "$0")"/../config.rc
 
 INPUT_FILE=$1
 OUTPUT_FILE=$2
