@@ -1,8 +1,19 @@
 #!/usr/bin/env bash
 
+# Copyright  : (c) 2022-2023 Miao, ZhiCheng
+# License    : MIT
+# Maintainer : zhicheng.miao@gmail.com
+# Synopsis   : Normalize an org file for github wiki to render correctly
+# Usage      : normalize-org-file.sh input_file output_file
+
+# The normalization includes:
+# (a) Add a notice header.
+# (b) Fixup paths of file links for rendering on github wiki.
+# (c) Visualize custom revision notes.
+
 set -ex
 
-GITHACK_URL_BASE=https://raw.githack.com/wiki/superfluid-finance/protocol-monorepo
+source "$(dirname "$0")"/config.rc
 
 INPUT_FILE=$1
 OUTPUT_FILE=$2
@@ -12,12 +23,10 @@ INPUT_DIR=$(basename "$(dirname "$INPUT_FILE")")
 handle_err() {
     rm -f "$OUTPUT_FILE"
 }
-
 trap handle_err ERR
 
-
 {
-    # Heading
+    # Notice header (a)
     cat <<EOF
 #+begin_html
 <a href="https://www.gnu.org/software/emacs/">
@@ -40,13 +49,14 @@ The exported presentation can be accessed via [[${GITHACK_URL_BASE}/${INPUT_DIR}
 #+end_quote
 
 EOF
-    # Content
-    sed \
-        -e "s|\[\[file:|[[${INPUT_DIR}/|g" \
+
+    # Content Fixups: (b) & (c)
+    sed -e "s|\[\[file:|[[${INPUT_DIR}/|g" < "$1" \
+    | sed \
         -e "s|^#+begin_comments revisions|#+begin_center|ig" \
         -e "s|^#+end_comments revisions|#+end_center|ig" \
-        -e "s|^#+RESULTS:|/RESULTS:/\n|g" < "$1" | \
-    awk '{
+        -e "s|^#+RESULTS:|/RESULTS:/\n|g" \
+    | awk '{
         if ($0 ~ /#\+begin_notes :revisions/) {
             print "#+begin_center";
             print "/REVISIONS:/";
