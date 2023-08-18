@@ -55,3 +55,43 @@ Bb + Bc = Ba + 2 * (CLIPPED_MINIMUM_BUFFER-1)
 
 Fb + Fc < Fa
 ```
+
+# Invariances
+
+**Liquidity Sum Invariance**
+
+- non-semantic money version (CFA, IDA):
+
+```haskell
+forall a. Account a => sum(avb +  (d > od ? d - od : 0)) == totalSupply
+  where avb = availableBalance(a)
+          d = deposit(a)
+         od = owedDeposit(a)
+```
+
+- semantic money version (GDA):
+
+```haskell
+forall a. Account a => sum(availableBalance(a)) == 0
+```
+
+**Netflow Sum Invariance**
+
+
+```haskell
+forall a. Account a => sum(netFlowRate(a)) == 0
+```
+
+**(Semantic Money/GDA-only) Pool Balance Sum Equals Claimable Balance Sum**
+
+```haskell
+forall a p. (Account a, Pool p) => sum(availableBalance(p)) == sum(claimableBalance(a))
+```
+
+**(Semantic Money/GDA-only) Flow Buffer Sum Equals Buffer-Account balance**
+
+The so called "buffer account" is where the buffer amount is visible as available balance of it. In implementations, they could be the super token contract itself, or in GDA case it could be the GDA agreement contract itself, hypothetically it could be an address of its own such as 0x69.
+
+```haskell
+forall a b. (Account a, BufferAccount b)  => sum(flowBufferAmount(a)) == availableBalance(b)
+```
