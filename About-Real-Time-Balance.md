@@ -75,6 +75,8 @@ forall a. Account a => sum(avb +  (d > od ? d - od : 0)) == totalSupply
 forall a. Account a => sum(availableBalance(a)) == 0
 ```
 
+Notably, a special "minter account" should have negative balance in order to make this work.
+
 **Netflow Sum Invariance**
 
 
