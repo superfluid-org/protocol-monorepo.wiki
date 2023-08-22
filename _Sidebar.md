@@ -14,6 +14,8 @@
   * [[Dev Process: Branch Policy]]
   * [[Superfluid GitHub Actions Deep Dive]]
   * [[NPM Package Release Process]]
+  * [[Smart Contracts Version Tagging]]
+  * [[Smart Contracts Incremental Deployment Technique]]
 * Protocol EVMv1 Technical Notes
   * [[Superfluid Protocol V1 Overview]]
   * [[Superfluid Host Overview]]
