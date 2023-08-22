@@ -2,6 +2,8 @@ In order to maintain a large matrix of supported networks, it is important for t
 
 ## Resolver-based Deployment Tagging
 
+Status: Being Implemented
+
 How it works: it is set as a deployment completion flag after each deployment workflow.
 
 Resolver key/value schema:
@@ -10,6 +12,8 @@ Resolver key/value schema:
 Comment on robustness: currently there is not work-in-progress tagging, hence it may leave the deployment info in a unreliable state. But we take conscious shortcut here by aiming for the completion of the deployment workflow diligently.
 
 ## Embedded Version Tags
+
+Status: Ideation
 
 How it looks like: a templated version string embedded in source code (could be part of the immutable too), which can be invisible to local development, while it is enforced during the build process.
 
