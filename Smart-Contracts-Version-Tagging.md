@@ -9,7 +9,7 @@ Resolver key/value schema:
 
 Comment on robustness: currently there is not work-in-progress tagging, hence it may leave the deployment info in a unreliable state. But we take conscious shortcut here by aiming for the completion of the deployment workflow diligently.
 
-## In-source
+## Embedded Version Tags
 
 Advantage: resolver-independent, and may be better for ecosystem-wide promotion.
 
