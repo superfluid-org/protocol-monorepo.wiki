@@ -11,6 +11,6 @@ Comment on robustness: currently there is not work-in-progress tagging, hence it
 
 ## Embedded Version Tags
 
-Advantage: resolver-independent, and may be better for ecosystem-wide promotion.
-
 How it looks like: a templated version string embedded in source code (could be part of the immutable too), which can be invisible to local development, while it is enforced during the build process.
+
+Advantage: resolver-independent, and may be better for ecosystem-wide promotion.
