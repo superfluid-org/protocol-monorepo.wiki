@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<title>Functional Programming in Solidity (v2)</title>
+<title>Functional Programming in Solidity</title>
 <meta name="author" content="Miao, ZhiCheng (@hellwolf) / Superfluid"/>
 <meta name="description" content=""/>
 <meta name="keywords" content=""/>
@@ -30,7 +30,7 @@
 <body>
 <div class="reveal">
 <div class="slides">
-<section id="sec-title-slide" data-background="../images/sf-slide-dark2022-bg1.png"><h1 class="title">Functional Programming in Solidity (v2)</h1><p class="subtitle">EthPrague 2023</p>
+<section id="sec-title-slide" data-background="../images/sf-slide-dark2022-bg1.png"><h1 class="title">Functional Programming in Solidity</h1><p class="subtitle">EthWarsaw 2023, 2nd Version</p>
 <h2 class="author">Miao, ZhiCheng (@hellwolf) / Superfluid</h2>
 </section>
 <aside class="notes">
@@ -50,7 +50,12 @@
 
 <tr>
 <td class="org-right">2023-06-09</td>
-<td class="org-left">v2 rewrite for EthPrague  2023</td>
+<td class="org-left">v2 rewrite for EthPrague 2023.</td>
+</tr>
+
+<tr>
+<td class="org-right">2023-08-31</td>
+<td class="org-left">EthWarsaw 2023 review.</td>
 </tr>
 </tbody>
 </table>
@@ -58,8 +63,8 @@
 </aside>
 
 <section>
-<section id="slide-orgc5ccd29" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="orgc5ccd29">The Goals of The Talk</h2>
+<section id="slide-org4347af8" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org4347af8">The Goals of The Talk</h2>
 <ul>
 <li>Demonstrate the possibility of limited functional programming in Solidity.</li>
 <li>Show case an example of using this paradigm to build super token.</li>
@@ -69,19 +74,19 @@
 </section>
 </section>
 <section>
-<section id="slide-org35030eb" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="org35030eb">An Quick Example</h2>
+<section id="slide-org2b4e918" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org2b4e918">An Quick Example</h2>
 <div class="org-src-container">
 
-<pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">_doFlow</span>(<span style="color: #8cc4ff;">bytes</span> <span style="color: #b4fa70;">memory</span> eff,
-                 <span style="color: #8cc4ff;">address</span> from, <span style="color: #8cc4ff;">address</span> to, <span style="color: #8cc4ff;">bytes32</span> flowHash, FlowRate flowRate,
+<pre  class="src src-solidity"   ><code trim><span style="color: #F0DFAF; font-weight: bold;">function</span> <span style="color: #93E0E3;">_doFlow</span>(<span style="color: #7CB8BB;">bytes</span> <span style="color: #F0DFAF; font-weight: bold;">memory</span> eff,
+                 <span style="color: #7CB8BB;">address</span> from, <span style="color: #7CB8BB;">address</span> to, <span style="color: #7CB8BB;">bytes32</span> flowHash, FlowRate flowRate,
                  Time t)
-    <span style="color: #b4fa70;">internal</span> <span style="color: #b4fa70;">returns</span> (<span style="color: #8cc4ff;">bytes</span> <span style="color: #b4fa70;">memory</span>)
+    <span style="color: #F0DFAF; font-weight: bold;">internal</span> <span style="color: #F0DFAF; font-weight: bold;">returns</span> (<span style="color: #7CB8BB;">bytes</span> <span style="color: #F0DFAF; font-weight: bold;">memory</span>)
 {
-    <span style="color: #b4fa70;">if</span> (from == to) <span style="color: #b4fa70;">return</span> eff; <span style="color: #73d216;">// </span><span style="color: #73d216;">short circuit</span>
+    <span style="color: #F0DFAF; font-weight: bold;">if</span> (from == to) <span style="color: #F0DFAF; font-weight: bold;">return</span> eff; <span style="color: #5F7F5F;">// </span><span style="color: #7F9F7F;">short circuit</span>
     FlowRate flowRateDelta = flowRate - _getFlowRate(eff, flowHash);
-    BasicParticle <span style="color: #b4fa70;">memory</span> a = _getUIndex(eff, from);
-    BasicParticle <span style="color: #b4fa70;">memory</span> b = _getUIndex(eff, to);
+    BasicParticle <span style="color: #F0DFAF; font-weight: bold;">memory</span> a = _getUIndex(eff, from);
+    BasicParticle <span style="color: #F0DFAF; font-weight: bold;">memory</span> b = _getUIndex(eff, to);
 
     (a, b) = a.shift_flow2b(b, flowRateDelta, t);
 
@@ -89,20 +94,20 @@
     eff = _setUIndex(eff, to, b);
     eff = _setFlowInfo(eff, flowHash, from, to, flowRate, flowRateDelta);
 
-    <span style="color: #b4fa70;">return</span> eff;
+    <span style="color: #F0DFAF; font-weight: bold;">return</span> eff;
 }
 </code></pre>
 </div>
 </section>
 </section>
 <section>
-<section id="slide-orgca3c383" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="orgca3c383">What Is Functional Programming</h2>
-<div class="outline-text-2" id="text-orgca3c383">
+<section id="slide-orgfb8a272" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgfb8a272">What Is Functional Programming</h2>
+<div class="outline-text-2" id="text-orgfb8a272">
 </div>
 </section>
-<section id="slide-orgf54afe7" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orgf54afe7">More "What", Less "How"</h3>
+<section id="slide-orge0e382d" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orge0e382d">More "What", Less "How"</h3>
 <ul>
 <li class="fragment roll-in">Implement as much code as possible in data definition, equations and logical formulas (properties).</li>
 <li class="fragment roll-in">For these code, strictly pure functions are your friends because of <i>referential transparency</i> (same input, same
@@ -110,8 +115,8 @@ output!</li>
 
 </ul>
 </section>
-<section id="slide-org1ebb9a8" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org1ebb9a8">Defer Side Effects</h3>
+<section id="slide-org8e17888" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org8e17888">Defer Side Effects</h3>
 <ul>
 <li class="fragment roll-in">Common side effects:
 <ul>
@@ -137,13 +142,13 @@ output!</li>
 </section>
 </section>
 <section>
-<section id="slide-orgacb41d1" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="orgacb41d1">Why Functional Programming</h2>
-<div class="outline-text-2" id="text-orgacb41d1">
+<section id="slide-org9ac8007" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org9ac8007">Why Functional Programming</h2>
+<div class="outline-text-2" id="text-org9ac8007">
 </div>
 </section>
-<section id="slide-org0158563" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org0158563">"Hughes, J., 1989. Why functional programming matters."</h3>
+<section id="slide-orgf9fbc47" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgf9fbc47">"Hughes, J., 1989. Why functional programming matters."</h3>
 <ul>
 <li class="fragment roll-in">The gateway drug.</li>
 <li class="fragment roll-in">"As software becomes more and more complex, it is more and more important to structure it well. Well-structured
@@ -153,8 +158,8 @@ programming costs"</li>
 
 </ul>
 </section>
-<section id="slide-org88a4bdc" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org88a4bdc">Best Way to Structure Smart Contracts</h3>
+<section id="slide-orgd616c6a" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgd616c6a">Best Way to Structure Smart Contracts</h3>
 <ul>
 <li class="fragment roll-in">As an addition to extensive testing, and perhaps limited post-production formal verification.</li>
 <li class="fragment roll-in">"More Correctness" by construction.</li>
@@ -163,8 +168,8 @@ programming costs"</li>
 </section>
 </section>
 <section>
-<section id="slide-org58773a4" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="org58773a4">What About Solidity</h2>
+<section id="slide-orgbacb4c3" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgbacb4c3">What About Solidity</h2>
 <p>
 Solidity is no where near being able to express all functional programming ideas, but we can emulate some ideas.
 </p>
@@ -173,60 +178,60 @@ Solidity is no where near being able to express all functional programming ideas
 Here are some techniques:
 </p>
 </section>
-<section id="slide-orgbf530c6" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orgbf530c6">Custom Types</h3>
+<section id="slide-org88a9d24" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org88a9d24">Custom Types</h3>
 <ul>
 <li>Using custom types to wrap numerical values,</li>
 <li>and operator overloading (since 0.8.19).</li>
 
 </ul>
 </section>
-<section id="slide-org6135b84" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org6135b84">An Example</h4>
+<section id="slide-org5d50886" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org5d50886">An Example</h4>
 <div class="org-src-container">
 
-<pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">type</span> <span style="color: #fcaf3e;">FlowRate</span> <span style="color: #b4fa70;">is</span> <span style="color: #8cc4ff;">int128</span>;
+<pre  class="src src-solidity"   ><code trim><span style="color: #F0DFAF; font-weight: bold;">type</span> <span style="color: #DFAF8F;">FlowRate</span> <span style="color: #F0DFAF; font-weight: bold;">is</span> <span style="color: #7CB8BB;">int128</span>;
 
-<span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">mt_r_add_r</span>(FlowRate a, FlowRate b) <span style="color: #b4fa70;">pure</span> <span style="color: #b4fa70;">returns</span> (FlowRate) {
-    <span style="color: #b4fa70;">return</span> FlowRate.wrap(FlowRate.unwrap(a) + FlowRate.unwrap(b));
+<span style="color: #F0DFAF; font-weight: bold;">function</span> <span style="color: #93E0E3;">mt_r_add_r</span>(FlowRate a, FlowRate b) <span style="color: #F0DFAF; font-weight: bold;">pure</span> <span style="color: #F0DFAF; font-weight: bold;">returns</span> (FlowRate) {
+    <span style="color: #F0DFAF; font-weight: bold;">return</span> FlowRate.wrap(FlowRate.unwrap(a) + FlowRate.unwrap(b));
 }
 
-<span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">mt_r_sub_r</span>(FlowRate a, FlowRate b) <span style="color: #b4fa70;">pure</span> <span style="color: #b4fa70;">returns</span> (FlowRate) {
-    <span style="color: #b4fa70;">return</span> FlowRate.wrap(FlowRate.unwrap(a) - FlowRate.unwrap(b));
+<span style="color: #F0DFAF; font-weight: bold;">function</span> <span style="color: #93E0E3;">mt_r_sub_r</span>(FlowRate a, FlowRate b) <span style="color: #F0DFAF; font-weight: bold;">pure</span> <span style="color: #F0DFAF; font-weight: bold;">returns</span> (FlowRate) {
+    <span style="color: #F0DFAF; font-weight: bold;">return</span> FlowRate.wrap(FlowRate.unwrap(a) - FlowRate.unwrap(b));
 }
 
-<span style="color: #b4fa70;">using</span> { mt_r_add_r <span style="color: #b4fa70;">as</span> +, mt_r_sub_r <span style="color: #b4fa70;">as</span> - } <span style="color: #b4fa70;">for</span> FlowRate global;
+<span style="color: #F0DFAF; font-weight: bold;">using</span> { mt_r_add_r <span style="color: #F0DFAF; font-weight: bold;">as</span> +, mt_r_sub_r <span style="color: #F0DFAF; font-weight: bold;">as</span> - } <span style="color: #F0DFAF; font-weight: bold;">for</span> FlowRate global;
 </code></pre>
 </div>
 </section>
-<section id="slide-org4374f88" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org4374f88">Using Additional Library for Mixed-Types Operators</h4>
+<section id="slide-orgddef5e0" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgddef5e0">Using Additional Library for Mixed-Types Operators</h4>
 <div class="org-src-container">
 
-<pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">library</span> <span style="color: #fcaf3e;">AdditionalMonetaryTypeHelpers</span> {
-    <span style="color: #73d216;">//</span><span style="color: #73d216;">...</span>
-    <span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">inv</span>(FlowRate r) <span style="color: #b4fa70;">internal</span> <span style="color: #b4fa70;">pure</span> <span style="color: #b4fa70;">returns</span> (FlowRate) {
-        <span style="color: #b4fa70;">return</span> FlowRate.wrap(-FlowRate.unwrap(r));
+<pre  class="src src-solidity"   ><code trim><span style="color: #F0DFAF; font-weight: bold;">library</span> <span style="color: #DFAF8F;">AdditionalMonetaryTypeHelpers</span> {
+    <span style="color: #5F7F5F;">//</span><span style="color: #7F9F7F;">...</span>
+    <span style="color: #F0DFAF; font-weight: bold;">function</span> <span style="color: #93E0E3;">inv</span>(FlowRate r) <span style="color: #F0DFAF; font-weight: bold;">internal</span> <span style="color: #F0DFAF; font-weight: bold;">pure</span> <span style="color: #F0DFAF; font-weight: bold;">returns</span> (FlowRate) {
+        <span style="color: #F0DFAF; font-weight: bold;">return</span> FlowRate.wrap(-FlowRate.unwrap(r));
     }
-    <span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">mul</span>(FlowRate r, Time t) <span style="color: #b4fa70;">internal</span> <span style="color: #b4fa70;">pure</span> <span style="color: #b4fa70;">returns</span> (Value) {
-        <span style="color: #b4fa70;">return</span> Value.wrap(FlowRate.unwrap(r) * <span style="color: #8cc4ff;">int</span>(<span style="color: #8cc4ff;">uint</span>(Time.unwrap(t))));
+    <span style="color: #F0DFAF; font-weight: bold;">function</span> <span style="color: #93E0E3;">mul</span>(FlowRate r, Time t) <span style="color: #F0DFAF; font-weight: bold;">internal</span> <span style="color: #F0DFAF; font-weight: bold;">pure</span> <span style="color: #F0DFAF; font-weight: bold;">returns</span> (Value) {
+        <span style="color: #F0DFAF; font-weight: bold;">return</span> Value.wrap(FlowRate.unwrap(r) * <span style="color: #7CB8BB;">int</span>(<span style="color: #7CB8BB;">uint</span>(Time.unwrap(t))));
     }
-    <span style="color: #73d216;">//</span><span style="color: #73d216;">...</span>
+    <span style="color: #5F7F5F;">//</span><span style="color: #7F9F7F;">...</span>
 }
-<span style="color: #b4fa70;">using</span> AdditionalMonetaryTypeHelpers <span style="color: #b4fa70;">for</span> Time global;
-<span style="color: #b4fa70;">using</span> AdditionalMonetaryTypeHelpers <span style="color: #b4fa70;">for</span> Value global;
-<span style="color: #b4fa70;">using</span> AdditionalMonetaryTypeHelpers <span style="color: #b4fa70;">for</span> Unit global;
-<span style="color: #b4fa70;">using</span> AdditionalMonetaryTypeHelpers <span style="color: #b4fa70;">for</span> FlowRate global;
+<span style="color: #F0DFAF; font-weight: bold;">using</span> AdditionalMonetaryTypeHelpers <span style="color: #F0DFAF; font-weight: bold;">for</span> Time global;
+<span style="color: #F0DFAF; font-weight: bold;">using</span> AdditionalMonetaryTypeHelpers <span style="color: #F0DFAF; font-weight: bold;">for</span> Value global;
+<span style="color: #F0DFAF; font-weight: bold;">using</span> AdditionalMonetaryTypeHelpers <span style="color: #F0DFAF; font-weight: bold;">for</span> Unit global;
+<span style="color: #F0DFAF; font-weight: bold;">using</span> AdditionalMonetaryTypeHelpers <span style="color: #F0DFAF; font-weight: bold;">for</span> FlowRate global;
 </code></pre>
 </div>
 </section>
-<section id="slide-org0a480be" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org0a480be">"Strictly" Pure Functions</h3>
-<div class="outline-text-3" id="text-org0a480be">
+<section id="slide-org3a1df7b" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org3a1df7b">"Strictly" Pure Functions</h3>
+<div class="outline-text-3" id="text-org3a1df7b">
 </div>
 </section>
-<section id="slide-org63611b9" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org63611b9">"Strictly Pure":</h4>
+<section id="slide-org17b550b" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org17b550b">"Strictly Pure":</h4>
 <ul>
 <li><b>NB!</b> References types passed with the "memory" keyword can be modified by pure functions!</li>
 <li>We use clone semantics rigorously to support even purer solidity functions.</li>
@@ -235,9 +240,9 @@ Here are some techniques:
 
 <div class="org-src-container">
 
-<pre  class="src src-solidity"   ><code trim><span style="color: #73d216;">/// </span><span style="color: #73d216;">Pure data clone function.</span>
-<span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">clone</span>(BasicParticle <span style="color: #b4fa70;">memory</span> a) <span style="color: #b4fa70;">internal</span> <span style="color: #b4fa70;">pure</span>
-    <span style="color: #b4fa70;">returns</span> (BasicParticle <span style="color: #b4fa70;">memory</span> b)
+<pre  class="src src-solidity"   ><code trim><span style="color: #5F7F5F;">/// </span><span style="color: #7F9F7F;">Pure data clone function.</span>
+<span style="color: #F0DFAF; font-weight: bold;">function</span> <span style="color: #93E0E3;">clone</span>(BasicParticle <span style="color: #F0DFAF; font-weight: bold;">memory</span> a) <span style="color: #F0DFAF; font-weight: bold;">internal</span> <span style="color: #F0DFAF; font-weight: bold;">pure</span>
+    <span style="color: #F0DFAF; font-weight: bold;">returns</span> (BasicParticle <span style="color: #F0DFAF; font-weight: bold;">memory</span> b)
 {
     b._settled_at = a._settled_at;
     b._settled_value = a._settled_value;
@@ -250,20 +255,20 @@ Here are some techniques:
 Note the boilerplate needed. There is no general way to do "memcpy" in Solidity (lack of sizeof and a EVM opcode?).
 </p>
 </section>
-<section id="slide-orgf3b14da" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="orgf3b14da">An Example</h4>
+<section id="slide-orgf2a30a1" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgf2a30a1">An Example</h4>
 <div class="org-src-container">
 
-<pre  class="src src-solidity"   ><code trim><span style="color: #73d216;">/// </span><span style="color: #73d216;">Monetary unit rtb function for basic particle/universal index.</span>
-<span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">rtb</span>(BasicParticle <span style="color: #b4fa70;">memory</span> a, Time t) <span style="color: #b4fa70;">internal</span> <span style="color: #b4fa70;">pure</span>
-    <span style="color: #b4fa70;">returns</span> (Value v)
+<pre  class="src src-solidity"   ><code trim><span style="color: #5F7F5F;">/// </span><span style="color: #7F9F7F;">Monetary unit rtb function for basic particle/universal index.</span>
+<span style="color: #F0DFAF; font-weight: bold;">function</span> <span style="color: #93E0E3;">rtb</span>(BasicParticle <span style="color: #F0DFAF; font-weight: bold;">memory</span> a, Time t) <span style="color: #F0DFAF; font-weight: bold;">internal</span> <span style="color: #F0DFAF; font-weight: bold;">pure</span>
+    <span style="color: #F0DFAF; font-weight: bold;">returns</span> (Value v)
 {
-    <span style="color: #b4fa70;">return</span> a._flow_rate.mul(t - a._settled_at) + a._settled_value;
+    <span style="color: #F0DFAF; font-weight: bold;">return</span> a._flow_rate.mul(t - a._settled_at) + a._settled_value;
 }
 
-<span style="color: #73d216;">/// </span><span style="color: #73d216;">Monetary unit settle function for basic particle/universal index.</span>
-<span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">settle</span>(BasicParticle <span style="color: #b4fa70;">memory</span> a, Time t) <span style="color: #b4fa70;">internal</span> <span style="color: #b4fa70;">pure</span>
-    <span style="color: #b4fa70;">returns</span> (BasicParticle <span style="color: #b4fa70;">memory</span> b)
+<span style="color: #5F7F5F;">/// </span><span style="color: #7F9F7F;">Monetary unit settle function for basic particle/universal index.</span>
+<span style="color: #F0DFAF; font-weight: bold;">function</span> <span style="color: #93E0E3;">settle</span>(BasicParticle <span style="color: #F0DFAF; font-weight: bold;">memory</span> a, Time t) <span style="color: #F0DFAF; font-weight: bold;">internal</span> <span style="color: #F0DFAF; font-weight: bold;">pure</span>
+    <span style="color: #F0DFAF; font-weight: bold;">returns</span> (BasicParticle <span style="color: #F0DFAF; font-weight: bold;">memory</span> b)
 {
     b = a.clone();
     b._settled_value = rtb(a, t);
@@ -272,24 +277,24 @@ Note the boilerplate needed. There is no general way to do "memcpy" in Solidity 
 </code></pre>
 </div>
 </section>
-<section id="slide-org901b184" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org901b184">Tests Generation With Function Pointers</h3>
-<div class="outline-text-3" id="text-org901b184">
+<section id="slide-orge020fd9" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orge020fd9">Tests Generation With Function Pointers</h3>
+<div class="outline-text-3" id="text-orge020fd9">
 </div>
 </section>
-<section id="slide-org8582b59" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org8582b59">Define the Test Generator</h4>
+<section id="slide-orgec4fab0" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgec4fab0">Define the Test Generator</h4>
 <div class="org-src-container">
 
-<pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">run_uu_test</span>(<span style="color: #8cc4ff;">uint16</span> m1, <span style="color: #8cc4ff;">int64</span> x1, <span style="color: #8cc4ff;">uint16</span> m2, <span style="color: #8cc4ff;">int64</span> x2, <span style="color: #8cc4ff;">uint16</span> m3,
-                     <span style="color: #b4fa70;">function</span> (BasicParticle <span style="color: #b4fa70;">memory</span>, BasicParticle <span style="color: #b4fa70;">memory</span>, Time, <span style="color: #8cc4ff;">int64</span>)
-                         <span style="color: #b4fa70;">internal</span> <span style="color: #b4fa70;">pure</span>
-                         <span style="color: #b4fa70;">returns</span> (BasicParticle <span style="color: #b4fa70;">memory</span>, BasicParticle <span style="color: #b4fa70;">memory</span>) op1,
-                     <span style="color: #b4fa70;">function</span> (BasicParticle <span style="color: #b4fa70;">memory</span>, BasicParticle <span style="color: #b4fa70;">memory</span>, Time, <span style="color: #8cc4ff;">int64</span>)
-                         <span style="color: #b4fa70;">internal</span> <span style="color: #b4fa70;">pure</span>
-                         <span style="color: #b4fa70;">returns</span> (BasicParticle <span style="color: #b4fa70;">memory</span>, BasicParticle <span style="color: #b4fa70;">memory</span>) op2
-                    ) <span style="color: #b4fa70;">internal</span> {
-    UU_Test_Data <span style="color: #b4fa70;">memory</span> d;
+<pre  class="src src-solidity"   ><code trim><span style="color: #F0DFAF; font-weight: bold;">function</span> <span style="color: #93E0E3;">run_uu_test</span>(<span style="color: #7CB8BB;">uint16</span> m1, <span style="color: #7CB8BB;">int64</span> x1, <span style="color: #7CB8BB;">uint16</span> m2, <span style="color: #7CB8BB;">int64</span> x2, <span style="color: #7CB8BB;">uint16</span> m3,
+                     <span style="color: #F0DFAF; font-weight: bold;">function</span> (BasicParticle <span style="color: #F0DFAF; font-weight: bold;">memory</span>, BasicParticle <span style="color: #F0DFAF; font-weight: bold;">memory</span>, Time, <span style="color: #7CB8BB;">int64</span>)
+                         <span style="color: #F0DFAF; font-weight: bold;">internal</span> <span style="color: #F0DFAF; font-weight: bold;">pure</span>
+                         <span style="color: #F0DFAF; font-weight: bold;">returns</span> (BasicParticle <span style="color: #F0DFAF; font-weight: bold;">memory</span>, BasicParticle <span style="color: #F0DFAF; font-weight: bold;">memory</span>) op1,
+                     <span style="color: #F0DFAF; font-weight: bold;">function</span> (BasicParticle <span style="color: #F0DFAF; font-weight: bold;">memory</span>, BasicParticle <span style="color: #F0DFAF; font-weight: bold;">memory</span>, Time, <span style="color: #7CB8BB;">int64</span>)
+                         <span style="color: #F0DFAF; font-weight: bold;">internal</span> <span style="color: #F0DFAF; font-weight: bold;">pure</span>
+                         <span style="color: #F0DFAF; font-weight: bold;">returns</span> (BasicParticle <span style="color: #F0DFAF; font-weight: bold;">memory</span>, BasicParticle <span style="color: #F0DFAF; font-weight: bold;">memory</span>) op2
+                    ) <span style="color: #F0DFAF; font-weight: bold;">internal</span> {
+    UU_Test_Data <span style="color: #F0DFAF; font-weight: bold;">memory</span> d;
     d.t1 = Time.wrap(m1);
     d.t2 = d.t1 + Time.wrap(m2);
     d.t3 = d.t2 + Time.wrap(m3);
@@ -301,20 +306,20 @@ Note the boilerplate needed. There is no general way to do "memcpy" in Solidity 
 </code></pre>
 </div>
 </section>
-<section id="slide-orgc2484a5" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="orgc2484a5">Generate Tests</h4>
+<section id="slide-org3c9c110" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org3c9c110">Generate Tests</h4>
 <div class="org-src-container">
 
-<pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">test_uu_ss</span>(<span style="color: #8cc4ff;">uint16</span> m1, <span style="color: #8cc4ff;">int64</span> x1, <span style="color: #8cc4ff;">uint16</span> m2, <span style="color: #8cc4ff;">int64</span> x2, <span style="color: #8cc4ff;">uint16</span> m3) <span style="color: #b4fa70;">external</span> {
+<pre  class="src src-solidity"   ><code trim><span style="color: #F0DFAF; font-weight: bold;">function</span> <span style="color: #93E0E3;">test_uu_ss</span>(<span style="color: #7CB8BB;">uint16</span> m1, <span style="color: #7CB8BB;">int64</span> x1, <span style="color: #7CB8BB;">uint16</span> m2, <span style="color: #7CB8BB;">int64</span> x2, <span style="color: #7CB8BB;">uint16</span> m3) <span style="color: #F0DFAF; font-weight: bold;">external</span> {
     run_uu_test(m1, x1, m2, x2, m3, uu_shift2, uu_shift2);
 }
-<span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">test_uu_ff</span>(<span style="color: #8cc4ff;">uint16</span> m1, <span style="color: #8cc4ff;">int64</span> r1, <span style="color: #8cc4ff;">uint16</span> m2, <span style="color: #8cc4ff;">int64</span> r2, <span style="color: #8cc4ff;">uint16</span> m3) <span style="color: #b4fa70;">external</span> {
+<span style="color: #F0DFAF; font-weight: bold;">function</span> <span style="color: #93E0E3;">test_uu_ff</span>(<span style="color: #7CB8BB;">uint16</span> m1, <span style="color: #7CB8BB;">int64</span> r1, <span style="color: #7CB8BB;">uint16</span> m2, <span style="color: #7CB8BB;">int64</span> r2, <span style="color: #7CB8BB;">uint16</span> m3) <span style="color: #F0DFAF; font-weight: bold;">external</span> {
     run_uu_test(m1, r1, m2, r2, m3, uu_flow2, uu_flow2);
 }
-<span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">test_uu_fs</span>(<span style="color: #8cc4ff;">uint16</span> m1, <span style="color: #8cc4ff;">int64</span> r1, <span style="color: #8cc4ff;">uint16</span> m2, <span style="color: #8cc4ff;">int64</span> x2, <span style="color: #8cc4ff;">uint16</span> m3) <span style="color: #b4fa70;">external</span> {
+<span style="color: #F0DFAF; font-weight: bold;">function</span> <span style="color: #93E0E3;">test_uu_fs</span>(<span style="color: #7CB8BB;">uint16</span> m1, <span style="color: #7CB8BB;">int64</span> r1, <span style="color: #7CB8BB;">uint16</span> m2, <span style="color: #7CB8BB;">int64</span> x2, <span style="color: #7CB8BB;">uint16</span> m3) <span style="color: #F0DFAF; font-weight: bold;">external</span> {
     run_uu_test(m1, r1, m2, x2, m3, uu_flow2, uu_shift2);
 }
-<span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">test_uu_sf</span>(<span style="color: #8cc4ff;">uint16</span> m1, <span style="color: #8cc4ff;">int64</span> x1, <span style="color: #8cc4ff;">uint16</span> m2, <span style="color: #8cc4ff;">int64</span> r2, <span style="color: #8cc4ff;">uint16</span> m3) <span style="color: #b4fa70;">external</span> {
+<span style="color: #F0DFAF; font-weight: bold;">function</span> <span style="color: #93E0E3;">test_uu_sf</span>(<span style="color: #7CB8BB;">uint16</span> m1, <span style="color: #7CB8BB;">int64</span> x1, <span style="color: #7CB8BB;">uint16</span> m2, <span style="color: #7CB8BB;">int64</span> r2, <span style="color: #7CB8BB;">uint16</span> m3) <span style="color: #F0DFAF; font-weight: bold;">external</span> {
     run_uu_test(m1, x1, m2, r2, m3, uu_shift2, uu_flow2);
 }
 </code></pre>
@@ -322,29 +327,29 @@ Note the boilerplate needed. There is no general way to do "memcpy" in Solidity 
 </section>
 </section>
 <section>
-<section id="slide-org51b8e95" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="org51b8e95">A Play Book</h2>
-<div class="outline-text-2" id="text-org51b8e95">
+<section id="slide-orga1bdbbc" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orga1bdbbc">A Play Book</h2>
+<div class="outline-text-2" id="text-orga1bdbbc">
 </div>
 </section>
-<section id="slide-org30bf0b6" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org30bf0b6">Define Data</h3>
+<section id="slide-org9c66327" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org9c66327">Define Data</h3>
 <div class="org-src-container">
 
-<pre  class="src src-solidity"   ><code trim><span style="color: #73d216;">/**</span>
-<span style="color: #73d216;"> * @title Basic particle: the building block for payment primitives.</span>
-<span style="color: #73d216;"> */</span>
-<span style="color: #b4fa70;">struct</span> <span style="color: #fcaf3e;">BasicParticle</span> {
+<pre  class="src src-solidity"   ><code trim><span style="color: #5F7F5F;">/**</span>
+<span style="color: #7F9F7F;"> * @title Basic particle: the building block for payment primitives.</span>
+<span style="color: #5F7F5F;"> */</span>
+<span style="color: #F0DFAF; font-weight: bold;">struct</span> <span style="color: #DFAF8F;">BasicParticle</span> {
     Time     _settled_at;
     FlowRate _flow_rate;
     Value    _settled_value;
 }
 
-<span style="color: #73d216;">/// </span><span style="color: #73d216;">Pure data clone function.</span>
-<span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">clone</span>(BasicParticle <span style="color: #b4fa70;">memory</span> a ) <span style="color: #b4fa70;">internal</span> <span style="color: #b4fa70;">pure</span>
-    <span style="color: #b4fa70;">returns</span> (BasicParticle <span style="color: #b4fa70;">memory</span> b)
+<span style="color: #5F7F5F;">/// </span><span style="color: #7F9F7F;">Pure data clone function.</span>
+<span style="color: #F0DFAF; font-weight: bold;">function</span> <span style="color: #93E0E3;">clone</span>(BasicParticle <span style="color: #F0DFAF; font-weight: bold;">memory</span> a ) <span style="color: #F0DFAF; font-weight: bold;">internal</span> <span style="color: #F0DFAF; font-weight: bold;">pure</span>
+    <span style="color: #F0DFAF; font-weight: bold;">returns</span> (BasicParticle <span style="color: #F0DFAF; font-weight: bold;">memory</span> b)
 {
-    <span style="color: #73d216;">// </span><span style="color: #73d216;">TODO memcpy</span>
+    <span style="color: #5F7F5F;">// </span><span style="color: #7F9F7F;">TODO memcpy</span>
     b._settled_at = a._settled_at;
     b._flow_rate = a._flow_rate;
     b._settled_value = a._settled_value;
@@ -352,19 +357,19 @@ Note the boilerplate needed. There is no general way to do "memcpy" in Solidity 
 </code></pre>
 </div>
 </section>
-<section id="slide-org6553c8a" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org6553c8a">Create "Strictly" Pure Functions for the Data</h3>
+<section id="slide-org135aabd" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org135aabd">Create "Strictly" Pure Functions for the Data</h3>
 <div class="org-src-container">
 
-<pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">shift1</span>(BasicParticle <span style="color: #b4fa70;">memory</span> a, Value x) <span style="color: #b4fa70;">internal</span> <span style="color: #b4fa70;">pure</span>
-    <span style="color: #b4fa70;">returns</span> (BasicParticle <span style="color: #b4fa70;">memory</span> b)
+<pre  class="src src-solidity"   ><code trim><span style="color: #F0DFAF; font-weight: bold;">function</span> <span style="color: #93E0E3;">shift1</span>(BasicParticle <span style="color: #F0DFAF; font-weight: bold;">memory</span> a, Value x) <span style="color: #F0DFAF; font-weight: bold;">internal</span> <span style="color: #F0DFAF; font-weight: bold;">pure</span>
+    <span style="color: #F0DFAF; font-weight: bold;">returns</span> (BasicParticle <span style="color: #F0DFAF; font-weight: bold;">memory</span> b)
 {
     b = a.clone();
     b._settled_value = b._settled_value + x;
 }
 
-<span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">flow1</span>(BasicParticle <span style="color: #b4fa70;">memory</span> a, FlowRate r) <span style="color: #b4fa70;">internal</span> <span style="color: #b4fa70;">pure</span>
-    <span style="color: #b4fa70;">returns</span> (BasicParticle <span style="color: #b4fa70;">memory</span> b)
+<span style="color: #F0DFAF; font-weight: bold;">function</span> <span style="color: #93E0E3;">flow1</span>(BasicParticle <span style="color: #F0DFAF; font-weight: bold;">memory</span> a, FlowRate r) <span style="color: #F0DFAF; font-weight: bold;">internal</span> <span style="color: #F0DFAF; font-weight: bold;">pure</span>
+    <span style="color: #F0DFAF; font-weight: bold;">returns</span> (BasicParticle <span style="color: #F0DFAF; font-weight: bold;">memory</span> b)
 {
     b = a.clone();
     b._flow_rate = r;
@@ -372,63 +377,63 @@ Note the boilerplate needed. There is no general way to do "memcpy" in Solidity 
 </code></pre>
 </div>
 </section>
-<section id="slide-orgde00c4d" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="orgde00c4d">Find Properties and Write Tests for These Functions</h3>
+<section id="slide-org76d63de" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org76d63de">Find Properties and Write Tests for These Functions</h3>
 <ul>
 <li>Mathematical laws that governs how these functions should work together.</li>
 <li>Tested through property testing, e.g. <i>foundry</i> fuzzing testing framework</li>
 
 </ul>
 </section>
-<section id="slide-org8fecc26" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org8fecc26">Example 1: settle idempotence</h4>
+<section id="slide-org8aabcee" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org8aabcee">Example 1: settle idempotence</h4>
 <p>
 \[ a.settle(t1).settled\_at() = t1 \]
 \[ a.settle(t1).settle(t1) = a.settle(t1) \]
 </p>
 <div class="org-src-container">
 
-<pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">test_u_settle_idempotence</span>(BasicParticle <span style="color: #b4fa70;">memory</span> p, <span style="color: #8cc4ff;">uint16</span> m) <span style="color: #b4fa70;">external</span> {
+<pre  class="src src-solidity"   ><code trim><span style="color: #F0DFAF; font-weight: bold;">function</span> <span style="color: #93E0E3;">test_u_settle_idempotence</span>(BasicParticle <span style="color: #F0DFAF; font-weight: bold;">memory</span> p, <span style="color: #7CB8BB;">uint16</span> m) <span style="color: #F0DFAF; font-weight: bold;">external</span> {
     limitToSafeParticle(p);
 
     Time t1 = p.settled_at() + Time.wrap(m);
-    BasicParticle <span style="color: #b4fa70;">memory</span> p1 = p.settle(t1);
-    BasicParticle <span style="color: #b4fa70;">memory</span> p2 = p1.settle(t1);
-    assertEq(p1.settled_at(), t1, <span style="color: #e9b96e;">"e1"</span>);
-    assertEq(p1, p2, <span style="color: #e9b96e;">"e2"</span>);
+    BasicParticle <span style="color: #F0DFAF; font-weight: bold;">memory</span> p1 = p.settle(t1);
+    BasicParticle <span style="color: #F0DFAF; font-weight: bold;">memory</span> p2 = p1.settle(t1);
+    assertEq(p1.settled_at(), t1, <span style="color: #CC9393;">"e1"</span>);
+    assertEq(p1, p2, <span style="color: #CC9393;">"e2"</span>);
 }
 </code></pre>
 </div>
 </section>
-<section id="slide-org990e1f5" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org990e1f5">Example 2: Monoid Associativity Laws</h4>
+<section id="slide-org0a1d784" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org0a1d784">Example 2: Monoid Associativity Laws</h4>
 <p>
 \[ (a \times b) \times c = a \times (b \times c) \]
 </p>
 <div class="org-src-container">
 
-<pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">test_u_monoid_assoc</span>(BasicParticle <span style="color: #b4fa70;">memory</span> p1, BasicParticle <span style="color: #b4fa70;">memory</span> p2, BasicParticle <span style="color: #b4fa70;">memory</span> p3) <span style="color: #b4fa70;">external</span> {
+<pre  class="src src-solidity"   ><code trim><span style="color: #F0DFAF; font-weight: bold;">function</span> <span style="color: #93E0E3;">test_u_monoid_assoc</span>(BasicParticle <span style="color: #F0DFAF; font-weight: bold;">memory</span> p1, BasicParticle <span style="color: #F0DFAF; font-weight: bold;">memory</span> p2, BasicParticle <span style="color: #F0DFAF; font-weight: bold;">memory</span> p3) <span style="color: #F0DFAF; font-weight: bold;">external</span> {
     limitToSafeParticle(p1);
     limitToSafeParticle(p2);
     limitToSafeParticle(p3);
-    assertEq(p1.mappend(p2).mappend(p3), p1.mappend(p2.mappend(p3)), <span style="color: #e9b96e;">"e2"</span>);
+    assertEq(p1.mappend(p2).mappend(p3), p1.mappend(p2.mappend(p3)), <span style="color: #CC9393;">"e2"</span>);
 }
 </code></pre>
 </div>
 </section>
-<section id="slide-org0ba5af1" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org0ba5af1">Stitching Things Together Using Side Effects</h3>
-<div class="outline-text-3" id="text-org0ba5af1">
+<section id="slide-orga9a6358" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orga9a6358">Stitching Things Together Using Side Effects</h3>
+<div class="outline-text-3" id="text-orga9a6358">
 </div>
 </section>
-<section id="slide-orgb7a7ff0" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="orgb7a7ff0">The M-Word</h4>
+<section id="slide-orgea6e403" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgea6e403">The M-Word</h4>
 <ul>
 <li><p>
 No one has managed to explain what is a monad.
 </p>
 
-<div id="org676da3b" class="figure">
+<div id="org36498d6" class="figure">
 <p><img src="what-is-monad.png" alt="what-is-monad.png" class="right inline" style="width: 300px" />
 </p>
 </div></li>
@@ -440,82 +445,90 @@ No one has managed to explain what is a monad.
 
 </ul>
 </section>
-<section id="slide-orga965f83" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="orga965f83">Use Abstract Contract</h4>
+<section id="slide-orgaaa5188" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgaaa5188">Use Abstract Contract</h4>
 <p>
 A way to emulate the concept of Monad in Solidity.
 </p>
 </section>
-<section id="slide-orgc3690d1" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="orgc3690d1">Use Abstract Contract (1) - Virtual Functions</h4>
+<section id="slide-org1e4f210" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org1e4f210">Use Abstract Contract (1) - Virtual Functions</h4>
 <p>
 Use Virtual functions deferring the implementations of side effects:
 </p>
 <div class="org-src-container">
 
-<pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">abstract</span> <span style="color: #b4fa70;">contract</span> <span style="color: #fcaf3e;">TokenMonad</span> {
-    <span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">_getUIndex</span>(<span style="color: #8cc4ff;">bytes</span> <span style="color: #b4fa70;">memory</span> eff, <span style="color: #8cc4ff;">address</span> owner)
-        <span style="color: #b4fa70;">virtual</span> <span style="color: #b4fa70;">internal</span> <span style="color: #b4fa70;">view</span> <span style="color: #b4fa70;">returns</span> (BasicParticle <span style="color: #b4fa70;">memory</span>);
-    <span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">_setUIndex</span>(<span style="color: #8cc4ff;">bytes</span> <span style="color: #b4fa70;">memory</span> eff, <span style="color: #8cc4ff;">address</span> owner, BasicParticle <span style="color: #b4fa70;">memory</span> p)
-        <span style="color: #b4fa70;">virtual</span> <span style="color: #b4fa70;">internal</span> <span style="color: #b4fa70;">returns</span> (<span style="color: #8cc4ff;">bytes</span> <span style="color: #b4fa70;">memory</span>);
+<pre  class="src src-solidity"   ><code trim><span style="color: #F0DFAF; font-weight: bold;">abstract</span> <span style="color: #F0DFAF; font-weight: bold;">contract</span> <span style="color: #DFAF8F;">TokenMonad</span> {
+    <span style="color: #F0DFAF; font-weight: bold;">function</span> <span style="color: #93E0E3;">_getUIndex</span>(<span style="color: #7CB8BB;">bytes</span> <span style="color: #F0DFAF; font-weight: bold;">memory</span> eff, <span style="color: #7CB8BB;">address</span> owner)
+        <span style="color: #F0DFAF; font-weight: bold;">virtual</span> <span style="color: #F0DFAF; font-weight: bold;">internal</span> <span style="color: #F0DFAF; font-weight: bold;">view</span> <span style="color: #F0DFAF; font-weight: bold;">returns</span> (BasicParticle <span style="color: #F0DFAF; font-weight: bold;">memory</span>);
+    <span style="color: #F0DFAF; font-weight: bold;">function</span> <span style="color: #93E0E3;">_setUIndex</span>(<span style="color: #7CB8BB;">bytes</span> <span style="color: #F0DFAF; font-weight: bold;">memory</span> eff, <span style="color: #7CB8BB;">address</span> owner, BasicParticle <span style="color: #F0DFAF; font-weight: bold;">memory</span> p)
+        <span style="color: #F0DFAF; font-weight: bold;">virtual</span> <span style="color: #F0DFAF; font-weight: bold;">internal</span> <span style="color: #F0DFAF; font-weight: bold;">returns</span> (<span style="color: #7CB8BB;">bytes</span> <span style="color: #F0DFAF; font-weight: bold;">memory</span>);
 }
 </code></pre>
 </div>
 </section>
-<section id="slide-org4212d07" data-background="../images/sf-slide-dark2022-bg1.png">
-<h4 id="org4212d07">Use Abstract Contract (2) - Effectful function</h4>
+<section id="slide-org7be0d64" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org7be0d64">Use Abstract Contract (2) - Effectful function</h4>
 <div class="org-src-container">
 
-<pre  class="src src-solidity"   ><code trim><span style="color: #b4fa70;">function</span> <span style="color: #fce94f;">_doFlow</span>(<span style="color: #8cc4ff;">bytes</span> <span style="color: #b4fa70;">memory</span> eff,
-                 <span style="color: #8cc4ff;">address</span> from, <span style="color: #8cc4ff;">address</span> to, <span style="color: #8cc4ff;">bytes32</span> flowHash, FlowRate flowRate,
+<pre  class="src src-solidity"   ><code trim><span style="color: #F0DFAF; font-weight: bold;">function</span> <span style="color: #93E0E3;">_doFlow</span>(<span style="color: #7CB8BB;">bytes</span> <span style="color: #F0DFAF; font-weight: bold;">memory</span> eff,
+                 <span style="color: #7CB8BB;">address</span> from, <span style="color: #7CB8BB;">address</span> to, <span style="color: #7CB8BB;">bytes32</span> flowHash, FlowRate flowRate,
                  Time t)
-    <span style="color: #b4fa70;">internal</span> <span style="color: #b4fa70;">returns</span> (<span style="color: #8cc4ff;">bytes</span> <span style="color: #b4fa70;">memory</span>)
+    <span style="color: #F0DFAF; font-weight: bold;">internal</span> <span style="color: #F0DFAF; font-weight: bold;">returns</span> (<span style="color: #7CB8BB;">bytes</span> <span style="color: #F0DFAF; font-weight: bold;">memory</span>)
 {
-    <span style="color: #b4fa70;">if</span> (from == to) <span style="color: #b4fa70;">return</span> eff; <span style="color: #73d216;">// </span><span style="color: #73d216;">short circuit</span>
-    <span style="color: #73d216;">// </span><span style="color: #73d216;">retrieving data</span>
+    <span style="color: #F0DFAF; font-weight: bold;">if</span> (from == to) <span style="color: #F0DFAF; font-weight: bold;">return</span> eff; <span style="color: #5F7F5F;">// </span><span style="color: #7F9F7F;">short circuit</span>
+    <span style="color: #5F7F5F;">// </span><span style="color: #7F9F7F;">retrieving data</span>
     FlowRate flowRateDelta = flowRate - _getFlowRate(eff, flowHash);
-    BasicParticle <span style="color: #b4fa70;">memory</span> a = _getUIndex(eff, from);
-    BasicParticle <span style="color: #b4fa70;">memory</span> b = _getUIndex(eff, to);
+    BasicParticle <span style="color: #F0DFAF; font-weight: bold;">memory</span> a = _getUIndex(eff, from);
+    BasicParticle <span style="color: #F0DFAF; font-weight: bold;">memory</span> b = _getUIndex(eff, to);
 
-    <span style="color: #73d216;">// </span><span style="color: #73d216;">applying data transformations</span>
+    <span style="color: #5F7F5F;">// </span><span style="color: #7F9F7F;">applying data transformations</span>
     (a, b) = a.shift_flow2b(b, flowRateDelta, t);
 
-    <span style="color: #73d216;">// </span><span style="color: #73d216;">applying updating side effects</span>
+    <span style="color: #5F7F5F;">// </span><span style="color: #7F9F7F;">applying updating side effects</span>
     eff = _setUIndex(eff, from, a);
     eff = _setUIndex(eff, to, b);
     eff = _setFlowInfo(eff, flowHash, from, to, flowRate, flowRateDelta);
 
-    <span style="color: #b4fa70;">return</span> eff;
+    <span style="color: #F0DFAF; font-weight: bold;">return</span> eff;
 }
 </code></pre>
 </div>
 </section>
-<section id="slide-org3fc06c9" data-background="../images/sf-slide-dark2022-bg1.png">
-<h3 id="org3fc06c9">Recap</h3>
+<section id="slide-orgebfcf3f" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgebfcf3f">Recap</h3>
 <ul>
-<li>Define data</li>
-<li>Strictly pure functions for the data.</li>
-<li>Find properties and write tests for them.</li>
-<li>Stitching things together with strict separation of pure functions and side effects.</li>
+<li class="fragment roll-in">Define data</li>
+<li class="fragment roll-in">Strictly pure functions for the data.</li>
+<li class="fragment roll-in">Find properties and write tests for them.</li>
+<li class="fragment roll-in">Stitching things together with strict separation of pure functions and side effects.</li>
 
 </ul>
 </section>
 </section>
 <section>
-<section id="slide-org92cdfe4" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="org92cdfe4">Can I use It In Product?</h2>
+<section id="slide-orgb9a05e3" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgb9a05e3">Can I Do It In Production?</h2>
+</section>
+<section id="slide-org78ad2bd" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org78ad2bd">Yes. In Superfluid.</h3>
 <ul>
-<li class="fragment roll-in">Yes.</li>
-<li class="fragment roll-in">SuperToken v1 for EVM uses this for the upcoming new feature GDA (one to many streaming of money).</li>
-<li class="fragment roll-in">SuperToken v2 for Starknet prototype is using this pattern to, although in Cairo v0 (&#x2026;).</li>
-<li class="fragment roll-in">SuperToken v2 for EVM will be built from scratch using this paradigm.</li>
+<li>SuperToken v1 for EVM uses this for the upcoming new feature GDA (one to many streaming of money).</li>
+<li>SuperToken v2 for Starknet prototype is using this pattern to, although in Cairo v0 (&#x2026;).</li>
+<li>SuperToken v2 for EVM will be built from scratch using this paradigm.</li>
 
 </ul>
 </section>
+<section id="slide-orge75390c" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orge75390c">Teaser: Can We Use Solidity/Yul Instead?</h3>
+<p>
+Not directly, but to use another higher level functional programming language to transpire to it?
+</p>
+</section>
 </section>
 <section>
-<section id="slide-orgd25d3e6" data-background="../images/sf-slide-dark2022-bg1.png">
-<h2 id="orgd25d3e6">Thank you for listening!</h2>
+<section id="slide-org50095e2" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org50095e2">Thank you for listening!</h2>
 <p>
 <i><b>Let's Make Solidity Code Better Using Functional Programming Now!!</b></i>
 </p>

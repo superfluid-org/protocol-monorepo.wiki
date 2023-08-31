@@ -17,8 +17,8 @@
 The exported presentation can be accessed via [[https://raw.githack.com/wiki/superfluid-finance/protocol-monorepo/Presentation-functional-solidity-v2/][this githack link]].
 #+end_quote
 
-#+Title: Functional Programming in Solidity (v2)
-#+Subtitle: EthPrague 2023
+#+Title: Functional Programming in Solidity
+#+Subtitle: EthWarsaw 2023, 2nd Version
 #+Author: Miao, ZhiCheng (@hellwolf) / Superfluid
 #+Email: miao@superfluid.finance
 #+STARTUP: overview
@@ -33,8 +33,9 @@ The exported presentation can be accessed via [[https://raw.githack.com/wiki/sup
 
 #+begin_center
 /REVISIONS:/
-|       Date | Notes                          |
-| 2023-06-09 | v2 rewrite for EthPrague  2023 |
+|       Date | Notes                           |
+| 2023-06-09 | v2 rewrite for EthPrague 2023.  |
+| 2023-08-31 | EthWarsaw 2023 review.          |
 #+end_center
 
 * The Goals of The Talk
@@ -317,12 +318,14 @@ function _doFlow(bytes memory eff,
 - Strictly pure functions for the data.
 - Find properties and write tests for them.
 - Stitching things together with strict separation of pure functions and side effects.
-* Can I use It In Product?
+* Can I Do It In Production?
 #+ATTR_REVEAL: :frag (roll-in)
-- Yes.
+** Yes. In Superfluid.
 - SuperToken v1 for EVM uses this for the upcoming new feature GDA (one to many streaming of money).
 - SuperToken v2 for Starknet prototype is using this pattern to, although in Cairo v0 (...).
 - SuperToken v2 for EVM will be built from scratch using this paradigm.
+** Teaser: Can We Use Solidity/Yul Instead?
+Not directly, but to use another higher level functional programming language to transpire to it?
 * Thank you for listening!
 /*Let's Make Solidity Code Better Using Functional Programming Now!!*/
 
