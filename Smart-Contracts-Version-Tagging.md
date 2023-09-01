@@ -17,4 +17,5 @@ Status: Ideation
 
 How it looks like: a templated version string embedded in source code (could be part of the immutable too), which can be invisible to local development, while it is enforced during the build process.
 
-Advantage: resolver-independent, and may be better for ecosystem-wide promotion.
+Pros: resolver-independent, and may be better for ecosystem-wide promotion.
+Cons: may make smart contract logic update more often than necessary.
