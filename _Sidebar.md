@@ -31,11 +31,11 @@
     * [[About App Credit]] (WIP)
     * [[About App Action]] (TODO)
     * [[About App Jail]] (TODO)
-  * [[CFA Overview]]
+  * Constant Flow Agreement
     * [[About Buffer]] (WIP)
     * [[About CFA ACL Feature]]
-  * [[IDA Overview]]
-  * [[GDA Overview]]
+  * Instant Distribution Agreement
+  * General Distribution Agreement
   * Other Topics
     * [[About Resolver]]
     * [[About Contracts Verification]]
