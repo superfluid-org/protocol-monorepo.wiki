@@ -22,7 +22,8 @@ Each operation is described by this struct:
 
 ## Plain Old `batchCall`
 
-The most simple version of the batch call is to call `batchCall` directly.
+The most simple version of the batch call is to call `batchCall` directly.  
+This can be used for operations to be executed on behalf of the transaction sender itself.
 
 ## EIP-2771 `forwardBatchCall`
 
