@@ -3,7 +3,7 @@ Background
 
 A Custom SuperToken is a SuperToken with logic which deviates from the default implementation.  
 
-First familiarize yourself with the possible [types of SuperTokens](https://docs.superfluid.finance/superfluid/developers/super-tokens/types-of-super-tokens).
+First familiarize yourself with the possible [types of SuperTokens](https://docs.superfluid.finance/superfluid/developers/super-tokens/types-of-super-tokens).  
 Once you decided you want a Custom SuperToken, there's a few more choices to be made regarding Upgradability and Governance.
 
 SuperTokens are by default upgradable. While it's in principle possible to create non-upgradable SuperTokens, that's currently not recommended.  
@@ -55,7 +55,6 @@ Many potential modifications can be implemented using the same pattern.
 
 While it's in principle possible to implement arbitrary behaviour changes (because ultimately the Proxy contract can intercept any call and has full control over what logic it executes in respone), it's recommended to rely on the canonical SuperToken implementation as much as possible in order to avoid the maintenance cost of keeping Custom SuperTokens compatible with the Superfluid framework.
 
-
 ## Upgradability
 
 Upgradability of SuperToken contracts is usually implemented using the [UUPSProxy contract](https://github.com/superfluid-finance/protocol-monorepo/blob/dev/packages/ethereum-contracts/contracts/upgradability/UUPSProxy.sol). You can find a good explanation of the UUPSProxy pattern [here](https://docs.openzeppelin.com/contracts/4.x/api/proxy#transparent-vs-uups).
@@ -67,11 +66,11 @@ The custom logic placed in the Proxy contract will NOT be upgradable.
 That is, in the example above which adds a fee to transfers, it would not be possible to later change the behaviour to for example add another transfer to a second fee receiver. Such possible future behaviour changes need to be covered from the start e.g. by making it configurable by an admin.
 
 If upgradability of the custom logic is a MUST, there's a few more involved options to achieve that:
-a) Instead of extending the Proxy, extend the SuperToken contract and deploy a custom version of it. This means the SuperToken will not be *managed* by Superfluid governance (upgraded to the latest canonical logic). There's also constraints to how much logic can be added (contract size limit) since the SuperToken implementation is already quite complex.
+1. Instead of extending the Proxy, extend the SuperToken contract and deploy a custom version of it. This means the SuperToken will not be *managed* by Superfluid governance (upgraded to the latest canonical logic). There's also constraints to how much logic can be added (contract size limit) since the SuperToken implementation is already quite complex.  
 Extending the SuperToken contract is facilitated by its public interface methods being `virtual`.
-b) Nested proxies: You could deploy a stock proxy which points to an intermediate proxy with your custom logic and routes everything else to the canonical SuperToken implementation contract.
-c) Custom routing: You could implement a Proxy contract with additional logic which intercepts calls to a few methods and routes them to a secondary implementation contract, where you put your custom, now upgradable logic. This would however not be standards compliant and thus lack ecosystem support (e.g. not be understood by Explorers)
-d) Use the [Diamond Pattern](https://eips.ethereum.org/EIPS/eip-2535). This is similar to the previous option, but following an opinionated terminology  specified in an EIP.
+2. Nested proxies: You could deploy a stock proxy which points to an intermediate proxy with your custom logic and routes everything else to the canonical SuperToken implementation contract.
+3. Custom routing: You could implement a Proxy contract with additional logic which intercepts calls to a few methods and routes them to a secondary implementation contract, where you put your custom, now upgradable logic. This would however not be standards compliant and thus lack ecosystem support (e.g. not be understood by Explorers)
+4. Use the [Diamond Pattern](https://eips.ethereum.org/EIPS/eip-2535). This is similar to the previous option, but following an opinionated terminology  specified in an EIP.
 
 ## Governance
 
