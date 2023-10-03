@@ -2,6 +2,7 @@
 
 * [[Governance Overview]]
   * [[Governance Process: Minimum Deposit Policy]]
+  * [[Superfluid Governance Multisigs]]
 * For Contributors
   * [[Contributor Modifications Guide]]
   * [[Framework Deployment Guide]]
@@ -12,6 +13,9 @@
   * [[Dev Process: Branch Policy]]
   * [[Superfluid GitHub Actions Deep Dive]]
   * [[NPM Package Release Process]]
+* Protocol EVMv1 Operations
+  * [[About Resolver]]
+  * [[About Contracts Verification]]
   * [[Smart Contracts Version Tagging]]
   * [[Smart Contracts Incremental Deployment Technique]]
 * Protocol EVMv1 Technical Notes
@@ -35,12 +39,9 @@
     * [[About Buffer]] (WIP)
     * [[About 3P]]
     * [[About CFA ACL Feature]]
-  * Instant Distribution Agreement
-  * [[General Distribution Agreement]]
-  * Other Topics
-    * [[About Resolver]]
-    * [[About Contracts Verification]]
-    * [[Network Specific Behavior]]
-    * [[About Agreement Forwarders]] (TODO)
+  * [[Instant Distribution Agreement]] (TODO)
+  * [[General Distribution Agreement]] (WIP)
+  * [[About Agreement Forwarders]] (TODO)
+  * [[Network Specific Behavior]]
 * Subgraph
   * [[Subgraph Data Integrity Reference]]
