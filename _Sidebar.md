@@ -28,9 +28,9 @@
     * [[About Call Proxies]]
   * [[Super Token Overview]]
     * [[About Super Token Classification]]
-    * [[About Real-time Balance]] (WIP)
     * [[About Custom Super Token]]
     * [[About ERC-777]]
+    * [[About Real-time Balance]]
   * [[Super App Overview]] (TODO)
     * [[About App Credit]] (WIP)
     * [[About App Action]] (TODO)
