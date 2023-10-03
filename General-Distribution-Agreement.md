@@ -5,16 +5,13 @@ GDA (General Distribution Agreement) generalizes the [[Instant Distribution Agre
 
 GDA is implemented using the [[Superfluid agreement framework|About Agreement Framework]], however it does not currently provide [[#Lack-of Callback Support]] unlike the IDA.
 
-Major Design Choices
+Implementation Guide
 ====================
-
-## Code base Style
 
 Usage of Semantic Money Library (Limited Functional Programming)
 ----------------------------------------------------------------
 
-(miao)
-
+TODO miao
 
 Code Structure
 --------------
@@ -47,12 +44,15 @@ It includes the following:
 - encoding/decoding of arbitrary data to/from `SuperfluidToken` storage similar to the CFA and IDA
 
 
+Major Design Choices
+====================
+
 ## Superfluid Pool
 
 The Superfluid Pool is a contract that is created via the GDA contract and enables the distribution of funds to N pool members. The admin of the pool can update the units of the pool members at any time and distribute to the poole members.
 
 Happy Path Distribution
------------------------------
+-----------------------
 
 A happy path would look like:
 - Alice creates a new pool via the GDA and sets herself as the admin
