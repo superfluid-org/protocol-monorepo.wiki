@@ -49,34 +49,37 @@ Major Design Choices
 Related to Superfluid Pool
 --------------------------
 
-The Superfluid Pool is a contract that is created via the GDA contract and enables the distribution of funds to N pool members. The admin of the pool can update the units of the pool members at any time and distribute to the poole members.
+The Superfluid Pool is a contract that is created via the GDA contract and enables the distribution of funds to N pool members, proportional to the pool _units_ assigned to them. The admin of the pool can update the units of the pool members at any time, and distribute via the pool.
 
 ### Happy Path Distribution
 
 A happy path would look like:
 - Alice creates a new pool via the GDA and sets herself as the admin
 - Alice updates pool units for Bob (100 for Bob) and Carol (200 for Carol)
-- Bob decides to connect (approve subscription in the IDA) to this pool
-- Alice instantly distributes 300 POOLx tokens to the pool
+- Bob decides to _connect_ to this pool (in the IDA, the corresponding concept would be _approve subscription_)
+- Dan instantly distributes 300 POOLx tokens to the pool
 - Bob now has 100 POOLx tokens
-- Alice has 200 claimable POOLx tokens, she claims and now has 200 POOLx tokens
+- Carol has 200 claimable POOLx tokens, she claims and now has 200 POOLx tokens
 
-> NOTE: The difference with a flow distribution would be that Alice would set a per second flow rate to be distributed via the pool and the recipients would receive a proportion of that flow rate based on their units.
+> NOTE: This example showed an _instant distribution_. A _flow distribution_ would look the same, the only difference being that instead of defining an amount to be distributed (here: 300 POOLx), Dan would define a flowrate to be distributed (e.g. 300 POOLx/day). The recipients (here: Bob and Carol) would then receive proportions of that flow, with the flow rate being proportional to the units assigned to them
 
 ### Separation of Superfluid Pool
 
-One of the primary differences between the GDA and the IDA is that a publisher in the IDA calls `createIndex` in the IDA which creates a new index that is embedded in the storage of the SuperfluidToken whereas in the GDA, an admin calls `createPool` to deploy a new `SuperfluidPool` contract.
-The `SuperfluidPool` contains a function for the pool admin to update member units and for disconnected pool members to claim any tokens which have been distributed and are unclaimed.
+In the IDA, every _index_ is embedded in the storage of the SuperfluidToken it's created for via `createIndex`.  
+In the GDA, every index is contained in a dedicated `SuperfluidPool` contract which is created by invoking `createPool`.  
+In the IDA, the index creator aka _published_ is the only one who can _distribute_ tokens via that index.  
+In the GDA, anybody can distribute tokens via a pool (if allowed by the pool admin).  
+Since the index data structure in SuperfluidPool is a mapping from addresses to uints, it's suited to implement the ERC20 interface.
+The `SuperfluidPool` contains a function for the pool admin to update member units (essentially mint and burn in one, if viewed through the lens of a token interface) and for disconnected pool members to claim any tokens which have been distributed and are unclaimed.
 
 ### Many-to-many Distribution Support
 
-A `SuperfluidPool` can be configured to only allow the admin of the pool to distribute (1-to-N), see the `PoolConfig` struct in `IGeneralDistributionAgreementV1.sol`.
-Another difference between the GDA and the IDA is that it supports many-to-many instant and flowing distributions versus only one-to-many instant distributions in the IDA.
+A `SuperfluidPool` can be configured to only allow the admin of the pool to distribute (1-to-N), see the `PoolConfig` struct in `IGeneralDistributionAgreementV1.sol`.  
+If permission to distribute isn't restricted to the admin only, the GDA essentially allows many-to-many instant and flowing distributions, something not supported by the IDA.
 
 ### Superfluid Pool is Token-Specific
 
-Similar to how `Indexes` work in the IDA, the `SuperfluidPool` in the GDA is token-specific. That is, a `SuperfluidPool` can only distribute tokens of the same type as it was created with: `createPool(ISuperfluidToken token, address admin, PoolConfig memory config)`.
-
+Similar to how `Indexes` work in the IDA, the `SuperfluidPool` in the GDA is token-specific. That is, a `SuperfluidPool` can only distribute tokens specified at creation time: `createPool(ISuperfluidToken token, address admin, PoolConfig memory config)`.
 
 ### Lack-of Cascading Superfluid Pool Support
 
@@ -87,7 +90,10 @@ Edge case:
 Solvency Mechanism
 ------------------
 
-### Lack-of [[3P|About 3P]] Support
+### Limits of [[3P|About 3P]] Support
+
+The _patrician period_ is defined as a proportion of the cumulated deposit of an account being consumed.  
+With that deposit now potentially being split between 2 agreements (CFA and GDA), the calculation made in the liquidation case in order to assign rewards, gives a result specific for that agreement.  
 
 Misc
 ----
