@@ -43,16 +43,15 @@ It includes the following:
 - `callAgreement` wrapper functions for the core logic functions in `TokenMonad.sol` and some `SuperfluidPool.sol` functions
 - encoding/decoding of arbitrary data to/from `SuperfluidToken` storage similar to the CFA and IDA
 
-
 Major Design Choices
 ====================
 
-## Superfluid Pool
+Related to Superfluid Pool
+--------------------------
 
 The Superfluid Pool is a contract that is created via the GDA contract and enables the distribution of funds to N pool members. The admin of the pool can update the units of the pool members at any time and distribute to the poole members.
 
-Happy Path Distribution
------------------------
+### Happy Path Distribution
 
 A happy path would look like:
 - Alice creates a new pool via the GDA and sets herself as the admin
@@ -64,45 +63,40 @@ A happy path would look like:
 
 > NOTE: The difference with a flow distribution would be that Alice would set a per second flow rate to be distributed via the pool and the recipients would receive a proportion of that flow rate based on their units.
 
-Separation of Superfluid Pool
------------------------------
+### Separation of Superfluid Pool
 
 One of the primary differences between the GDA and the IDA is that a publisher in the IDA calls `createIndex` in the IDA which creates a new index that is embedded in the storage of the SuperfluidToken whereas in the GDA, an admin calls `createPool` to deploy a new `SuperfluidPool` contract.
 The `SuperfluidPool` contains a function for the pool admin to update member units and for disconnected pool members to claim any tokens which have been distributed and are unclaimed.
 
-Many-to-many Distribution Support
----------------------------------
+### Many-to-many Distribution Support
 
 A `SuperfluidPool` can be configured to only allow the admin of the pool to distribute (1-to-N), see the `PoolConfig` struct in `IGeneralDistributionAgreementV1.sol`.
 Another difference between the GDA and the IDA is that it supports many-to-many instant and flowing distributions versus only one-to-many instant distributions in the IDA.
 
-Superfluid Pool is Token-Specific
----------------------------------
+### Superfluid Pool is Token-Specific
 
 Similar to how `Indexes` work in the IDA, the `SuperfluidPool` in the GDA is token-specific. That is, a `SuperfluidPool` can only distribute tokens of the same type as it was created with: `createPool(ISuperfluidToken token, address admin, PoolConfig memory config)`.
 
 
-Lack-of Cascading Superfluid Pool Support
------------------------------------------
+### Lack-of Cascading Superfluid Pool Support
 
 Edge case:
 
 - Generally, there exist a nanny-rule that one cannot update units of pool A for another existing pool. However, one can still create some units of pool A for pool B before the pool B is created.
 
-## Solvency Mechanism
+Solvency Mechanism
+------------------
 
-Lack-of [[3P|About 3P]] Support
---------------------------------
+### Lack-of [[3P|About 3P]] Support
 
-## Misc
+Misc
+----
 
-Adjustment Flow
----------------
+### Adjustment Flow
 
 (miao)
 
-Lack-of Callback Support
-------------------------
+### Lack-of Callback Support
 
 (miao)
 
