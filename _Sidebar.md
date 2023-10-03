@@ -26,7 +26,7 @@
     * [[About App Registry]]
     * [[About Batch Call]]
     * [[About Call Proxies]]
-  * [[Super Token Overview]] (WIP)
+  * [[Super Token Overview]]
     * [[About Super Token Classification]]
     * [[About Real-time Balance]] (WIP)
     * [[About Custom Super Token]]
