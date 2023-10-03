@@ -35,7 +35,7 @@
     * [[About App Credit]] (WIP)
     * [[About App Action]] (TODO)
     * [[About App Jail]] (TODO)
-  * Constant Flow Agreement
+  * [[Constant Flow Agreement]]
     * [[About Buffer]] (WIP)
     * [[About 3P]] (TODO)
     * [[About CFA ACL Feature]]
