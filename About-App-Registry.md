@@ -25,6 +25,7 @@ This is to reduce the procedural differences between testnet and mainnet super a
 
 - You must obtain a registration key for networks where `APP_WHITE_LISTING_ENABLED` is set.
 - `registerAppWithKey` is meant to be used by an EOA, in fact the `tx.origin` of the app registration transaction must be whitelisted (checked via `getAppRegistrationConfigKey` of the governance contract.)
+  - This is called the `APP_RULE_REGISTRATION_ONLY_IN_CONSTRUCTOR` rule. The intent for this rule is to prevent a contract from upgrading itself to Super app after the fact. Retroactively, `APP_RULE_REGISTRATION_ONLY_IN_CONSTRUCTOR` is more on the nanny-state rule side, since it tries to protect users from malfunctioning or malicious Super apps.
 - Each key should also carry an expiration date specified in `getAppRegistrationConfigKey`.
 - The smart contract that calls the `registerAppWithKey` must be in its constructor.
   - It is defensive rule to prevent a "smart contract" to become a super app after a period of time, which may confuse or even take advantage its users.
