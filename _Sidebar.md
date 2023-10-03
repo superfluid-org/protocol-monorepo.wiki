@@ -43,5 +43,5 @@
   * [[General Distribution Agreement]] (WIP)
   * [[About Agreement Forwarders]] (TODO)
   * [[Network Specific Behavior]]
-* Subgraph
+* Protocol EVMv1 Core Subgraph
   * [[Subgraph Data Integrity Reference]]
