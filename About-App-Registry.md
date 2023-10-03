@@ -15,13 +15,15 @@ The app whitelisting guide is available here: https://github.com/superfluid-fina
 
 There are different ways of having the super app registered:
 
-### (Deprecated) `registerApp`
+### `registerApp`
 
 It is equivalent to `registerAppWithKey` with an empty registration key.
 
 This is to reduce the procedural differences between testnet and mainnet super app development.
 
-### `registerAppWithKey`
+After deprecating `APP_RULE_REGISTRATION_ONLY_IN_CONSTRUCTOR` and the registration key usages, `registerApp` becomes the preferred method again.
+
+### (Deprecating) `registerAppWithKey`
 
 - You must obtain a registration key for networks where `APP_WHITE_LISTING_ENABLED` is set.
 - `registerAppWithKey` is meant to be used by an EOA, in fact the `tx.origin` of the app registration transaction must be whitelisted (checked via `getAppRegistrationConfigKey` of the governance contract.)
@@ -31,7 +33,7 @@ This is to reduce the procedural differences between testnet and mainnet super a
 - The smart contract that calls the `registerAppWithKey` must be in its constructor.
   - It is defensive rule to prevent a "smart contract" to become a super app after a period of time, which may confuse or even take advantage its users.
 
-### `registerAppByFactory`
+### (Deprecating) `registerAppByFactory`
 
 `registerAppWithKey` has a fundamental limitation: for a use case where many new functionally-equivalent super apps need to be spawned, it is simply not possible, due to the `APP_RULE_REGISTRATION_ONLY_IN_CONSTRUCTOR` rule.
 
