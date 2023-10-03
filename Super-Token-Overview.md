@@ -26,3 +26,8 @@ Futher Topics
 * [[About ERC-777]]
 * [[About Custom Super Token]]
 * [[About Real-time Balance]]
+
+References
+==========
+
+* Superfluid public doc about Super Token: https://docs.superfluid.finance/superfluid/protocol-overview/in-depth-overview/super-tokens
