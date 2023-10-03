@@ -8,7 +8,7 @@ GDA is implemented using the [[Superfluid agreement framework|About Agreement Fr
 Major Design Choices
 ====================
 
-**Code base Style**
+## Code base Style
 
 Usage of Semantic Money Library (Limited Functional Programming)
 ----------------------------------------------------------------
@@ -16,7 +16,7 @@ Usage of Semantic Money Library (Limited Functional Programming)
 Code Structure
 --------------
 
-**Superfluid Pool**
+## Superfluid Pool
 
 Separation of Superfluid Pool
 -----------------------------
@@ -36,12 +36,12 @@ Edge case:
 
 - Generally, there exist a nanny-rule that one cannot update units of pool A for another existing pool. However, one can still create some units of pool A for pool B before the pool B is created.
 
-**Solvency Mechanism**
+## Solvency Mechanism
 
 Lack-of [[3P|About 3P]] Support
 --------------------------------
 
-**Misc**
+## Misc
 
 Adjustment Flow
 ---------------
