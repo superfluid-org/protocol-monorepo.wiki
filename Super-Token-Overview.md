@@ -1,18 +1,28 @@
-## Relevant Smart Contracts
+Overview
+========
 
-- `SuperfluidToken.sol`: This is an abstract token implementation that is independent of the actual token standards (such as ERC20, ERC777, ...), and it provides all the necessary "Super Token" features
+Super token is a ERC20-compatible token implementation that supports wrapping existing ERC20-token or being natively a super token. Its precise classification can be found [[here | About Super Token Classification]]. Super token has super powers that are enabled through various [[agreements|About Agreement Framework]].
 
-- `SuperToken.sol`: This includes the `SuperfluidToken`, and implements the ERC20 & ERC777 (non-compliant way, see note below) interfaces.
+Implementation Guide
+====================
 
-## ERC-777 Compatibility
+Relevant Smart Contracts
+------------------------
 
-While the initial implementation of SuperToken is compatible with ERC777, a few changes was done or planned for Super Token which deviate it from the standard:
+- `contracts/superfluid/SuperfluidToken.sol`: this is an abstract contract that is independent of the actual token standards (such as ERC20, ERC777, ...), and it provides all the necessary "Super Token" features
+- `contracts/superfluid/SuperToken.sol`: this logic contract includes the `SuperfluidToken`, and implements the ERC20 and some ERC777 (see [[About ERC-777]]) interfaces.
+- `contracts/superfluid/SuperTokenFactory.sol`: this factory provides different ways one instantiate a new "Super Token".
 
-- For a security precaution, `transfer` function does not trigger the `tokensReceived` hook.
-- In a future version of Super Token, the entire "operators" apparatus might be completely removed from Super Token.
-- In a future version of Super Token, the ERC-1820 registration flow may also be replaced with bespoke Super Token mechanism. The reason is that many newer EVM chains often omit 1820 support when they launch, and being compatible with 1820 gives nothing but the ERC-777 compatibility for Super Token.
-
-## History
+History
+-------
 
 - The initial scaffolding of the Super Token is a copy of OpenZeppelin ERC-777. Afterwards, the balanceOf function was modified to be able to calculate [real time balance](About-Real-Time-Balance).
   - Why ERC-777? At the time it seemed a good idea.
+
+Futher Topics
+=============
+
+* [[About Super Token Classification]]
+* [[About Real-time Balance]]
+* [[About ERC-777]]
+* [[About Custom Super Token]]
