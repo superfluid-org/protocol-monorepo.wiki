@@ -1,7 +1,7 @@
 Overview
 ========
 
-GDA (General Distribution Agreement) generalizes the [[Instant Distribution Agreement]] by offering one-to-many constant flow distribution in addition to the one-to-many instant distribution.
+GDA (General Distribution Agreement) generalizes the [[Instant Distribution Agreement]] by offering many-to-many constant flow distribution in addition to the one-to-many instant distribution.
 
 GDA is implemented using the [[Superfluid agreement framework|About Agreement Framework]], however it does not currently provide [[#Lack-of Callback Support]] unlike the IDA.
 
@@ -13,10 +13,16 @@ Major Design Choices
 Usage of Semantic Money Library (Limited Functional Programming)
 ----------------------------------------------------------------
 
+(miao)
+
 Code Structure
 --------------
 
+(vincent)
+
 ## Superfluid Pool
+
+(vincent)
 
 Separation of Superfluid Pool
 -----------------------------
@@ -46,8 +52,12 @@ Lack-of [[3P|About 3P]] Support
 Adjustment Flow
 ---------------
 
+(miao)
+
 Lack-of Callback Support
 ------------------------
+
+(miao)
 
 References
 ==========
