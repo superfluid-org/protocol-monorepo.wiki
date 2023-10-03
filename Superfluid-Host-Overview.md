@@ -1,3 +1,6 @@
+Overview
+========
+
 Superfluid host contract (Superfluid.sol) is the central contract that provides the following functionalities to the Super Tokens:
 
 - [[Agreement Framework|About Agreement Framework]] - to provide rich payment primitives.
@@ -8,6 +11,10 @@ Superfluid host contract (Superfluid.sol) is the central contract that provides 
 
 Click into their pages to dive into each topic.
 
-## About Time Keeping
+Other Topics
+============
+
+About Time Keeping
+------------------
 
 `Superfluid.getNow()` always returns `block.timestamp`. It leaves the future possibility that the time can be paused or dilated in certain situations.
