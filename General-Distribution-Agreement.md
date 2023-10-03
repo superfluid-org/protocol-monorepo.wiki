@@ -1,6 +1,10 @@
 Overview
 ========
 
+GDA (General Distribution Agreement) generalizes the [[Instant Distribution Agreement]] by offering one-to-many constant flow distribution in addition to the one-to-many instant distribution.
+
+GDA is implemented using the [[Superfluid agreement framework|About Agreement Framework]], however it does not currently provide [[#Lack-of Callback Support]] unlike the IDA.
+
 Major Design Choices
 ====================
 
@@ -19,11 +23,18 @@ Separation of Superfluid Pool
 
 (Comparing to IDA's embedded index design)
 
+Many-to-many Distribution Support
+---------------------------------
+
 Superfluid Pool is Token-Specific
 ---------------------------------
 
 Lack-of Cascading Superfluid Pool Support
 -----------------------------------------
+
+Edge case:
+
+- Generally, there exist a nanny-rule that one cannot update units of pool A for another existing pool. However, one can still create some units of pool A for pool B before the pool B is created.
 
 **Solvency Mechanism**
 
