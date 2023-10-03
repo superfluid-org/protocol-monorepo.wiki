@@ -21,7 +21,7 @@ It is equivalent to `registerAppWithKey` with an empty registration key.
 
 This is to reduce the procedural differences between testnet and mainnet super app development.
 
-After deprecating `APP_RULE_REGISTRATION_ONLY_IN_CONSTRUCTOR` and the registration key usages, `registerApp` becomes the preferred method again.
+After deprecating `APP_RULE_REGISTRATION_ONLY_IN_CONSTRUCTOR` and the registration key usages (circa. [#1660](https://github.com/superfluid-finance/protocol-monorepo/issues/1660)), `registerApp` becomes the preferred method again.
 
 ### (Deprecating) `registerAppWithKey`
 
