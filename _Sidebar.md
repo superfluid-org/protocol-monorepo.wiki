@@ -33,6 +33,7 @@
     * [[About App Jail]] (TODO)
   * Constant Flow Agreement
     * [[About Buffer]] (WIP)
+    * [[About 3P]]
     * [[About CFA ACL Feature]]
   * Instant Distribution Agreement
   * [[General Distribution Agreement]]
