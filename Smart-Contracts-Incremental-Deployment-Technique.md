@@ -1,12 +1,15 @@
-The objective of the smart contracts incremental deployment is to avoid deploy the "effecitvely" same binary on-chain.
+The objective of the smart contracts incremental deployment is to avoid re-deploying logic contracts which haven't changed.
 
-The core logic sits in `ops-scripts/libs/common:codeChanged`.
+The core logic sits in [ops-scripts/libs/common:codeChanged](https://github.com/superfluid-finance/protocol-monorepo/blob/dev/packages/ethereum-contracts/ops-scripts/libs/common.js).
 
 The major challenges are:
 
-- Immutable value holes set during construction time. Without handling this case, the logic contract will not match binary-wise the deployed contract. This is resolved by retroactively holing the values.
+- Immutable value holes set during construction time. Without handling this case, the logic contract will not match binary-wise the deployed contract. This is resolved by retroactively holing (replacing with zeroes) the values.
 - External library holes.
+- Imperfect algorithm: the current algorithm for detecting code changes can return wrong results in some cases, see https://github.com/superfluid-finance/protocol-monorepo/issues/1448
 
-It is worth noting that, this code change detection maybe only work to the best-effort degree, if the logic fails the consequence is extra deployment gas cost.
+Also. the current detection logic will often flag a contract for deployment although no code was changed, e.g. because of a compiler update.
+This doesn't however cause any real harm, just makes an upgrade-deployment more expensive in tx fees than it had to be.  
+Until now, tx cost for deployments are significant only on Ethereum Mainnet.
 
-Additionally, it seems this endeavor is only relevant (dollar gas cost) on the Ethereum mainnet. We have not found ecosystem-wide tooling for this.
+We have not found ecosystem-wide tooling for this kind of optimization.
