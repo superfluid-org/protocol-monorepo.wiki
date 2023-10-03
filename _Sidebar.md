@@ -29,7 +29,7 @@
   * [[Super Token Overview]] (WIP)
     * [[About Super Token Classification]]
     * [[About Real-time Balance]] (WIP)
-    * [[About Custom Super Token]] (WIP)
+    * [[About Custom Super Token]]
     * [[About ERC-777]]
   * [[Super App Overview]] (TODO)
     * [[About App Credit]] (WIP)
