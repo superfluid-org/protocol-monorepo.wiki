@@ -27,7 +27,7 @@ Lack-of Cascading Superfluid Pool Support
 
 **Solvency Mechanism**
 
-Lack-of [[3P]|About 3P]] Support
+Lack-of [[3P|About 3P]] Support
 --------------------------------
 
 **Misc**
