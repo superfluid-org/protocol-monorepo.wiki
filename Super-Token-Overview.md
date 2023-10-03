@@ -23,6 +23,6 @@ Futher Topics
 =============
 
 * [[About Super Token Classification]]
-* [[About Real-time Balance]]
 * [[About ERC-777]]
 * [[About Custom Super Token]]
+* [[About Real-time Balance]]
