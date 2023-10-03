@@ -35,7 +35,7 @@
     * [[About Buffer]] (WIP)
     * [[About CFA ACL Feature]]
   * Instant Distribution Agreement
-  * General Distribution Agreement
+  * [[General Distribution Agreement]]
   * Other Topics
     * [[About Resolver]]
     * [[About Contracts Verification]]
