@@ -1,8 +1,8 @@
-(NB!! This is a work in progress notes)
+Some Disjointed Technical Notes
+=============================
 
-## Notes
-
-### Per Spec
+Per Spec
+--------
 
 - Real-time balance: vector of liquidity.
   - Current vector components:
@@ -12,7 +12,8 @@
 	- app credit (Buffer Based Solvency).
 - Sum of all agreement provided real-time balances.
 
-### EVMv1 Implementation Details
+EVMv1 Implementation Details
+----------------------------
 
 - TBA (Transferable Balance Agreement) is not an agreement
 - "Settled balance" is a shared storage for:
@@ -27,7 +28,8 @@
     - CFA: round-up clipping for calculating flow buffer.
 
 
-### Scribbles
+Scribbles
+---------
 
 ```
 	  CLIPPED_MINIMUM_BUFFER = 2**32
@@ -40,7 +42,7 @@ AppCredit/AppAllowance <= Ba
 App Credit Rule b:
 
 
-## Case 1
+### Case 1
 
 Fb + Fc = Fa
 
@@ -56,7 +58,8 @@ Bb + Bc = Ba + 2 * (CLIPPED_MINIMUM_BUFFER-1)
 Fb + Fc < Fa
 ```
 
-# Invariances
+Invariances
+-----------
 
 **Liquidity Sum Invariance**
 
