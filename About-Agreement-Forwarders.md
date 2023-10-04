@@ -1,6 +1,11 @@
 Agreement forwarders are contracts providing a simple and intuitive API for an agreement's functionality.  
 They aren't part of the core protocol, but have privileged access through the [Trusted Forwarder](https://github.com/superfluid-finance/protocol-monorepo/wiki/About-Agreement-Forwarders) mechanism.
 
+The agreement forwarder contracts are:
+* [CFAv1Forwarder](https://github.com/superfluid-finance/protocol-monorepo/blob/dev/packages/ethereum-contracts/contracts/utils/CFAv1Forwarder.sol)
+* [IDAv1Forwarder](https://github.com/superfluid-finance/protocol-monorepo/blob/dev/packages/ethereum-contracts/contracts/utils/IDAv1Forwarder.sol) (not yet deployed - note that IDA may become superseded by GDA)
+* [GDAv1Forwarder](https://github.com/superfluid-finance/protocol-monorepo/blob/gda/packages/ethereum-contracts/contracts/utils/GDAv1Forwarder.sol) (the GDA is not yet finalized and deployed)
+
 ### Simplified API
 This is what creating a flow looks like without the forwarder contract, using ethers.js:
 ```js
