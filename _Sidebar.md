@@ -36,7 +36,7 @@
     * [[About 3P]] (TODO)
     * [[About CFA ACL Feature]]
   * [[Instant Distribution Agreement]] (TODO)
-  * [[General Distribution Agreement]] (WIP)
+  * [[General Distribution Agreement]]
   * [[Super App Overview]] (TODO)
     * [[About App Credit]] (WIP)
     * [[About App Action]] (TODO)
