@@ -35,7 +35,7 @@ The agreement framework consists of functions in the host contract that can only
 
 - assist with [[app credit|About App Credit]] accounting,
 
-- [[jail a super app|About Super App]] if it poses danger to the system or users.
+- [[jail a super app|Super App Overview#app-jail]] if it poses danger to the system or users.
 
 ## User Interact with Agreements
 
