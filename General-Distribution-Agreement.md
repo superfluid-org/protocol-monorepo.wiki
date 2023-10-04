@@ -105,7 +105,11 @@ Misc
 
 ### Adjustment Flow
 
-(miao)
+The GDA handles an edge case when there is a remainder in the amount of tokens to be streamed to the pool because solidity does not allow for floating point arithmetic. This remainder in the flow rate is the _adjustment flow_. This is handled with something called the adjustment flow rate which is always streamed to the pool admin, and is best explained via an example:
+1. Alice creates a pool and assigns 3 units each to Bob, Carol and Dave. Alice's pool has 9 total units. 
+2. She then does a flow distribution of 100 DAIx/second. The issue here is that 100 / 9 (11.11...) is not fully divisible. 
+3. Therefore, an adjustment flow is required. The adjustment flow rate handles the cases where the desired flow rate is not divisible by the total number of units. 
+4. In the case of Alice's pool, the flow rate sent to the pool members is 99/s (closest divisible value without remainder, rounding down) and 1/s is the adjustment flow rate. 
 
 ### Lack-of Callback Support
 
