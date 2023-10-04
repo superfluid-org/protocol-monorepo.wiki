@@ -8,17 +8,29 @@ GDA is implemented using the [[Superfluid agreement framework|About Agreement Fr
 Implementation Guide
 ====================
 
-Usage of Semantic Money Library (Limited Functional Programming)
-----------------------------------------------------------------
-
-TODO miao
-
 Code Structure
 --------------
 
-The code structure of the GDA deviates from the two existing agreements in that it leverages the `TokenMonad` abstract contract which leverages the Semantic Money Library (under packages/solidity-semantic-money).
+The code structure of the GDA deviates from the two existing agreements in that it leverages the `TokenMonad` abstract contract which leverages the [Semantic Money Library](#Semantic-Money-Library).
 
-`SemanticMoney.sol`: This is a library that contains the low-level building blocks of the Superfluid payment primitives. That is, the data structures and the pure functions that operate on them.
+The core logic functions utilize the `SemanticMoney` library and the virtual functions of `TokenMonad` to enact the side effects on the state of the inheriting contract.
+
+`GeneralDistributionAgreementV1.sol`: The GDA contract inherits from `ISuperAgreement` (similar to the CFA and the IDA) and `TokenMonad`.
+This contract can be thought of as the interface between the `TokenMonad`/`SemanticMoney` library and the existing Superfluid protocol and therefore the end-user. It is the contract that is responsible for sanitizing input data as `TokenMonad`/`SemanticMoney` offloads this to the inheriting contract.
+It includes the following: 
+- implementation of the virtual functions in `TokenMonad.sol`
+- the `SuperfluidPool` creation function
+- `callAgreement` wrapper functions for the core logic functions in `TokenMonad.sol` and some `SuperfluidPool.sol` functions
+- encoding/decoding of arbitrary data to/from `SuperfluidToken` storage similar to the CFA and IDA
+
+`SuperfluidPool.sol`: The helper contract for GeneralDistributionAgreementV1 representing pools. To this contract, GDA is an "pool operator" (controlled by modifier `onlyGDA`). It uses beacon proxy for upgradability. There are also concepts such as pool admin and pool members.
+
+Semantic Money Library
+----------------------
+
+Semantic money library uses [limited functional programming in solidity](Presentation functional solidity v2) to provide the core building blocks for the GDA and the future version of Superfluid.
+
+`SemanticMoney.sol`: This is a library that contains the core building blocks of the Superfluid payment primitives. That is, the data structures and the pure functions that operate on them.
 
 `TokenMonad.sol`: TokenMonad is an abstract contract that contains:
 - a set of virtual getter/setter functions to be implemented by the inheriting contract:
@@ -32,18 +44,6 @@ The code structure of the GDA deviates from the two existing agreements in that 
   - `_doFlow` (1-to-1 flow)
   - `_doDistributeViaPool` (1-to-n instant transfer)
   - `_doDistributeFlowViaPool` (1-to-n flow)
-
-The core logic functions utilize the `SemanticMoney` library and the virtual functions to enact side effects on the state of the inheriting contract.
-
-`GeneralDistributionAgreementV1.sol`: The GDA contract inherits from `ISuperAgreement` (similar to the CFA and the IDA) and `TokenMonad`.
-This contract can be thought of as the interface between the `TokenMonad`/`SemanticMoney` library and the existing Superfluid protocol and therefore the end-user. It is the contract that is responsible for sanitizing input data as `TokenMonad`/`SemanticMoney` offloads this to the inheriting contract.
-It includes the following: 
-- implementation of the virtual functions in `TokenMonad.sol`
-- the `SuperfluidPool` creation function
-- `callAgreement` wrapper functions for the core logic functions in `TokenMonad.sol` and some `SuperfluidPool.sol` functions
-- encoding/decoding of arbitrary data to/from `SuperfluidToken` storage similar to the CFA and IDA
-
-`SuperfluidPool.sol`: The helper contract for GeneralDistributionAgreementV1 representing pools. To this contract, GDA is an "pool operator" (controlled by modifier `onlyGDA`). It uses beacon proxy for upgradability. There are also concepts such as pool admin and pool members.
 
 Major Design Choices
 ====================
