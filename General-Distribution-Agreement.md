@@ -43,6 +43,8 @@ It includes the following:
 - `callAgreement` wrapper functions for the core logic functions in `TokenMonad.sol` and some `SuperfluidPool.sol` functions
 - encoding/decoding of arbitrary data to/from `SuperfluidToken` storage similar to the CFA and IDA
 
+`SuperfluidPool.sol`: The helper contract for GeneralDistributionAgreementV1 representing pools. To this contract, GDA is an "pool operator" (controlled by modifier `onlyGDA`). It uses beacon proxy for upgradability. There are also concepts such as pool admin and pool members.
+
 Major Design Choices
 ====================
 
