@@ -113,7 +113,7 @@ The GDA handles an edge case when there is a remainder in the amount of tokens t
 
 ### Lack-of Callback Support
 
-(miao)
+The current implementation opts out of callback support for now.
 
 References
 ==========
