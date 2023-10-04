@@ -3,7 +3,7 @@ Overview
 
 GDA (General Distribution Agreement) generalizes the [[Instant Distribution Agreement]] by offering many-to-many constant flow distribution in addition to the one-to-many instant distribution.
 
-GDA is implemented using the [[Superfluid agreement framework|About Agreement Framework]], however it does not currently provide [[#Lack-of Callback Support]] unlike the IDA.
+GDA is implemented using the [[Superfluid agreement framework|About Agreement Framework]], however it does not currently provide [callbacks](#lack-of-callback-support) unlike the IDA.
 
 Implementation Guide
 ====================
@@ -16,7 +16,7 @@ TODO miao
 Code Structure
 --------------
 
-The code structure of the GDA deviates from the two existing agreements in that it leverages the `TokenMonad` abstract contract which leverages the Semantic Money Library.
+The code structure of the GDA deviates from the two existing agreements in that it leverages the `TokenMonad` abstract contract which leverages the Semantic Money Library (under packages/solidity-semantic-money).
 
 `SemanticMoney.sol`: This is a library that contains the low-level building blocks of the Superfluid payment primitives. That is, the data structures and the pure functions that operate on them.
 
