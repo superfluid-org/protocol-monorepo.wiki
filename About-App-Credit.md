@@ -49,4 +49,7 @@ Due to buffer clipping rounding errors, when N > 1, app may not have enough app 
     rounded-down-clipped flow buffers.
   - Need to solve the minimum buffer economic cost case.
 
-Implementation note: https://whimsical.com/buffer-app-credit-system-Vw2YRBPeZyaPMDuzYqMDep
+References
+==========
+
+* Whimsical implementation note: https://whimsical.com/buffer-app-credit-system-Vw2YRBPeZyaPMDuzYqMDep
