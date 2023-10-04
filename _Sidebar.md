@@ -41,7 +41,7 @@
     * [[About CFA ACL Feature]]
   * [[Instant Distribution Agreement]] (TODO)
   * [[General Distribution Agreement]] (WIP)
-  * [[About Agreement Forwarders]] (TODO)
+  * [[About Agreement Forwarders]]
   * [[Network Specific Behavior]]
 * Protocol EVMv1 Core Subgraph
   * [[Subgraph Data Integrity Reference]]
