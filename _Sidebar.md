@@ -39,8 +39,6 @@
   * [[General Distribution Agreement]]
   * [[Super App Overview]] (TODO)
     * [[About App Credit]]
-    * [[About App Action]] (TODO)
-    * [[About App Jail]] (TODO)
   * Other Topics
     * [[About Agreement Forwarders]]
     * [[Network Specific Behavior]]
