@@ -67,35 +67,38 @@ A happy path would look like:
 
 ### Separation of Superfluid Pool
 
-In the IDA, every _index_ is embedded in the storage of the SuperfluidToken it's created for via `createIndex`.  
-In the GDA, every index is contained in a dedicated `SuperfluidPool` contract which is created by invoking `createPool`.  
-In the IDA, the index creator aka _published_ is the only one who can _distribute_ tokens via that index.  
-In the GDA, anybody can distribute tokens via a pool (if allowed by the pool admin).  
-Since the index data structure in SuperfluidPool is a mapping from addresses to uints, it's suited to implement the ERC20 interface.
-The `SuperfluidPool` contains a function for the pool admin to update member units (essentially mint and burn in one, if viewed through the lens of a token interface) and for disconnected pool members to claim any tokens which have been distributed and are unclaimed.
+1) In the [[IDA| Instant Distribution Agreement]], every _index_ is embedded in the storage of the SuperfluidToken, and it's created for via `createIndex`. 
+2) In the GDA, every index is contained in a dedicated `SuperfluidPool` contract which is created by invoking `createPool`.  
+3) In the [[IDA| Instant Distribution Agreement]], the _index_ creator aka _published_ is the only one who can _distribute_ tokens via that index.
+4) In the GDA, anybody can distribute tokens via a pool (if allowed by the pool admin).  
+5) Since the _index_ data structure in SuperfluidPool is a mapping from addresses to uints, it's suited to implement the ERC20 interface.
+The `SuperfluidPool` contains functions for the pool admin to update member units (essentially mint and burn in one, if viewed through the lens of a token interface) and for disconnected pool members to claim any tokens which have been distributed and are unclaimed.
 
 ### Many-to-many Distribution Support
 
-A `SuperfluidPool` can be configured to only allow the admin of the pool to distribute (1-to-N), see the `PoolConfig` struct in `IGeneralDistributionAgreementV1.sol`.  
-If permission to distribute isn't restricted to the admin only, the GDA essentially allows many-to-many instant and flowing distributions, something not supported by the IDA.
+1) A `SuperfluidPool` can be configured to only allow the _pool admin_ of the pool to distribute (1-to-N), see the `PoolConfig` struct in `IGeneralDistributionAgreementV1.sol`.
+2) If permission to distribute isn't restricted to the _pool admin_ only, the GDA essentially allows many-to-many instant and flowing distributions.
 
 ### Superfluid Pool is Token-Specific
 
-Similar to how `Indexes` work in the IDA, the `SuperfluidPool` in the GDA is token-specific. That is, a `SuperfluidPool` can only distribute tokens specified at creation time: `createPool(ISuperfluidToken token, address admin, PoolConfig memory config)`.
+Similar to how _indexes_ work in the IDA, the `SuperfluidPool` in the GDA is token-specific. That is, a `SuperfluidPool` can only distribute tokens specified at creation time: `createPool(ISuperfluidToken token, address admin, PoolConfig memory config)`.
 
-### Lack-of Cascading Superfluid Pool Support
+### Lack-of Cascading Superfluid Pools Support
 
-Edge case:
+Cascading Superfluid pools means one pool to distribute to another pool. However, this adds additional complexity to the system. The current implementation does not support this. However, there is an edge case that is possible with the current implementation:
 
 - Generally, there exist a nanny-rule that one cannot update units of pool A for another existing pool. However, one can still create some units of pool A for pool B before the pool B is created.
 
 Solvency Mechanism
 ------------------
 
-### Limits of [[3P|About 3P]] Support
+### Limits of 3P Support
 
-The _patrician period_ is defined as a proportion of the cumulated deposit of an account being consumed.  
-With that deposit now potentially being split between 2 agreements (CFA and GDA), the calculation made in the liquidation case in order to assign rewards, gives a result specific for that agreement.  
+The calculation of _patrician period_ of [[3P|About 3P]] is related to the deposit amount of the critical account (explained in 3P).
+
+With that deposit now potentially being split between two agreements (CFA and GDA), the calculation made in the liquidation case in order to assign rewards, gives a result specific for that agreement instead of combining them together.
+
+This may impact the predictability of _patrician period_, but should not pose an issue to the solvency mechanism as a whole.
 
 Misc
 ----
