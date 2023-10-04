@@ -38,7 +38,7 @@
   * [[Instant Distribution Agreement]] (TODO)
   * [[General Distribution Agreement]]
   * [[Super App Overview]] (TODO)
-    * [[About App Credit]] (WIP)
+    * [[About App Credit]]
     * [[About App Action]] (TODO)
     * [[About App Jail]] (TODO)
   * Other Topics
