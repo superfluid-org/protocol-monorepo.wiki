@@ -31,17 +31,18 @@
     * [[About Custom Super Token]]
     * [[About ERC-777]]
     * [[About Real-time Balance]]
-  * [[Super App Overview]] (TODO)
-    * [[About App Credit]] (WIP)
-    * [[About App Action]] (TODO)
-    * [[About App Jail]] (TODO)
   * [[Constant Flow Agreement]] (TODO)
     * [[About Buffer]] (WIP)
     * [[About 3P]] (TODO)
     * [[About CFA ACL Feature]]
   * [[Instant Distribution Agreement]] (TODO)
   * [[General Distribution Agreement]] (WIP)
-  * [[About Agreement Forwarders]]
-  * [[Network Specific Behavior]]
+  * [[Super App Overview]] (TODO)
+    * [[About App Credit]] (WIP)
+    * [[About App Action]] (TODO)
+    * [[About App Jail]] (TODO)
+  * Other Topics
+    * [[About Agreement Forwarders]]
+    * [[Network Specific Behavior]]
 * Protocol EVMv1 Core Subgraph
   * [[Subgraph Data Integrity Reference]]
