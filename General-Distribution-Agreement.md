@@ -23,7 +23,21 @@ It includes the following:
 - `callAgreement` wrapper functions for the core logic functions in `TokenMonad.sol` and some `SuperfluidPool.sol` functions
 - encoding/decoding of arbitrary data to/from `SuperfluidToken` storage similar to the CFA and IDA
 
-`SuperfluidPool.sol`: The helper contract for GeneralDistributionAgreementV1 representing pools. To this contract, GDA is an "pool operator" (controlled by modifier `onlyGDA`). It uses beacon proxy for upgradability. There are also concepts such as pool admin and pool members.
+`SuperfluidPool.sol`: The helper contract for GeneralDistributionAgreementV1 representing pools. 
+There are three primary actors within a pool:
+- Pool operator
+  - The GDA is the sole "pool operator" (controlled by modifier `onlyGDA`). 
+  - The "pool operator" has the ability to modify the pool's `_index` and `_disconnectedMembers` fields. 
+- Pool Admin
+  - The pool admin is set during pool creation as one of the parameters in the `createPool(ISuperfluidToken token, address admin, PoolConfig memory config)` function
+  - The pool admin holds several privileges:
+    - the only account that can mint/burn pool units
+    - the recipient of the [adjustment flow](#Adjustment-Flow)
+    - in the case where `config.distributionFromAnyAddress` is `false`: the admin is the only account that can execute distributions
+- Pool Member
+  - A pool member is any account which holds units for a particular pool
+  - Pool members will receive a proportion of distributions based on their ownership of the pool (their share of the pool units)
+The SuperfluidPool contract is also upgradeable and utilizes the [beacon proxy pattern](https://docs.openzeppelin.com/contracts/4.x/api/proxy#beacon).
 
 Semantic Money Library
 ----------------------
