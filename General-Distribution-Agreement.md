@@ -88,6 +88,10 @@ A happy path would look like:
 5) Since the _index_ data structure in SuperfluidPool is a mapping from addresses to uints, it's suited to implement the ERC20 interface.
 The `SuperfluidPool` contains functions for the pool admin to update member units (essentially mint and burn in one, if viewed through the lens of a token interface) and for disconnected pool members to claim any tokens which have been distributed and are unclaimed.
 
+### Basic ERC20 Support
+
+The SuperfluidPool contract is an ERC20 contract itself where the pool units of a pool member is equivalent to their balance. The ERC20 in the SuperfluidPool does not have a lot of programmability. However, as mentioned in [point 5 of the previous section](#Separation-of-Superfluid-Pool), you can write an ERC20 contract on top of the SuperfluidPool to enable more functionality. 
+
 ### Many-to-many Distribution Support
 
 1) A `SuperfluidPool` can be configured to only allow the _pool admin_ of the pool to distribute (1-to-N), see the `PoolConfig` struct in `IGeneralDistributionAgreementV1.sol`.
