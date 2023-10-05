@@ -1,9 +1,9 @@
 Overview
 ========
 
-GDA (General Distribution Agreement) generalizes the [[Instant Distribution Agreement]] by offering many-to-many constant flow distribution in addition to the one-to-many instant distribution.
+GDA (General Distribution Agreement) generalizes the [[Instant Distribution Agreement]] by offering many-to-many constant flow distributions in addition to one-to-many instant distributions.
 
-GDA is implemented using the [[Superfluid agreement framework|About Agreement Framework]], however it does not currently provide [callbacks](#lack-of-callback-support) unlike the IDA.
+GDA is implemented using the [[Superfluid agreement framework|About Agreement Framework]], however it currently does not provide [callbacks](#lack-of-callback-support) unlike the IDA.
 
 Implementation Guide
 ====================
@@ -65,7 +65,7 @@ Major Design Choices
 Related to Superfluid Pool
 --------------------------
 
-The Superfluid Pool is a contract that is created via the GDA contract and enables the distribution of funds to N pool members, proportional to the pool _units_ assigned to them. The admin of the pool can update the units of the pool members at any time, and distribute via the pool.
+The Superfluid Pool is a contract that is created via the GDA contract and enables the distribution of supertokens to N pool members, proportional to the pool _units_ assigned to them. The admin of the pool can update the units of the pool members at any time, and distribute via the pool.
 
 ### Happy Path Distribution
 
@@ -77,7 +77,7 @@ A happy path would look like:
 - Bob now has 100 POOLx tokens
 - Carol has 200 claimable POOLx tokens, she claims and now has 200 POOLx tokens
 
-> NOTE: This example showed an _instant distribution_. A _flow distribution_ would look the same, the only difference being that instead of defining an amount to be distributed (here: 300 POOLx), Dan would define a flowrate to be distributed (e.g. 300 POOLx/day). The recipients (here: Bob and Carol) would then receive proportions of that flow, with the flow rate being proportional to the units assigned to them
+> NOTE: This example showed an _instant distribution_. A _flow distribution_ would look the same, the only difference being that instead of defining an amount to be distributed (here: 300 POOLx), Dan would define a flowrate to be distributed (e.g. 300 POOLx/day). The recipients (here: Bob and Carol) would then receive proportions of that flow, with the flow rate being proportional to the units assigned to them, 100 POOLx/day for Bob and 200 POOLx/day for Carol.
 
 ### Separation of Superfluid Pool
 
@@ -105,7 +105,7 @@ Similar to how _indexes_ work in the IDA, the `SuperfluidPool` in the GDA is tok
 
 Cascading Superfluid pools means one pool to distribute to another pool. However, this adds additional complexity to the system. The current implementation does not support this. However, there is an edge case that is possible with the current implementation:
 
-- Generally, there exist a nanny-rule that one cannot update units of pool A for another existing pool. However, one can still create some units of pool A for pool B before the pool B is created.
+- Generally, there exists a nanny-rule that one cannot update units of pool A for another existing pool. However, one can still create some units of pool A for the address of pool B before the pool B is created (counterfactual addresses).
 
 Solvency Mechanism
 ------------------
