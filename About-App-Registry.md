@@ -42,3 +42,7 @@ To address that a more relaxed rule is introduced to allow a known factory contr
 ## Super App Examples
 
 More example of how to use them can be found in: https://docs.superfluid.finance/superfluid/developers/developer-guides/super-apps/super-app.
+
+# References
+
+- https://github.com/superfluid-finance/protocol-monorepo/issues/1660
