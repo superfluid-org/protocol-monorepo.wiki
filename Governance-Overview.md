@@ -1,3 +1,5 @@
+**!!Note!!:** This page is no longer being maintained.
+
 Superfluid Protocol is a framework being actively developed and deployed to new networks, its smart contracts are upgradable and some protocol parameters are tunable. A governance contract is then delegated to make these changes. The contract of the governance and its structure is going through changes over time, and eventually to include the Superfluid community in the decision process.
 
 **NB! We do not have a token!**
