@@ -45,4 +45,4 @@ More example of how to use them can be found in: https://docs.superfluid.finance
 
 # References
 
-- https://github.com/superfluid-finance/protocol-monorepo/issues/1660
+- [Simplify SuperApp registration](https://github.com/superfluid-finance/protocol-monorepo/issues/1660)
