@@ -37,7 +37,7 @@
     * [[About CFA ACL Feature]]
   * [[Instant Distribution Agreement]] (TODO)
   * [[General Distribution Agreement]]
-  * [[Super App Overview]] (TODO)
+  * [[Super App Overview]]
     * [[About App Credit]]
   * Other Topics
     * [[About Agreement Forwarders]]
