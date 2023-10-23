@@ -1,14 +1,26 @@
-[Super Apps](https://docs.superfluid.finance/superfluid/protocol-overview/super-apps/super-app) allow for a tight integration with the protocol. As for now, only Super Apps approved by governance can be registered and thus become operational.  
+### Is this relevant for me?
 
-If you want to deploy a Super App to a mainnet, you can choose between 2 options for how to get it registered:
-1.  Request a _registration key_ tied to a _deployer account_. Such a key can be used repeatedly, but may eventually expire. Registration is done via `ISuperfluid.registerAppWithKey()`.
-2.  Provide the address of a _factory contract_ which gets permission to register an unlimited number of Super Apps. Registration is done via `ISuperfluid.registerAppByFactory()`.
+This instructions apply to you only if you are deploying a Super App on a network where [Super App Registration](https://github.com/superfluid-finance/protocol-monorepo/wiki/About-App-Registry) which is permissioned.  
+Super App registration is **not** permissioned on testnets and on some mainnets.  
+In order to find out if it is, query `host.APP_WHITE_LISTING_ENABLED()`.  
+You can conveniently do so by heading to the _protocol_ section of the console (e.g. [here](https://console.superfluid.finance/matic/protocol) for Polygon Mainnet), click the Explorer link for _Host_, then in the Explorer navigate to Contract -> Read as Proxy, then expand _WHITE_LISTING_ENABLED_
+![image](https://github.com/superfluid-finance/protocol-monorepo/assets/5479136/442b460c-d1e9-419e-8483-12235ca19f0a)
 
-You can find the interface description for the registration methods [here](https://github.com/superfluid-finance/protocol-monorepo/blob/dev/packages/ethereum-contracts/contracts/interfaces/superfluid/ISuperfluid.sol).
+If this shows _False_, Super App Registration is not permissioned and you don't need to read on.  
+If however like in this screenshot this shows _True_, Super App Registration is permissioned, in this case read on:
 
-In order to request a registration key or whitelisting of a factory contract, please [create a request issue](https://github.com/superfluid-finance/protocol-monorepo/issues/new?assignees=d10r&labels=Type%3A+Help+Me&template=new-superapp-deployment-key.md&title=[Deployer+Whitelisting+Request]+) with the relevant information.
+### Permissioned App Registration
 
-If requesting a registration key, please also provide an _deployer address_ you want to have it associated to.  
-If requesting a factory whitelisting, please provide a link to the contract with verified source code on an Explorer or [sourcify](https://sourcify.dev/).
+Once you know App Registration is permissioned, you need to get a _deployer_ account whitelisted.  
+A _deployer_ can be an EOA or a contract.
+
+If you're deploying a single Super App, the recommended method is for the Super App to register itself in the constructor or in an initialize method, by invoking `host.registerApp(configWord)`.  
+In this case, you need to get the EOA doing this transaction whitelisted beforehand.
+
+If you're going to deploy multiple instances of a Super App, e.g. using a factory pattern, you may instead want to get a contract whitelisted as _deployer_. In this case that contract shall register Super Apps by invoking `host.registerApp(app, configWord)` (note the additional argument `app`).
+
+In case you want to deviate from this recommendations, keep this in mind:
+- If `registerApp(configWord)` is used, `tx.origin` needs to have been whitelisted
+- If `registerApp(app, configWord)` is used, the `msg.sender` needs to have been whitelisted
 
 If you need help or further clarification about the process, please [join our Discord](http://discord.superfluid.finance/) and contact the Superfluid dev team in the _#development_ channel.
