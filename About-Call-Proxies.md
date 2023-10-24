@@ -27,11 +27,11 @@ The use cases of the "superfluid call context" are:
 Stamped Ctx
 -----------
 
-Context can be thought of as trusted data which can only be altered by the Superfluid host, if the data can be altered at will, then it is not secure. It is important to note that this state is tracked within one transaction, at the end of the transaction, the context is cleared.
+Context can be thought of as trusted data which can only be altered by the Superfluid host; if the data could be altered at will, then it would not be secure/trustworthy. It is important to note that this state is tracked within one transaction, at the end of the transaction, the context is cleared.
 
 "Stamped Ctx" is a technique to provide such transactional, secure and efficient heap-like shared memory data in EVM called "stamped Ctx" for both agreements and [[super app actions|About App Action]].
 
-Related EIP: [EIP-1153: Transient storage opcodes](https://eips.ethereum.org/EIPS/eip-1153)
+Related EIP: [EIP-1153: Transient storage opcodes](https://eips.ethereum.org/EIPS/eip-1153) - this EIP would introduce EVM opcodes for storing and reading data which exists only during the lifetime of the transaction. With this, it would nomore be necessary to explicitly pass around a ctx object as function argument. EIP-1153 may be included in the [upcoming Dencun Ethereum upgrade](https://www.ethereumcatherders.com/dencun/).
 
 Call Proxies
 ------------
