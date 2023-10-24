@@ -1,3 +1,5 @@
+(This concept is not in any way related to the proxy pattern for upgradable smart contracts)
+
 Overview
 ========
 
