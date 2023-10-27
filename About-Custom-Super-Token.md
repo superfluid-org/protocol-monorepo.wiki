@@ -74,11 +74,4 @@ Extending the SuperToken contract is facilitated by its public interface methods
 
 ## Governance
 
-SuperTokens are by default *managed* by Superfluid governance. That means the same account having exlusive permission to upgrade Superfluid framework contracts also has exclusive permission to update the logic of managed SuperToken contracts.  
-While this can be convenient (least maintenance cost), you may not want to delegate governance over your SuperToken's upgradability.
-
-Currently the only way to retain upgradability governance is to deploy a copy of the SuperToken contract with changed `updateCode` implementation.
-You can find an example for such an implementation [here](https://github.com/superfluid-finance/custom-supertokens/blob/bridged-supertoken/contracts/alternative-logic/BridgedSuperToken.sol).
-
-It's technically possible to change the canonical implementation such that the upgrade admin can be specified at deploy time.
-If you are interested in creating such a token, please let us know and we may implement such a change in order to make it easier for you.
+In order to deploy a SuperToken with an account of your choice set as the sole upgrade admin, see [[Self Governed Super Token]].
