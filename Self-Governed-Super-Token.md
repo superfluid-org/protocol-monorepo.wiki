@@ -1,4 +1,4 @@
-Super Tokens are by default upgradable, with the upgrade admin being Superfluid governance.  
+Super Tokens are by default upgradable, with the default upgrade admin being Superfluid governance.  
 While it's possible to deploy non-upgradable Super Tokens, that is currently not recommended. The reason is that the protocol is still evolving, and a Super Token stuck with the current logic risks to being unable to make full use of future framework versions. This could manifest itself for example by partial incompatibility with periphery like the canonical Superfluid Dapp.
 
 ## Mechanism
