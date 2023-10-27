@@ -7,7 +7,6 @@
   * [[Contributor Modifications Guide]]
   * [[Framework Deployment Guide]]
   * [[Super Token Deployment Guide]]
-  * [[Self Governed Super Token]]
   * [[Super Token Listing Guide]]
   * [[Super App White-listing Guide]]
 * Development Process
@@ -30,6 +29,7 @@
   * [[Super Token Overview]]
     * [[About Super Token Classification]]
     * [[About Custom Super Token]]
+    * [[Self Governed Super Token]]
     * [[About ERC-777]]
     * [[About Real-time Balance]]
   * [[Constant Flow Agreement]] (TODO)
