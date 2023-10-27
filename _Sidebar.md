@@ -7,6 +7,7 @@
   * [[Contributor Modifications Guide]]
   * [[Framework Deployment Guide]]
   * [[Super Token Deployment Guide]]
+  * [[Self Governed Super Token]]
   * [[Super Token Listing Guide]]
   * [[Super App White-listing Guide]]
 * Development Process
