@@ -13,6 +13,6 @@ We are in production on Ethereum Mainnet, Polygon, Gnosis Chain, Arbitrum, Optim
 Architecture Overview
 =====================
 
-![Protocol Diagrams-Overview drawio](https://github.com/superfluid-finance/protocol-monorepo/assets/186660/439cb35a-b12f-45bc-8fba-dfff38981cae)
+![superfluid-deployment-view drawio](https://github.com/superfluid-finance/protocol-monorepo/assets/186660/d22a600a-6e87-4920-9ddb-e6adbf0e7bae)
 
 You should be able to find the explanation of each concept from the wiki sidebar.
