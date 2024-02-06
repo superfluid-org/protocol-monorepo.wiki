@@ -13,6 +13,7 @@
   * [[Dev Process: Branch Policy]]
   * [[Superfluid GitHub Actions Deep Dive]]
   * [[NPM Package Release Process]]
+  * [[Subgraph Rollout Process]]
 * Protocol EVMv1 Operations
   * [[About Resolver]]
   * [[About Contracts Verification]]
