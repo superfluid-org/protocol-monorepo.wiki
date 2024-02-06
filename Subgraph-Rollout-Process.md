@@ -1,18 +1,19 @@
 ## Checklist
 
-[ ] Create a coordination slack thread for the development team.
+- [ ] Create a coordination slack thread for the development team.
   - Including a complete matrix of what `vendor, network` combination to track.
-[ ] Create three workflow runs:
+- [ ] Create three workflow runs:
   - with parameters
     ```
     from: tags/subgraph release tag
     vendor: superfluid|graph|satsuma
     deployment_env: v1
-    network: `all` | "hand picked"
+    network: `all` | "hand picked network"
     ```
   - Send the slack message.
-[ ] QA to validate from console that all deployment has matching `sfmeta.packageVersion` & `sfmeta.id` (github commit hash)
-[ ] Do a retro of the rollout, and see what could be improved next time around.
+- [ ] QA to validate from console that all deployment has matching `sfmeta.packageVersion` & `sfmeta.id` (github commit hash)
+- [ ] Mark rollout complete.
+- [ ] Do a retro of the rollout, and see what could be improved next time around.
 
 ## Known Issues
 
