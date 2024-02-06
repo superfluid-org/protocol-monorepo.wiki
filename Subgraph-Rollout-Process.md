@@ -10,7 +10,7 @@
     deployment_env: v1
     network: `all` | "hand picked network"
     ```
-  - Send the slack message.
+  - Send a slack message.
 - [ ] QA to validate from console that all deployment has matching `sfmeta.packageVersion` & `sfmeta.id` (github commit hash)
 - [ ] Mark rollout complete.
 - [ ] Do a retro of the rollout, and see what could be improved next time around.
