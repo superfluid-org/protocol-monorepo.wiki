@@ -44,6 +44,7 @@ Note: targets for supply chain security examination:
   - test
   - clean
   - check-updates
+  - cloc
 
 ## Purpose and General Philosophy
 
