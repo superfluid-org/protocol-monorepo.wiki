@@ -12,6 +12,8 @@ Even for projects that are not npm projects, a package.json is still provided in
   - `yarn workspace @superfluid-finance/$i clean`
   - `yarn workspaces run lint`
   - `yarn workspaces run pre-commit`
+3. "tasks" folders are for build pipeline.
+4 "scripts" are scripts to be used by local development or for distribution.
 
 Note: targets for supply chain security examination:
 
@@ -45,6 +47,10 @@ Note: targets for supply chain security examination:
   - clean
   - check-updates
   - cloc
+- Common Workflow Patterns:
+  - Use nix shell to deterministically setup CI environment.
+  - "Small and lean": use as much common verbs as possible.
+  - Complex scripts to put into tasks/ of the workspace package.
 
 ## Purpose and General Philosophy
 
