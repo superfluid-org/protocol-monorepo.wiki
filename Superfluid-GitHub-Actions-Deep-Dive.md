@@ -33,7 +33,7 @@ Note: targets for supply chain security examination:
     - test
     - clean
   - to be used in local development:
-    - git:submodule:*, git submodule workflows
+    - git-submodule:*, git submodule workflows
     - check-updates
     - pre-commit # husky pre-commit hook (.husky/pre-commit)
     - shell # nix shell
