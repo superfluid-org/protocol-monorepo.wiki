@@ -1,3 +1,50 @@
+## Current Monorepo Layout
+
+* Currently we use lerna to manage the monorepo packages.
+
+### About package.json
+
+Even for projects that are not npm projects, a package.json is still provided in order to:
+
+1. Be part of the lerna workspace.
+2. Support repo-wide standard build pipeline tasks, often used via `yarn workspace` or `yarn workspaces`:
+  - `yarn workspace @superfluid-finance/$i build`
+  - `yarn workspace @superfluid-finance/$i clean`
+  - `yarn workspaces run lint`
+  - `yarn workspaces run pre-commit`
+
+Note: targets for supply chain security examination:
+
+- prepare
+- postinstall
+
+## Common Pattersn
+
+- Using ':' to separate npm sub scripts, use `run-s|run-p` to in series or in parallel.
+  - use `run-s` to enforce pipeline sequence.
+  - use `run-p` if parallel is desired.
+- Common npm scripts as standard "verbs":
+  - to be used in CI pipeline:
+    - install
+    - lint
+    - build
+    - test
+    - clean
+  - to be used in local development:
+    - git:submodule:*, git submodule workflows
+    - check-updates
+    - pre-commit # husky pre-commit hook (.husky/pre-commit)
+    - shell # nix shell
+  - for monorepo workflow:
+    - manage-versions
+- Required workspace package common "verbs":
+  - pre-commit
+  - lint
+  - build
+  - test
+  - clean
+  - check-updates
+
 ## Purpose and General Philosophy
 
 The GitHub Actions in our monorepo leverage automations to enable: 
