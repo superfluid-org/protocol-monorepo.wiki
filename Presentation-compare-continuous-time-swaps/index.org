@@ -45,12 +45,12 @@
 [[file:mev-supply-chain.png]]
 /(courtesy to [[https://flashbots.mirror.xyz/]])/
 *** The Nightmware: Sandwich Attack
-#+ATTR_HTML: :width 60%
+#+ATTR_HTML: :width 55%
 [[file:mev-sandwich.png]]
 
 This is possible because the transaction is transparent through out the supply chain (even with PBS, where 95% of validators
 are utilizing it using MEV-Boost.)
-#+ATTR_HTML: :width 60%
+#+ATTR_HTML: :width 55%
 [[file:pbs-architecture.png]]
 * The Solution: Model Swaps In Continuous-Time
 Let swaps happen (virtually) every block, modeled with continuous-time:
@@ -205,7 +205,7 @@ Without it, these designs cannot be implemented effectively.
 - The original formulation of functional reactive programming can be found in the ICFP 97 paper Functional Reactive
   Animation by Conal Elliott and Paul Hudak.
 - Hence, we also call exchanges that do continuous-time swaps “reactive exchanges.”
-* Thank You
+* Thank You For Listening!
 
 Following the progress of TOREX implementation on:
 - https://warpcast.com/superboring
