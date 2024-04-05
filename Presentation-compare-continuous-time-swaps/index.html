@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Comparisons of Continuous-Time Swap Designs</title>
+<meta name="author" content="Miao, ZhiCheng (Superfluid Protocol)"/>
+<meta name="description" content=""/>
+<meta name="keywords" content=""/>
+<style type="text/css">
+.underline { text-decoration: underline; }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.4.0/dist/reveal.css"/>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.4.0/dist/theme/night.css" id="theme"/>
+
+<link rel="stylesheet" href="../css/sf-slide-dark2022.css"/>
+
+<!-- If the query includes 'print-pdf', include the PDF print sheet -->
+<script>
+    if( window.location.search.match( /print-pdf/gi ) ) {
+        var link = document.createElement( 'link' );
+        link.rel = 'stylesheet';
+        link.type = 'text/css';
+        link.href = 'https://cdn.jsdelivr.net/npm/reveal.js@4.4.0/css/print/pdf.css';
+        document.getElementsByTagName( 'head' )[0].appendChild( link );
+    }
+</script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+<section id="sec-title-slide" data-background="../images/sf-slide-dark2022-bg1.png"><h1 class="title">Comparisons of Continuous-Time Swap Designs</h1><p class="subtitle">A EthereumZurich 2024 Talk</p>
+<h2 class="author">Miao, ZhiCheng (Superfluid Protocol)</h2>
+</section>
+<aside class="notes">
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-right" />
+
+<col  class="org-left" />
+</colgroup>
+<tbody>
+<tr>
+<td class="org-right">Date</td>
+<td class="org-left">Notes</td>
+</tr>
+
+<tr>
+<td class="org-right">2024-04-04</td>
+<td class="org-left">EthereumZuri.ch 2024 presentation</td>
+</tr>
+</tbody>
+</table>
+
+</aside>
+
+<section>
+<section id="slide-org6fffb67" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org6fffb67">What You Will Hear About</h2>
+<ul>
+<li class="fragment roll-in">Why you should trade time-continously.</li>
+<li class="fragment roll-in">What the different designs of decentralized exchange are.</li>
+<li class="fragment roll-in">Beneath the surface: functional reactive programming.</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-orgc2d5db2" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgc2d5db2">Nightmares for a Trader</h2>
+<div class="outline-text-2" id="text-orgc2d5db2">
+</div>
+</section>
+<section id="slide-org8aa205f" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org8aa205f">Most of Us Suck at Market Timing</h3>
+<div class="outline-text-3" id="text-org8aa205f">
+</div>
+</section>
+<section id="slide-orgcdf437b" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orgcdf437b">Buy High Sell Low</h4>
+
+<div id="org792ab15" class="figure">
+<p><img src="bitcoin-buy-high-sell-low.png" alt="bitcoin-buy-high-sell-low.png" />
+</p>
+</div>
+</section>
+<section id="slide-org4b102b8" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org4b102b8">Invested All Days vs. Missed Best Days</h4>
+
+<div id="org7e32fbe" class="figure">
+<p><img src="dca-1.png" alt="dca-1.png" />
+</p>
+</div>
+<ul>
+<li>Reference: <a href="https://advisor.visualcapitalist.com/cost-of-trying-to-time-the-market/">https://advisor.visualcapitalist.com/cost-of-trying-to-time-the-market/</a></li>
+
+</ul>
+</section>
+<section id="slide-orge8deb05" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orge8deb05">Best Days in the Market</h4>
+
+<div id="org805c138" class="figure">
+<p><img src="dca-2.png" alt="dca-2.png" />
+</p>
+</div>
+<ul>
+<li>Reference: <a href="https://advisor.visualcapitalist.com/cost-of-trying-to-time-the-market/">https://advisor.visualcapitalist.com/cost-of-trying-to-time-the-market/</a></li>
+
+</ul>
+</section>
+<section id="slide-org7ec0edd" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org7ec0edd">Front-run by MEV Bots</h3>
+<div class="outline-text-3" id="text-org7ec0edd">
+</div>
+</section>
+<section id="slide-org4137123" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org4137123">MEV Terminology</h4>
+<ul>
+<li class="fragment roll-in"><b>user</b>: a normal ethereum user who sends transactions.</li>
+<li class="fragment roll-in"><b>searcher</b>: advanced ethereum user specialized in finding MEV opportunities and sending advanced transaction types like
+bundles.</li>
+<li class="fragment roll-in"><b>builder</b>: party specialized in the construction of ethereum execution payloads using transactions received from users
+and searchers (trusted by searchers and users for fair inclusion).</li>
+<li class="fragment roll-in"><b>validator</b>: party which signs and submits a beacon block to the network. It is also called proposer, hence the term
+PBS (Proposer Builder Separation).</li>
+
+</ul>
+</section>
+<section id="slide-org24f2e6c" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org24f2e6c">MEV Supply Chain (Without Proposer Builder Separation)</h4>
+<p>
+<img src="mev-supply-chain.png" alt="mev-supply-chain.png" />
+<i>(courtesy to <a href="https://flashbots.mirror.xyz/">https://flashbots.mirror.xyz/</a>)</i>
+</p>
+</section>
+<section id="slide-org7da0e1f" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org7da0e1f">Sandwich Attack</h4>
+
+<div id="org833089a" class="figure">
+<p><img src="mev-sandwich.png" alt="mev-sandwich.png" width="50%" />
+</p>
+</div>
+
+<p>
+This is possible because the transaction is transparent through out the supply chain (with PBS, where 95% of validators
+are utilizing it.)
+</p>
+
+<div id="org732d266" class="figure">
+<p><img src="pbs-architecture.png" alt="pbs-architecture.png" width="50%" />
+</p>
+</div>
+</section>
+</section>
+<section>
+<section id="slide-orgf058165" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgf058165">The Solution: Model Swaps In Continuous-Time</h2>
+<p>
+Let swaps happen (virtually) every block, modeled with continuous-time:
+</p>
+
+<ul>
+<li>avoid market timing.</li>
+<li>minimize single-block MEV.</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-orgdd4b99d" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orgdd4b99d">Design 1 - "Flowswap": Adding Continuous-Time to Uniswap V2</h2>
+<div class="outline-text-2" id="text-orgdd4b99d">
+</div>
+</section>
+<section id="slide-org9e98b02" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org9e98b02">CFMM without Time</h3>
+
+<div id="org3998e1b" class="figure">
+<p><img src="CLP-without-time.png" alt="CLP-without-time.png" />
+</p>
+</div>
+
+</section>
+<section id="slide-org82edb93" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org82edb93">CFMM with Time</h3>
+
+<div id="org25f9591" class="figure">
+<p><img src="CLP-reactified.png" alt="CLP-reactified.png" />
+</p>
+</div>
+
+</section>
+<section id="slide-orgaf13b37" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgaf13b37">Search Solutions Using SageMath</h3>
+<p>
+<i>SageMath is a free open-source mathematics software system licensed under the GPL.</i>
+</p>
+
+</section>
+<section id="slide-org25e36ea" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org25e36ea">Define CLP:</h4>
+<div class="org-src-container">
+
+<pre  class="src src-python"   ><code trim><span style="color: #F0DFAF; font-weight: bold;">from</span> sage.<span style="color: #DCDCCC; font-weight: bold;">all</span> <span style="color: #F0DFAF; font-weight: bold;">import</span> var, assume, function, solve
+
+<span style="color: #F0DFAF; font-weight: bold;">def</span> <span style="color: #93E0E3;">CLP</span>(x, y, x_prime, y_prime):
+    <span style="color: #9FC59F;">"""Constant Liquidity Product Swap"""</span>
+    <span style="color: #F0DFAF; font-weight: bold;">return</span> x * y == x_prime * y_prime
+</code></pre>
+</div>
+
+</section>
+<section id="slide-org16c75bd" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org16c75bd">Validate Instant-Swap Solution</h4>
+<div class="org-src-container">
+
+<pre  class="src src-python"   ><code trim><span style="color: #F0DFAF; font-weight: bold;">def</span> <span style="color: #93E0E3;">CLP</span>(x, y, x_prime, y_prime):
+    <span style="color: #9FC59F;">"""Constant Liquidity Product Swap"""</span>
+    <span style="color: #F0DFAF; font-weight: bold;">return</span> x * y == x_prime * y_prime
+<span style="color: #F0DFAF; font-weight: bold;">def</span> <span style="color: #93E0E3;">solve_clp_a4b</span>():
+    <span style="color: #DCDCCC; font-weight: bold;">print</span>(<span style="color: #CC9393;">"# Solve CLP equation for selling A for B instantly\n"</span>)
+    v_a = var(<span style="color: #CC9393;">"a_&#916;"</span>)
+    v_b = var(<span style="color: #CC9393;">"b_&#916;"</span>)
+    clp = CLP(
+        L_a,
+        L_b,
+        L_a + v_a,
+        L_b + v_b
+    )
+    sols = solve(clp, v_b)
+    <span style="color: #F0DFAF; font-weight: bold;">assert</span>(<span style="color: #DCDCCC; font-weight: bold;">len</span>(sols) == 1)
+    <span style="color: #DCDCCC; font-weight: bold;">print</span>(sols[0])
+    <span style="color: #DCDCCC; font-weight: bold;">print</span>(<span style="color: #CC9393;">"\n"</span>)
+</code></pre>
+</div>
+
+<p>
+Constant (Liquidity) Product Formula:
+\[L_{b\Delta} = \frac{L_b * a_\Delta}{L_a + a_\Delta}\]
+</p>
+
+</section>
+<section id="slide-org2ce62cd" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org2ce62cd">Search Continuous-Time Solution Using a Helper Variable <code>q</code></h4>
+<div class="org-src-container">
+
+<pre  class="src src-python"   ><code trim><span style="color: #F0DFAF; font-weight: bold;">def</span> <span style="color: #93E0E3;">CLP</span>(x, y, x_prime, y_prime):
+    <span style="color: #9FC59F;">"""Constant Liquidity Product Swap"""</span>
+    <span style="color: #F0DFAF; font-weight: bold;">return</span> x * y == x_prime * y_prime
+<span style="color: #F0DFAF; font-weight: bold;">def</span> <span style="color: #93E0E3;">solve_rclp_rtb_bidir</span>():
+    <span style="color: #DCDCCC; font-weight: bold;">print</span>(<span style="color: #CC9393;">"# Solve Reactive CLP rtb_bidir equation\n"</span>)
+    cf_a = r_a * (t - t_0)
+    cf_b = r_b * (t - t_0)
+
+    q = var(<span style="color: #CC9393;">"q"</span>)
+    clp = CLP(
+        L_a,
+        L_b,
+        L_a + cf_a + q * cf_b,
+        L_b + cf_b + 1/q * cf_a
+    )
+    sols = solve(clp, q)
+    <span style="color: #DCDCCC; font-weight: bold;">print</span>(<span style="color: #CC9393;">"L_{flowswap_a} ="</span>, (1/q * cf_a).subs(sols[0]))
+    <span style="color: #DCDCCC; font-weight: bold;">print</span>(<span style="color: #CC9393;">"L_{flowswap_b} ="</span>, (q * cf_b).subs(sols[0]))
+    <span style="color: #DCDCCC; font-weight: bold;">print</span>(<span style="color: #CC9393;">"\n"</span>)
+</code></pre>
+</div>
+
+<p>
+"Reactified" Constant (Liquidity) Product Formula:
+\[L_{flowswap_a} = \frac{-(r_b * t_\Delta - L_b) * r_a * t_\Delta}{r_a * t_\Delta + L_a}\]
+</p>
+</section>
+<section id="slide-org9a1216c" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org9a1216c">Properties</h3>
+<ul>
+<li class="fragment roll-in">Liquidity bootstrap required (TVL == funds at risk): <b>Yes</b></li>
+<li class="fragment roll-in">LP Complexity: almost same as Uniswap V2</li>
+<li class="fragment roll-in">Single-block MEV: safe</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-org79933ac" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org79933ac">Design 2 - ZILMM (Zero-Intermediate-Liquidity Market Maker)</h2>
+<div class="outline-text-2" id="text-org79933ac">
+</div>
+</section>
+<section id="slide-org8f92e59" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org8f92e59">Providing Liquidity</h3>
+
+<div id="orgefe43aa" class="figure">
+<p><img src="aqueduct-1.png" alt="aqueduct-1.png" />
+</p>
+</div>
+</section>
+<section id="slide-orga786811" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orga786811">Earning Fees as LP</h3>
+
+<div id="org1c4a83e" class="figure">
+<p><img src="aqueduct-2.png" alt="aqueduct-2.png" />
+</p>
+</div>
+</section>
+<section id="slide-org0bc983a" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org0bc983a">Properties</h3>
+<p>
+<i>Like an "Aqueduct" that routes money streams.</i>
+</p>
+
+<ul>
+<li class="fragment roll-in">Liquidity bootstrap required (TVL == funds at risk): <b>No</b></li>
+<li class="fragment roll-in">LP Complexity: high complexity with an unconventional model</li>
+<li class="fragment roll-in">Single-block MEV: safe</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-org24a9406" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org24a9406">Design 3 - TOREX (Twap-ORacle EXange)</h2>
+<div class="outline-text-2" id="text-org24a9406">
+</div>
+</section>
+<section id="slide-org463e222" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org463e222">Uniswap V3 TWAP</h3>
+<div class="outline-text-3" id="text-org463e222">
+</div>
+</section>
+<section id="slide-orga8fabf9" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="orga8fabf9">TWAP In Brief</h4>
+<ul>
+<li class="fragment roll-in">TWAP stands for “Time Weighted Average Price”. TWAP was added in Uniswap v2 and improved in Uniswap v3.</li>
+<li class="fragment roll-in">A <i>price cumulative</i> is re-calibrated with each swap, its value changes per each block.</li>
+<li class="fragment roll-in">One can observe price cumulatives of two time points, and calculate the average price of that time window.</li>
+
+</ul>
+</section>
+<section id="slide-org0633d8b" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org0633d8b">Calculate Price From TWAPs</h4>
+
+<div id="org012c46b" class="figure">
+<p><img src="uniswap-v2-twap.png" alt="uniswap-v2-twap.png" width="50%" />
+</p>
+</div>
+
+<p>
+Note: Uniswap V3 differs in using geometric mean instead.
+</p>
+</section>
+<section id="slide-org46d474f" data-background="../images/sf-slide-dark2022-bg1.png">
+<h4 id="org46d474f">TWAP Observer In Action</h4>
+
+<div id="org809b65e" class="figure">
+<p><img src="twap-observations.png" alt="twap-observations.png" width="80%" />
+</p>
+</div>
+
+<p>
+Comparing two weeks data of OP-USDC spot prices (from Yahoo Finance) and the average prices sinces the last
+observation (green dots):
+</p>
+</section>
+<section id="slide-orgebeff61" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="orgebeff61">TOREX In Motion</h3>
+
+<div id="org302d460" class="figure">
+<p><img src="torex-in-motion.png" alt="torex-in-motion.png" width="80%" />
+</p>
+</div>
+</section>
+<section id="slide-org95e152d" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org95e152d">Properties</h3>
+<ul>
+<li class="fragment roll-in">Liquidity bootstrap required (TVL == funds at risk): <b>No</b></li>
+<li class="fragment roll-in">LP Complexity: simple (one benchmark price), flexible (agnostic liquidity source) and competitive</li>
+<li class="fragment roll-in">Single-block MEV: safe for traders, leaving the challenges to competitive liquidity movers.</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-orga7dc77d" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orga7dc77d">Design 4 - TWAMM (Time-Weighted Average Market Maker)</h2>
+<ul>
+<li>Reference: <a href="https://www.paradigm.xyz/2021/07/twamm">https://www.paradigm.xyz/2021/07/twamm</a></li>
+<li>"The Time-Weighted Average Market Maker (TWAMM) provides the on-chain equivalent of the TWAP order."</li>
+<li>"Because it processes trades in between blocks, it is also less susceptible to sandwich attacks."</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-org4595d3a" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org4595d3a">The Enabler: Composable Money Payments</h2>
+<p>
+Without it, these designs cannot be implemented effectively.
+</p>
+</section>
+<section id="slide-org2fc2c25" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org2fc2c25">Superfluid Super Tokens</h3>
+<ul>
+<li>ERC20 compatible.</li>
+<li>Wrapping existing ERC20 tokens (upgrade) or pure super tokens.</li>
+<li>Providing programmable money streams.</li>
+<li>Composable, hence the "just-in-time" liquidity that minimizes idle liquidity.</li>
+
+</ul>
+</section>
+<section id="slide-org13708a8" data-background="../images/sf-slide-dark2022-bg1.png">
+<h3 id="org13708a8">Superfluid Payment Primitives</h3>
+
+<div id="orgd7e2f66" class="figure">
+<p><img src="payment-primitives.png" alt="payment-primitives.png" width="50%" />
+</p>
+</div>
+</section>
+</section>
+<section>
+<section id="slide-orge590e97" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orge590e97">Comparisons</h2>
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+
+
+<colgroup>
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+
+<col  class="org-left" />
+</colgroup>
+<tbody>
+<tr>
+<td class="org-left">Design</td>
+<td class="org-left">Liquidity Bootstrap Required</td>
+<td class="org-left">LP Complexity</td>
+<td class="org-left">MEV Safety</td>
+</tr>
+
+<tr>
+<td class="org-left">"FlowSwap"</td>
+<td class="org-left">Yes</td>
+<td class="org-left">Same as Uniswap V2</td>
+<td class="org-left">Safe</td>
+</tr>
+
+<tr>
+<td class="org-left">Zero-intermediate-liquidity Market Maker</td>
+<td class="org-left">No</td>
+<td class="org-left">High and unconventional</td>
+<td class="org-left">Safe</td>
+</tr>
+
+<tr>
+<td class="org-left">Twap-ORacle EXange (TOREX)</td>
+<td class="org-left">No</td>
+<td class="org-left">simple, flexiby and competitive</td>
+<td class="org-left">Safe*</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+(*) Liquidity movers must mitigate the MEV risks themselves to compete.
+</p>
+</section>
+</section>
+<section>
+<section id="slide-org3099e1c" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="org3099e1c">Some Additional Theory: Functional Reactive Programming</h2>
+<ul>
+<li class="fragment roll-in">Modeling a problem domain explicitly with time is also called functional reactive programming (FRP).</li>
+<li class="fragment roll-in">The original formulation of functional reactive programming can be found in the ICFP 97 paper Functional Reactive
+Animation by Conal Elliott and Paul Hudak.</li>
+<li class="fragment roll-in">Hence, we also call exchanges that do continuous-time swaps “reactive exchanges.”</li>
+
+</ul>
+</section>
+</section>
+<section>
+<section id="slide-orge20821a" data-background="../images/sf-slide-dark2022-bg1.png">
+<h2 id="orge20821a">Thank You</h2>
+<p>
+Following the progress of TOREX implementation on:
+</p>
+<ul>
+<li><a href="https://warpcast.com/superboring">https://warpcast.com/superboring</a></li>
+<li><a href="https://warpcast.com/superfluid">https://warpcast.com/superfluid</a></li>
+
+</ul>
+
+<div class="right"><small>
+<p>
+The source of this slide is available from <a href="https://github.com/superfluid-finance/protocol-monorepo/wiki">https://github.com/superfluid-finance/protocol-monorepo/wiki</a> by searching
+"continuous time swaps" <img src="source-from-github-wiki.png" alt="source-from-github-wiki.png" />
+</p>
+</small></div>
+</section>
+</section>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.4.0/dist/reveal.js"></script>
+
+<script>
+// Full list of configuration options available here:
+// https://github.com/hakimel/reveal.js#configuration
+Reveal.initialize({
+navigationMode: "linear", transitionSpeed: "fast",
+
+// Optional libraries used to extend on reveal.js
+dependencies: [
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.4.0/plugin/markdown/marked.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.4.0/plugin/markdown/markdown.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.4.0/plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
+ { src: 'https://cdn.jsdelivr.net/npm/reveal.js@4.4.0/plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; } }]
+
+});
+
+</script>
+</body>
+</html>

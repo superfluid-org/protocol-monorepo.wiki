@@ -22,6 +22,7 @@ The exported presentation can be accessed via [[https://raw.githack.com/wiki/sup
 #+Author: Miao, ZhiCheng / Co-founder & CTO of Superfluid
 #+Email: miao@superfluid.finance
 #+OPTIONS: num:nil toc:nil timestamp:nil
+#+REVEAL_INIT_OPTIONS: navigationMode: "linear", transitionSpeed: "fast"
 #+REVEAL_THEME: night
 #+REVEAL_TRANS: Concave
 #+REVEAL_EXTRA_CSS: ../css/sf-slide-dark2022.css

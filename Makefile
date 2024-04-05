@@ -9,6 +9,7 @@ ORG_FILES = \
 	Presentation-functional-solidity.org \
 	Presentation-make-frictionless-money.org \
 	Presentation-functional-solidity-v2.org \
+	Presentation-compare-continuous-time-swaps.org \
 
 build: build-org-files
 
