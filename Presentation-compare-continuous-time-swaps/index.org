@@ -19,7 +19,7 @@
 * What You Will Hear About
 #+ATTR_REVEAL: :frag (roll-in)
 - Why you should trade time-continously.
-- What the different designs of decentralized exchange are.
+- What different designs of decentralized exchange there are.
 - Beneath the surface: functional reactive programming.
 * Nightmares for a Trader
 ** Most of Us Suck at Market Timing
@@ -44,26 +44,29 @@
 *** MEV Supply Chain (Without Proposer Builder Separation)
 [[file:mev-supply-chain.png]]
 /(courtesy to [[https://flashbots.mirror.xyz/]])/
-*** Sandwich Attack
-#+ATTR_HTML: :width 50%
+*** The Nightmware: Sandwich Attack
+#+ATTR_HTML: :width 60%
 [[file:mev-sandwich.png]]
 
-This is possible because the transaction is transparent through out the supply chain (with PBS, where 95% of validators
-are utilizing it.)
-#+ATTR_HTML: :width 50%
+This is possible because the transaction is transparent through out the supply chain (even with PBS, where 95% of validators
+are utilizing it using MEV-Boost.)
+#+ATTR_HTML: :width 60%
 [[file:pbs-architecture.png]]
 * The Solution: Model Swaps In Continuous-Time
 Let swaps happen (virtually) every block, modeled with continuous-time:
 
 - avoid market timing.
-- minimize single-block MEV.
+- minimize the single-block MEV risk.
 * Design 1 - "Flowswap": Adding Continuous-Time to Uniswap V2
-** CFMM without Time
+** CFMM (Constant Function Market Maker) without Time
 [[file:CLP-without-time.png]]
 
+- The curve represent the constant function used: constant (liquidity) product.
+- A swap is instant, and it moves the product from blue point to red point instantly.
 ** CFMM with Time
 [[file:CLP-reactified.png]]
 
+- With some magic, to be explained shortly, we make the "point" moves smoothly along the curve over time.
 ** Search Solutions Using SageMath
 /SageMath is a free open-source mathematics software system licensed under the GPL./
 
@@ -132,9 +135,16 @@ $$L_{flowswap_a} = \frac{-(r_b * t_\Delta - L_b) * r_a * t_\Delta}{r_a * t_\Delt
 - Single-block MEV: safe
 * Design 2 - ZILMM (Zero-Intermediate-Liquidity Market Maker)
 ** Providing Liquidity
+#+ATTR_HTML: :width 80%
 [[file:aqueduct-1.png]]
+
+- A LP sends two money streams, one for token A, one for token B, and receives them back simultaneously.
 ** Earning Fees as LP
+#+ATTR_HTML: :width 80%
 [[file:aqueduct-2.png]]
+
+- A trader sends one money stream for token A, in exchange for another money stream for token B.
+- LPs provide the difference, and take fees from the streams.
 ** Properties
 /Like an "Aqueduct" that routes money streams./
 
@@ -188,7 +198,7 @@ Without it, these designs cannot be implemented effectively.
 | Zero-intermediate-liquidity Market Maker | No                           | High and unconventional         | Safe       |
 | Twap-ORacle EXange (TOREX)               | No                           | simple, flexiby and competitive | Safe*      |
 
-(*) Liquidity movers must mitigate the challenge themselves to compete.
+(*) Liquidity movers must mitigate the MEV risks themselves to compete.
 * Some Additional Theory: Functional Reactive Programming
 #+ATTR_REVEAL: :frag (roll-in)
 - Modeling a problem domain explicitly with time is also called functional reactive programming (FRP).
