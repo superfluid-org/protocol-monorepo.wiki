@@ -231,6 +231,9 @@ Following the progress of TOREX implementation on:
 - https://warpcast.com/superboring
 - https://warpcast.com/superfluid
 
+Follow me on:
+- https://warpcast.com/hellwolf
+
 #+REVEAL_HTML: <div class="right"><small>
 The source of this slide is available from [[https://github.com/superfluid-finance/protocol-monorepo/wiki]] by searching
 "continuous time swaps" [[Presentation-compare-continuous-time-swaps/source-from-github-wiki.png]]
