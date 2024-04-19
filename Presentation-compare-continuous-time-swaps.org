@@ -18,7 +18,7 @@ The exported presentation can be accessed via [[https://raw.githack.com/wiki/sup
 #+end_quote
 
 #+Title: Comparisons of Continuous-Time Swap Designs
-#+Subtitle: A EthereumZurich 2024 Talk
+#+Subtitle: A ETHTallinn 2024 Talk
 #+Author: Miao, ZhiCheng (Superfluid Protocol)
 #+Email: miao@superfluid.finance
 #+OPTIONS: num:nil toc:nil timestamp:nil
@@ -32,23 +32,27 @@ The exported presentation can be accessed via [[https://raw.githack.com/wiki/sup
 
 #+begin_center
 /REVISIONS:/
-|      Date | Notes                             |
+|       Date | Notes                             |
 | 2024-04-04 | EthereumZuri.ch 2024 presentation |
+| 2024-04-19 | ETHTallinn 2024 presentation      |
 #+end_center
 
 * What You Will Hear About
 #+ATTR_REVEAL: :frag (roll-in)
 - Why you should trade time-continously.
 - What different designs of decentralized exchange there are.
-- Beneath the surface: functional reactive programming.
+- A Comparison of these designs.
 * Nightmares for a Trader
 ** Most of Us Suck at Market Timing
 *** Buy High Sell Low
+#+ATTR_HTML: :width 70%
 [[Presentation-compare-continuous-time-swaps/bitcoin-buy-high-sell-low.png]]
 *** Invested All Days vs. Missed Best Days
+#+ATTR_HTML: :width 70%
 [[Presentation-compare-continuous-time-swaps/dca-1.png]]
 - Reference: https://advisor.visualcapitalist.com/cost-of-trying-to-time-the-market/
 *** Best Days in the Market
+#+ATTR_HTML: :width 70%
 [[Presentation-compare-continuous-time-swaps/dca-2.png]]
 - Reference: https://advisor.visualcapitalist.com/cost-of-trying-to-time-the-market/
 ** Front-run by MEV Bots
@@ -62,7 +66,9 @@ The exported presentation can be accessed via [[https://raw.githack.com/wiki/sup
 - *validator*: party which signs and submits a beacon block to the network. It is also called proposer, hence the term
   PBS (Proposer Builder Separation).
 *** MEV Supply Chain (Without Proposer Builder Separation)
+#+ATTR_HTML: :width 70%
 [[Presentation-compare-continuous-time-swaps/mev-supply-chain.png]]
+
 /(courtesy to [[https://flashbots.mirror.xyz/]])/
 *** The Nightmware: Sandwich Attack
 #+ATTR_HTML: :width 55%
@@ -79,15 +85,17 @@ Let swaps happen (virtually) every block, modeled with continuous-time:
 - minimize the single-block MEV risk.
 * Design 1 - "Flowswap": Adding Continuous-Time to Uniswap V2
 ** CFMM (Constant Function Market Maker) without Time
+#+ATTR_HTML: :width 50%
 [[Presentation-compare-continuous-time-swaps/CLP-without-time.png]]
 
 - The curve represent the constant function used: constant (liquidity) product.
 - A swap is instant, and it moves the product from blue point to red point instantly.
 ** CFMM with Time
+#+ATTR_HTML: :width 70%
 [[Presentation-compare-continuous-time-swaps/CLP-reactified.png]]
 
-- With some magic, to be explained shortly, we make the "point" moves smoothly along the curve over time.
-** Search Solutions Using SageMath
+- With /some magic/, to be explained shortly, we make the "point" moves smoothly along the curve over time.
+** COMMENT Search Solutions Using SageMath
 /SageMath is a free open-source mathematics software system licensed under the GPL./
 
 *** Define CLP:
@@ -150,17 +158,17 @@ def solve_rclp_rtb_bidir():
 $$L_{flowswap_a} = \frac{-(r_b * t_\Delta - L_b) * r_a * t_\Delta}{r_a * t_\Delta + L_a}$$
 ** Properties
 #+ATTR_REVEAL: :frag (roll-in)
-- Liquidity bootstrap required (TVL == funds at risk): *Yes*
-- LP Complexity: almost same as Uniswap V2
-- Single-block MEV: safe
+- Liquidity bootstrap required (TVL == funds at risk): *YES*
+- Complexity to provide liquidity: *SIMPLE*, almost same as Uniswap V2
+- MEV protection: *SAFE*
 * Design 2 - ZILMM (Zero-Intermediate-Liquidity Market Maker)
-** Providing Liquidity
-#+ATTR_HTML: :width 80%
+** Setting Up Liquidity
+#+ATTR_HTML: :width 70%
 [[Presentation-compare-continuous-time-swaps/aqueduct-1.png]]
 
 - A LP sends two money streams, one for token A, one for token B, and receives them back simultaneously.
-** Earning Fees as LP
-#+ATTR_HTML: :width 80%
+** Earning Fees From Traders
+#+ATTR_HTML: :width 70%
 [[Presentation-compare-continuous-time-swaps/aqueduct-2.png]]
 
 - A trader sends one money stream for token A, in exchange for another money stream for token B.
@@ -169,39 +177,51 @@ $$L_{flowswap_a} = \frac{-(r_b * t_\Delta - L_b) * r_a * t_\Delta}{r_a * t_\Delt
 /Like an "Aqueduct" that routes money streams./
 
 #+ATTR_REVEAL: :frag (roll-in)
-- Liquidity bootstrap required (TVL == funds at risk): *No*
-- LP Complexity: high complexity with an unconventional model
-- Single-block MEV: safe
+- Liquidity bootstrap required (TVL == funds at risk): *NO*
+- Complexity to provide liquidity: *HIGH*, due to its unconventional model
+- MEV protection: *SAFE*
 * Design 3 - TOREX (Twap-ORacle EXange)
 ** Uniswap V3 TWAP
-***  TWAP In Brief
+*** TWAP In Brief
 #+ATTR_REVEAL: :frag (roll-in)
 - TWAP stands for “Time Weighted Average Price”. TWAP was added in Uniswap v2 and improved in Uniswap v3.
 - A /price cumulative/ is re-calibrated with each swap, its value changes per each block.
 - One can observe price cumulatives of two time points, and calculate the average price of that time window.
 *** Calculate Price From TWAPs
-#+ATTR_HTML: :width 50%
+#+ATTR_HTML: :width 70%
 [[Presentation-compare-continuous-time-swaps/uniswap-v2-twap.png]]
 
 Note: Uniswap V3 differs in using geometric mean instead.
 *** TWAP Observer In Action
-#+ATTR_HTML: :width 80%
+#+ATTR_HTML: :width 70%
 [[Presentation-compare-continuous-time-swaps/twap-observations.png]]
 
 Comparing two weeks data of OP-USDC spot prices (from Yahoo Finance) and the average prices sinces the last
 observation (green dots):
 ** TOREX In Motion
-#+ATTR_HTML: :width 80%
+#+ATTR_HTML: :width 70%
 [[Presentation-compare-continuous-time-swaps/torex-in-motion.png]]
 ** Properties
 #+ATTR_REVEAL: :frag (roll-in)
-- Liquidity bootstrap required (TVL == funds at risk): *No*
-- LP Complexity: simple (one benchmark price), flexible (agnostic liquidity source) and competitive
-- Single-block MEV: safe for traders, leaving the challenges to competitive liquidity movers.
+- Liquidity bootstrap required (TVL == funds at risk): *NO*
+- Complexity to provide liquidity: *SIMPLE*.
+  - One benchmark price,
+  - flexible, agnostic liquidity source,
+  - and competitive.
+- MEV protection: *SAFE* for traders; a competitive *challenge* to be solved by the liquidity movers.
 * Design 4 - TWAMM (Time-Weighted Average Market Maker)
 - Reference: https://www.paradigm.xyz/2021/07/twamm
 - "The Time-Weighted Average Market Maker (TWAMM) provides the on-chain equivalent of the TWAP order."
 - "Because it processes trades in between blocks, it is also less susceptible to sandwich attacks."
+* Comparisons
+| Design     | Liquidity Bootstrap (*) | Complexity to Provide Liquidity | MEV Protection |
+|------------+-------------------------+---------------------------------+----------------|
+| "FlowSwap" | Required                | Same as Uniswap V2              | Safe           |
+| ZILMM      | Not Required            | High and unconventional         | Safe           |
+| TOREX      | Not Required            | simple, flexiby and competitive | Safe (**)      |
+
+- (*)  Liquidity bootstrap requires higher TVL, and TVL == funds at risk.
+- (**) Liquidity movers must mitigate the MEV risks themselves to compete.
 * The Enabler: Composable Money Payments
 Without it, these designs cannot be implemented effectively.
 ** Superfluid Super Tokens
@@ -210,16 +230,9 @@ Without it, these designs cannot be implemented effectively.
 - Providing programmable money streams.
 - Composable, hence the "just-in-time" liquidity that minimizes idle liquidity.
 ** Superfluid Payment Primitives
-#+ATTR_HTML: :width 50%
+#+ATTR_HTML: :width 70%
 [[Presentation-compare-continuous-time-swaps/payment-primitives.png]]
-* Comparisons
-| Design                                   | Liquidity Bootstrap Required | LP Complexity                   | MEV Safety |
-| "FlowSwap"                               | Yes                          | Same as Uniswap V2              | Safe       |
-| Zero-intermediate-liquidity Market Maker | No                           | High and unconventional         | Safe       |
-| Twap-ORacle EXange (TOREX)               | No                           | simple, flexiby and competitive | Safe*      |
-
-(*) Liquidity movers must mitigate the MEV risks themselves to compete.
-* Some Additional Theory: Functional Reactive Programming
+* COMMENT Some Additional Theory: Functional Reactive Programming
 #+ATTR_REVEAL: :frag (roll-in)
 - Modeling a problem domain explicitly with time is also called functional reactive programming (FRP).
 - The original formulation of functional reactive programming can be found in the ICFP 97 paper Functional Reactive
