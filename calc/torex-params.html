@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Torex Parameters</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            display: flex;
+            align-items: center;
+        }
+        .slider-container {
+            margin-right: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+        .values-container {
+            display: flex;
+            flex-direction: column;
+        }
+        .value-item {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="slider-container">
+            <label for="slider1">Out Token Pool Scaler</label>
+            <input type="range" id="slider1" min="-16" max="16" value="0" oninput="updateOutTokenPoolScaler()">
+            <p id="value10">0</p>
+        </div>
+        <div class="values-container">
+            <div class="value-item">
+                <label for="value11">Minimum In Token Daily Flow Rate Allowed:</label>
+                <p id="value11">0</p>
+            </div>
+            <div class="value-item">
+                <label for="value12">Maximum Total In Token Daily Flow Rate for Distributing 1 Out Token:</label>
+                <p id="value12">0</p>
+            </div>
+        </div>
+    </div>
+    <script>
+        function updateOutTokenPoolScaler() {
+            const scaler = document.getElementById("slider1").value;
+            document.getElementById("value10").innerText = scaler;
+            document.getElementById("value11").innerText = 3600 * 24 * (10 ** scaler);
+            document.getElementById("value12").innerText = 1 / (10 ** scaler);
+        }
+        updateOutTokenPoolScaler();
+    </script>
+    <div class="container">
+        <div class="slider-container">
+            <label for="slider2">Fee Pool Scaler</label>
+            <input type="range" id="slider2" min="-16" max="16" value="0" oninput="updateFeePoolScaler()">
+            <p id="value20">0</p>
+        </div>
+        <div class="values-container">
+            <div class="value-item">
+                <label for="value21">Minimum Staked Amount Allowed:</label>
+                <p id="value21">0</p>
+            </div>
+            <div class="value-item">
+                <label for="value12">Maximum Staked Amount for Distributing 1 Daily Fee Flow:</label>
+                <p id="value22">0</p>
+            </div>
+        </div>
+    </div>
+    <script>
+        function updateFeePoolScaler() {
+            const scaler = document.getElementById("slider2").value;
+            document.getElementById("value20").innerText = scaler;
+            document.getElementById("value21").innerText = 3600 * 24 * (10 ** scaler);
+            document.getElementById("value22").innerText = 1 / (10 ** scaler) / (3600 * 24);
+        }
+        updateFeePoolScaler();
+    </script>
+</body>
+</html>
