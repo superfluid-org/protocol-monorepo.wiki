@@ -30,6 +30,13 @@
         label {
             font-weight: bold;
         }
+        .input-container {
+        display: flex;
+        flex-direction: column;
+        }
+        .input-container label {
+        margin-bottom: 5px;
+        }
     </style>
 </head>
 <body>
@@ -51,6 +58,33 @@
       <div>
         <input type="range" id="slider-total-in-token-flow-rate" min="1" max="12" value="0" oninput="updatePool1Estimations()">
         <span id="value-total-in-token-flow-rate">0</span>
+        <p id="value-total-in-token-flow-rate-usd-value">0</p>
+      </div>
+    </div>
+    <div class="slider-container">
+      <label for="slider-in-token-decimals">
+        In Token Decimals
+      </label>
+      <div>
+        <input type="range" id="slider-in-token-decimals" min="1" max="18" value="18" oninput="updatePool1Estimations()">
+        <span id="value-in-token-decimals">0</span>
+      </div>
+      <div class="input-container">
+        <label for="in-token-usd-price">In Token price in USD:</label>
+        <input type="number" id="input-in-token-usd-price" value="1" oninput="updatePool1Estimations()">
+      </div>
+    </div>
+    <div class="slider-container">
+      <label for="slider-out-token-decimals">
+        Out Token Decimals
+      </label>
+      <div>
+        <input type="range" id="slider-out-token-decimals" min="1" max="18" value="18" oninput="updatePool1Estimations()">
+        <span id="value-out-token-decimals">0</span>
+      </div>
+      <div class="input-container">
+        <label for="out-token-usd-price">Out Token price in USD:</label>
+        <input type="number" id="input-out-token-usd-price" value="1" oninput="updatePool1Estimations()">
       </div>
     </div>
     <div class="values-container">
@@ -64,6 +98,10 @@
         <label for="value-pool1-total-units">Pool Total Untis / Minimum Instant Distribution Amount By LM</label>
         <p id="value-pool1-total-units">0</p>
       </div>
+      <div class="value-item">
+        <label for="value-pool1-minimum-out-value">Minimum USD amount distributable</label>
+        <p id="value-pool1-minimum-out-value">0</p>
+      </div>
     </div>
   </div>
   <script>
@@ -75,10 +113,20 @@
         const scaler = document.getElementById("slider-pool1-scaler").value;
         const totalInFlowRateExp = document.getElementById("slider-total-in-token-flow-rate").value;
         const totalInFlowRate = 10 ** totalInFlowRateExp;
+        const inTokenDecimals = document.getElementById("slider-in-token-decimals").value;
+        const inTokenUSDPrice = document.getElementById("input-in-token-usd-price").value;
+        const outTokenUSDPrice = document.getElementById("input-out-token-usd-price").value;
+        const outTokenDecimals = document.getElementById("slider-out-token-decimals").value;
+        const minimumTokenInFlowRateWithOutTokens = 3600 * 24 * (10 ** scaler)
+        
+        document.getElementById("value-in-token-decimals").innerText = inTokenDecimals
+        document.getElementById("value-out-token-decimals").innerText = outTokenDecimals
         document.getElementById("value-pool1-scaler").innerText = scaler;
         document.getElementById("value-total-in-token-flow-rate").innerText = totalInFlowRate.toExponential();
-        document.getElementById("value-minimum-in-token-flow-rate-with-out-tokens").innerText = 3600 * 24 * (10 ** scaler);
+        document.getElementById("value-minimum-in-token-flow-rate-with-out-tokens").innerText = minimumTokenInFlowRateWithOutTokens + " ($" + minimumTokenInFlowRateWithOutTokens * inTokenUSDPrice + ")"
         document.getElementById("value-pool1-total-units").innerText = (totalInFlowRate * scalerVal(scaler)).toExponential();
+        document.getElementById("value-pool1-minimum-out-value").innerText = (totalInFlowRate * scalerVal(scaler)) / 10 ** outTokenDecimals * outTokenUSDPrice
+        document.getElementById("value-total-in-token-flow-rate-usd-value").innerText = "$" + (totalInFlowRate * scalerVal(scaler)) * inTokenUSDPrice
     }
     updatePool1Estimations();
   </script>
