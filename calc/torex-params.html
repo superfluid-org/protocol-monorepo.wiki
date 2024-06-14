@@ -1,90 +1,103 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Torex Parameters</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            align-items: center;
-            justify-content: center;
-            height: 100vh;
-        }
-        .container {
-            display: flex;
-            align-items: center;
-        }
-        .slider-container {
-            margin-right: 20px;
-            display: flex;
-            flex-direction: column;
-        }
-        .values-container {
-            display: flex;
-            flex-direction: column;
-        }
-        .value-item {
-            margin-bottom: 10px;
-        }
-        label {
-            font-weight: bold;
-        }
-        .input-container {
-        display: flex;
-        flex-direction: column;
-        }
-        .input-container label {
-        margin-bottom: 5px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Torex Scaler Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background-color: black;
+      color: white;
+    }
+
+    img {
+      display: block;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    input[type='range'] {
+      accent-color: green;
+    }
+
+    .container {
+      display: flex;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .slider-container {
+      margin-right: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .values-container {
+      display: flex;
+      flex-direction: column;
+      margin-left: auto;
+      text-align: left;
+    }
+
+    .value-item {
+      margin-bottom: 10px;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    .input-container {
+      display: flex;
+      flex-direction: column;
+      width: 200px;
+    }
+
+    .input-container label {
+      margin-bottom: 5px;
+    }
+  </style>
 </head>
+
 <body>
-  <p>Pool1: Scale in-token flow rate to out token distribution pool units.</p>
+  <img src="https://ga.superboring.xyz/_next/static/media/superboring_logo.f7b42efe.svg"></img>
+  <h1>Torex Scaler Calculator</h1>
+  </br>
+  <h2>Token Prices and Inflow</h2>
+  <div class="input-container">
+    <label for="in-token-usd-price">In Token price in USD:</label>
+    <input type="number" id="input-in-token-usd-price" value="1" oninput="updateAllCalculations()">
+  </div>
+
+  <div class="input-container">
+    <label for="out-token-usd-price">Out Token price in USD:</label>
+    <input type="number" id="input-out-token-usd-price" value="1" oninput="updateAllCalculations()">
+  </div>
+  <div class="input-container">
+    <label id="input-total-in-token-flow-rate-text" for="input-total-in-token-flow-rate">Total In-Token Daily Flow
+      Rate:</label>
+    <input type="number" id="input-total-in-token-flow-rate" value="1" oninput="updateAllCalculations()">
+  </div>
+  <hr>
+  </hr>
+  <h2>OutTokenDistributionPool</h2>
   <div class="container">
     <div class="slider-container">
       <label for="slider-pool1-scaler">
         outTokenDistributionPoolScaler
       </label>
       <div>
-        <input type="range" id="slider-pool1-scaler" min="-16" max="16" value="0" oninput="updatePool1Estimations()">
-        <span id="value-pool1-scaler">0</span>
-      </div>
-    </div>
-    <div class="slider-container">
-      <label for="slider-total-in-token-flow-rate">
-        Total In-Token Daily Flow Rate
-      </label>
-      <div>
-        <input type="range" id="slider-total-in-token-flow-rate" min="1" max="12" value="0" oninput="updatePool1Estimations()">
-        <span id="value-total-in-token-flow-rate">0</span>
-        <p id="value-total-in-token-flow-rate-usd-value">0</p>
-      </div>
-    </div>
-    <div class="slider-container">
-      <label for="slider-in-token-decimals">
-        In Token Decimals
-      </label>
-      <div>
-        <input type="range" id="slider-in-token-decimals" min="1" max="18" value="18" oninput="updatePool1Estimations()">
-        <span id="value-in-token-decimals">0</span>
-      </div>
-      <div class="input-container">
-        <label for="in-token-usd-price">In Token price in USD:</label>
-        <input type="number" id="input-in-token-usd-price" value="1" oninput="updatePool1Estimations()">
-      </div>
-    </div>
-    <div class="slider-container">
-      <label for="slider-out-token-decimals">
-        Out Token Decimals
-      </label>
-      <div>
-        <input type="range" id="slider-out-token-decimals" min="1" max="18" value="18" oninput="updatePool1Estimations()">
-        <span id="value-out-token-decimals">0</span>
-      </div>
-      <div class="input-container">
-        <label for="out-token-usd-price">Out Token price in USD:</label>
-        <input type="number" id="input-out-token-usd-price" value="1" oninput="updatePool1Estimations()">
+        <input type="range" id="slider-pool1-scaler" min="-16" max="16" value="0"
+          oninput="updateOutTokenPoolEstimations()">
+        <p id="value-pool1-scaler">0</span>
       </div>
     </div>
     <div class="values-container">
@@ -95,69 +108,117 @@
         <p id="value-minimum-in-token-flow-rate-with-out-tokens">0</p>
       </div>
       <div class="value-item">
-        <label for="value-pool1-total-units">Pool Total Untis / Minimum Instant Distribution Amount By LM</label>
+        <label for="value-pool1-total-units">Minimum Instant Distribution Amount By LM</label>
         <p id="value-pool1-total-units">0</p>
-      </div>
-      <div class="value-item">
-        <label for="value-pool1-minimum-out-value">Minimum USD amount distributable</label>
-        <p id="value-pool1-minimum-out-value">0</p>
       </div>
     </div>
   </div>
-  <script>
-    function scalerVal(scaler) {
-        if (scaler >= 0) return 10 ** scaler;
-        else return 1 / 10 ** scaler;
-    }
-    function updatePool1Estimations() {
-        const scaler = document.getElementById("slider-pool1-scaler").value;
-        const totalInFlowRateExp = document.getElementById("slider-total-in-token-flow-rate").value;
-        const totalInFlowRate = 10 ** totalInFlowRateExp;
-        const inTokenDecimals = document.getElementById("slider-in-token-decimals").value;
-        const inTokenUSDPrice = document.getElementById("input-in-token-usd-price").value;
-        const outTokenUSDPrice = document.getElementById("input-out-token-usd-price").value;
-        const outTokenDecimals = document.getElementById("slider-out-token-decimals").value;
-        const minimumTokenInFlowRateWithOutTokens = 3600 * 24 * (10 ** scaler)
-        
-        document.getElementById("value-in-token-decimals").innerText = inTokenDecimals
-        document.getElementById("value-out-token-decimals").innerText = outTokenDecimals
-        document.getElementById("value-pool1-scaler").innerText = scaler;
-        document.getElementById("value-total-in-token-flow-rate").innerText = totalInFlowRate.toExponential();
-        document.getElementById("value-minimum-in-token-flow-rate-with-out-tokens").innerText = minimumTokenInFlowRateWithOutTokens + " ($" + minimumTokenInFlowRateWithOutTokens * inTokenUSDPrice + ")"
-        document.getElementById("value-pool1-total-units").innerText = (totalInFlowRate * scalerVal(scaler)).toExponential();
-        document.getElementById("value-pool1-minimum-out-value").innerText = (totalInFlowRate * scalerVal(scaler)) / 10 ** outTokenDecimals * outTokenUSDPrice
-        document.getElementById("value-total-in-token-flow-rate-usd-value").innerText = "$" + (totalInFlowRate * scalerVal(scaler)) * inTokenUSDPrice
-    }
-    updatePool1Estimations();
-  </script>
 
-  <hr/>
-
+  <hr />
+  <h2>FeeDistributionPool</h2>
+  <h3 id="totalFeesTaken">Total fees taken: </h3>
   <div class="container">
     <div class="slider-container">
-      <label for="slider2">Fee Pool Scaler</label>
-      <input type="range" id="slider2" min="-16" max="16" value="0" oninput="updateFeePoolScaler()">
-      <p id="value20">0</p>
+      <label for="slider-fee-pool-scaler">Fee Pool Scaler</label>
+      <input type="range" id="slider-fee-pool-scaler" min="-16" max="16" value="0" oninput="updateFeePoolEstimations()">
+      <p id="value-fee-pool-scaler">0</p>
+    </div>
+    <div class="slider-container">
+      <label for="slider-staked-amount">Staked amount</label>
+      <input type="range" id="slider-staked-amount" min="0" max="16" value="0" oninput="updateFeePoolEstimations()">
+      <p id="value-staked-amount">0</p>
+    </div>
+    <div class="slider-container">
+      <label for="slider-fee%">Fee %</label>
+      <input type="range" id="slider-fee" min="0.1" max="3" value="1" step="0.1" oninput="updateFeePoolEstimations()">
+      <p id="value-fee">0</p>
     </div>
     <div class="values-container">
       <div class="value-item">
-        <label for="value21">Minimum Staked Amount Allowed:</label>
-        <p id="value21">0</p>
+        <label for="value-minimum-staked-amount">Minimum Staked Amount To Receive Fee Rewards:</label>
+        <p id="value-minimum-staked-amount">0</p>
       </div>
       <div class="value-item">
-        <label for="value12">Maximum Staked Amount for Distributing 1 Daily Fee Flow:</label>
-        <p id="value22">0</p>
+        <label for="value-fee-pool-total-units-min-flow-rate">Minimum daily fee distribution flow rate:</label>
+        <p id="value-fee-pool-total-units-min-flow-rate">0</p>
       </div>
     </div>
   </div>
+  <hr />
+  <h2>BoringEmissionPool</h2>
+  <div class="container">
+    <div class="slider-container">
+      <label for="slider-boring-pool-scaler">Boring Pool Scaler</label>
+      <input type="range" id="slider-boring-pool-scaler" min="-16" max="16" value="0"
+        oninput="updateBoringPoolScaler()">
+      <p id="value-boring-pool-scaler">0</p>
+    </div>
+    <div class="values-container">
+      <div class="value-item">
+        <label for="value-minimum-flow-rate-for-rewards">Minimum daily inToken flowrate required for $BORING</label>
+        <p id="value-minimum-flow-rate-for-rewards">0</p>
+      </div>
+      <div class="value-item">
+        <label for="value-minimum-daily-flow-distribution">Minimum daily $BORING emission flow rate</label>
+        <p id="value-minimum-daily-flow-distribution">0</p>
+      </div>
+
+    </div>
+  </div>
   <script>
-    function updateFeePoolScaler() {
-        const scaler = document.getElementById("slider2").value;
-        document.getElementById("value20").innerText = scaler;
-        document.getElementById("value21").innerText = 3600 * 24 * (10 ** scaler);
-        document.getElementById("value22").innerText = 1 / (10 ** scaler) / (3600 * 24);
+    const secondsPerDay = 3600 * 24
+
+    function scalerVal(scaler) {
+      if (scaler >= 0) return 10 ** scaler;
+      else return 1 / 10 ** scaler;
     }
-    updateFeePoolScaler();
+
+    function updateAllCalculations() {
+      updateOutTokenPoolEstimations();
+      updateFeePoolEstimations();
+      updateBoringPoolScaler();
+    }
+
+    function updateOutTokenPoolEstimations() {
+      const scaler = document.getElementById("slider-pool1-scaler").value;
+      const totalInFlowRate = document.getElementById("input-total-in-token-flow-rate").value;
+      const inTokenUSDPrice = document.getElementById("input-in-token-usd-price").value;
+      const outTokenUSDPrice = document.getElementById("input-out-token-usd-price").value;
+      const minimumTokenInFlowRateWithOutTokens = secondsPerDay * (10 ** scaler)
+
+      document.getElementById("value-pool1-scaler").innerText = scaler;
+      document.getElementById("input-total-in-token-flow-rate-text").innerText = "Total In-Token Daily Flow Rate: ($" + (totalInFlowRate) * inTokenUSDPrice + ")";
+      document.getElementById("value-minimum-in-token-flow-rate-with-out-tokens").innerText = minimumTokenInFlowRateWithOutTokens + " ($" + (minimumTokenInFlowRateWithOutTokens * inTokenUSDPrice) + ")"
+      document.getElementById("value-pool1-total-units").innerText = (totalInFlowRate) * scalerVal(scaler) / 1e18 + " / $" + ((totalInFlowRate) * scalerVal(scaler) * outTokenUSDPrice / 1e18).toFixed(2)
+    }
+
+    function updateFeePoolEstimations() {
+      const scaler = document.getElementById("slider-fee-pool-scaler").value;
+      const stakedAmountExp = document.getElementById("slider-staked-amount").value;
+      const stakedAmount = 10 ** stakedAmountExp;
+      const inTokenUSDPrice = document.getElementById("input-in-token-usd-price").value;
+      const fee = document.getElementById("slider-fee").value;
+      const totalInFlowRate = document.getElementById("input-total-in-token-flow-rate").value;
+      const feeFlowPerDay = (totalInFlowRate) / 100 * fee
+      const feeFlowRate = feeFlowPerDay / secondsPerDay
+      document.getElementById("totalFeesTaken").innerText = "Total fees taken per day: " + feeFlowPerDay;
+      document.getElementById("value-fee").innerText = fee;
+      document.getElementById("value-fee-pool-scaler").innerText = scaler;
+      document.getElementById("value-staked-amount").innerText = stakedAmount.toExponential()
+      document.getElementById("value-minimum-staked-amount").innerText = 10 ** scaler / 1e18;
+      document.getElementById("value-fee-pool-total-units-min-flow-rate").innerText = (secondsPerDay * ((stakedAmount * (10 ** scaler)) / 1e18)).toString() + " / ($" + (secondsPerDay * ((stakedAmount * (10 ** scaler)) / 1e18)) * inTokenUSDPrice + ")";
+    }
+
+    function updateBoringPoolScaler() {
+      const scaler = document.getElementById("slider-boring-pool-scaler").value;
+      document.getElementById("value-boring-pool-scaler").innerText = scaler;
+      const minDailyFlowRateForRewards = 10 ** scaler / secondsPerDay
+      document.getElementById("value-minimum-flow-rate-for-rewards").innerText = minDailyFlowRateForRewards + "";
+      document.getElementById("value-minimum-daily-flow-distribution").innerText = (10 ** scaler) * secondsPerDay / 1e18;
+    }
+
+    updateAllCalculations()
   </script>
 </body>
+
 </html>
