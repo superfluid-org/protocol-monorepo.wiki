@@ -3,7 +3,7 @@ Background
 
 A Custom SuperToken is a SuperToken with logic which deviates from the default implementation.  
 
-First familiarize yourself with the possible [types of SuperTokens](https://docs.superfluid.finance/superfluid/developers/super-tokens/types-of-super-tokens).  
+First familiarize yourself with the possible [types of SuperTokens](https://docs.superfluid.finance/docs/protocol/super-tokens/overview#types-of-super-tokens).  
 Once you decided you want a Custom SuperToken, there's a few more choices to be made regarding Upgradability and Governance.
 
 SuperTokens are by default upgradable. While it's in principle possible to create non-upgradable SuperTokens, that's currently not recommended.  
