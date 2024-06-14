@@ -205,7 +205,7 @@
       document.getElementById("value-fee").innerText = fee;
       document.getElementById("value-fee-pool-scaler").innerText = scaler;
       document.getElementById("value-staked-amount").innerText = stakedAmount.toExponential()
-      document.getElementById("value-minimum-staked-amount").innerText = 10 ** scaler / 1e18;
+      document.getElementById("value-minimum-staked-amount").innerText = scalerVal(scaler) / 1e18;
       document.getElementById("value-fee-pool-total-units-min-flow-rate").innerText = (secondsPerDay * ((stakedAmount * (10 ** scaler)) / 1e18)).toString() + " / ($" + (secondsPerDay * ((stakedAmount * (10 ** scaler)) / 1e18)) * inTokenUSDPrice + ")";
     }
 
