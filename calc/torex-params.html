@@ -95,20 +95,20 @@
         outTokenDistributionPoolScaler
       </label>
       <div>
-        <input type="range" id="slider-pool1-scaler" min="-16" max="16" value="0"
+        <input type="range" id="slider-pool1-scaler" min="-18" max="18" value="0"
           oninput="updateOutTokenPoolEstimations()">
         <p id="value-pool1-scaler">0</span>
       </div>
     </div>
     <div class="values-container">
       <div class="value-item">
-        <label for="value-minimum-in-token-flow-rate-with-out-tokens">
-          Minimum In Token Daily Flow Rate With Out Tokens
+        <label title="test" for="value-minimum-in-token-flow-rate-with-out-tokens">
+          Minimum in-Token flow rate PER SECOND to receive at least 1 unit in wei
         </label>
         <p id="value-minimum-in-token-flow-rate-with-out-tokens">0</p>
       </div>
       <div class="value-item">
-        <label for="value-pool1-total-units">Minimum Instant Distribution Amount By LM</label>
+        <label for="value-pool1-total-units">Pool total units ( anything after decimal point lost due to rounding? )</label>
         <p id="value-pool1-total-units">0</p>
       </div>
     </div>
@@ -120,12 +120,12 @@
   <div class="container">
     <div class="slider-container">
       <label for="slider-fee-pool-scaler">Fee Pool Scaler</label>
-      <input type="range" id="slider-fee-pool-scaler" min="-16" max="16" value="0" oninput="updateFeePoolEstimations()">
+      <input type="range" id="slider-fee-pool-scaler" min="-18" max="18" value="0" oninput="updateFeePoolEstimations()">
       <p id="value-fee-pool-scaler">0</p>
     </div>
     <div class="slider-container">
       <label for="slider-staked-amount">Staked amount</label>
-      <input type="range" id="slider-staked-amount" min="0" max="16" value="0" oninput="updateFeePoolEstimations()">
+      <input type="range" id="slider-staked-amount" min="0" max="18" value="0" oninput="updateFeePoolEstimations()">
       <p id="value-staked-amount">0</p>
     </div>
     <div class="slider-container">
@@ -181,15 +181,18 @@
 
     function updateOutTokenPoolEstimations() {
       const scaler = document.getElementById("slider-pool1-scaler").value;
-      const totalInFlowRate = document.getElementById("input-total-in-token-flow-rate").value;
+      const totalInFlowRate = document.getElementById("input-total-in-token-flow-rate").value * 1e18 / secondsPerDay;
       const inTokenUSDPrice = document.getElementById("input-in-token-usd-price").value;
       const outTokenUSDPrice = document.getElementById("input-out-token-usd-price").value;
-      const minimumTokenInFlowRateWithOutTokens = secondsPerDay * (10 ** scaler)
+      const minimumTokenInFlowRateWithOutTokens = secondsPerDay * (10 ** -scaler)
 
       document.getElementById("value-pool1-scaler").innerText = scaler;
       document.getElementById("input-total-in-token-flow-rate-text").innerText = "Total In-Token Daily Flow Rate: ($" + (totalInFlowRate) * inTokenUSDPrice + ")";
-      document.getElementById("value-minimum-in-token-flow-rate-with-out-tokens").innerText = minimumTokenInFlowRateWithOutTokens / secondsPerDay+ " ($" + ((minimumTokenInFlowRateWithOutTokens / secondsPerDay) * inTokenUSDPrice) + ")"
-      document.getElementById("value-pool1-total-units").innerText = (totalInFlowRate) * scalerVal(scaler) / 1e18 + " / $" + ((totalInFlowRate) * scalerVal(scaler) * outTokenUSDPrice / 1e18).toFixed(2)
+      document.getElementById("value-minimum-in-token-flow-rate-with-out-tokens").innerText = minimumTokenInFlowRateWithOutTokens / secondsPerDay+ " ($" + ((minimumTokenInFlowRateWithOutTokens / secondsPerDay / 1e18) * inTokenUSDPrice) + ")"
+      document.getElementById("value-pool1-total-units").innerText = (totalInFlowRate) * (10 ** scaler)
+            // document.getElementById("value-pool1-daily-usd-amount").innerText = " / $" + ((totalInFlowRate) * scalerVal(scaler) * outTokenUSDPrice / 1e18).toFixed(2)
+
+
     }
 
     function updateFeePoolEstimations() {
