@@ -187,7 +187,7 @@
       const minimumTokenInFlowRateWithOutTokens = secondsPerDay * (10 ** -scaler)
 
       document.getElementById("value-pool1-scaler").innerText = scaler;
-      document.getElementById("input-total-in-token-flow-rate-text").innerText = "Total In-Token Daily Flow Rate: ($" + (totalInFlowRate) * inTokenUSDPrice + ")";
+      document.getElementById("input-total-in-token-flow-rate-text").innerText = "Total In-Token Daily Flow Rate: ($" + (totalInFlowRate / 1e18 * secondsPerDay) * inTokenUSDPrice + ")";
       document.getElementById("value-minimum-in-token-flow-rate-with-out-tokens").innerText = minimumTokenInFlowRateWithOutTokens / secondsPerDay+ " ($" + ((minimumTokenInFlowRateWithOutTokens / secondsPerDay / 1e18) * inTokenUSDPrice) + ")"
       document.getElementById("value-pool1-total-units").innerText = (totalInFlowRate) * (10 ** scaler)
             // document.getElementById("value-pool1-daily-usd-amount").innerText = " / $" + ((totalInFlowRate) * scalerVal(scaler) * outTokenUSDPrice / 1e18).toFixed(2)
