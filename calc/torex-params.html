@@ -95,12 +95,17 @@
         outTokenDistributionPoolScaler
       </label>
       <div>
-        <input type="range" id="slider-pool1-scaler" min="-18" max="18" value="0"
+        <input type="range" id="slider-pool1-scaler" min="0" max="18" value="0"
           oninput="updateOutTokenPoolEstimations()">
         <p id="value-pool1-scaler">0</span>
       </div>
     </div>
     <div class="values-container">
+      <h2>Wei / Per second values</h2>
+      <div class="value-item">
+        <label for="value-in-token-flow-rate">inToken Flow rate PER SECOND to torex in wei</label>
+        <p id="value-in-token-flow-rate">0</p>
+      </div>
       <div class="value-item">
         <label title="test" for="value-minimum-in-token-flow-rate-with-out-tokens">
           Minimum in-Token flow rate PER SECOND to receive at least 1 unit in wei
@@ -108,8 +113,19 @@
         <p id="value-minimum-in-token-flow-rate-with-out-tokens">0</p>
       </div>
       <div class="value-item">
-        <label for="value-pool1-total-units">Pool total units ( anything after decimal point lost due to rounding? )</label>
-        <p id="value-pool1-total-units">0</p>
+        <label for="value-out-pool-min-lm-amount">Pool total units / Minimum distributable amount by LM</label>
+        <p id="value-out-pool-min-lm-amount">0</p>
+      </div>
+      <h2>Monthly / 18 decimal values</h2>
+      <div class="value-item">
+        <label title="test" for="value-minimum-in-token-flow-rate-with-out-tokens">
+          Minimum in-Token flow rate PER MONTH to receive at least 1 unit in wei
+        </label>
+        <p id="value-minimum-in-token-monthly-flow-rate-with-out-tokens">0</p>
+      </div>
+      <div class="value-item">
+        <label for="value-in-flow-monthly-flow">Total Monthly In Token Flow</label>
+        <p id="value-in-flow-monthly-flow">0</p>
       </div>
     </div>
   </div>
@@ -120,7 +136,7 @@
   <div class="container">
     <div class="slider-container">
       <label for="slider-fee-pool-scaler">Fee Pool Scaler</label>
-      <input type="range" id="slider-fee-pool-scaler" min="-18" max="18" value="0" oninput="updateFeePoolEstimations()">
+      <input type="range" id="slider-fee-pool-scaler" min="0" max="18" value="0" oninput="updateFeePoolEstimations()">
       <p id="value-fee-pool-scaler">0</p>
     </div>
     <div class="slider-container">
@@ -134,12 +150,18 @@
       <p id="value-fee">0</p>
     </div>
     <div class="values-container">
+      <h2>Wei / Per second values</h2>
       <div class="value-item">
-        <label for="value-minimum-staked-amount">Minimum Staked Amount To Receive Fee Rewards:</label>
+        <label for="value-minimum-staked-amount">Minimum Staked Amount To Receive at least 1 unit in the fee pool in wei:</label>
         <p id="value-minimum-staked-amount">0</p>
       </div>
       <div class="value-item">
-        <label for="value-fee-pool-total-units-min-flow-rate">Minimum daily fee distribution flow rate:</label>
+        <label for="value-fee-pool-total-units">Pool total units / Minimum flow distributable PER SECOND:</label>
+        <p id="value-fee-pool-total-units">0</p>
+      </div>
+      <h2>Monthly / 18 decimal values</h2>
+      <div class="value-item">
+        <label for="value-fee-pool-total-units-min-flow-rate">Minimum Monthly fee distribution flow rate:</label>
         <p id="value-fee-pool-total-units-min-flow-rate">0</p>
       </div>
     </div>
@@ -149,25 +171,30 @@
   <div class="container">
     <div class="slider-container">
       <label for="slider-boring-pool-scaler">Boring Pool Scaler</label>
-      <input type="range" id="slider-boring-pool-scaler" min="-16" max="16" value="0"
+      <input type="range" id="slider-boring-pool-scaler" min="0" max="18" value="0"
         oninput="updateBoringPoolScaler()">
       <p id="value-boring-pool-scaler">0</p>
     </div>
     <div class="values-container">
+      <h2>Wei / Per second values</h2>
       <div class="value-item">
-        <label for="value-minimum-flow-rate-for-rewards">Minimum daily inToken flowrate required for $BORING</label>
+        <label for="value-minimum-flow-rate-for-rewards">Minimum inToken flowrate required for receiving $BORING rewards in wei:</label>
         <p id="value-minimum-flow-rate-for-rewards">0</p>
       </div>
       <div class="value-item">
-        <label for="value-minimum-daily-flow-distribution">Minimum daily $BORING emission flow rate</label>
-        <p id="value-minimum-daily-flow-distribution">0</p>
+        <label for="value-minimum-boring-flow-distribution">Pool total Units / Minimum $BORING emission flow rate PER SECOND</label>
+        <p id="value-minimum-boring-flow-distribution">0</p>
       </div>
-
+      <h2>Monthly / 18 decimal values</h2>
+      <div class="value-item">
+        <label for="value-minimum-flow-for-monthly-boring-flow-distribution">Minimum Monthly flow rate required for $BORING rewards:</label>
+        <p id="value-minimum-flow-for-monthly-boring-flow-distribution">0</p>
+      </div>
     </div>
   </div>
   <script>
-    const secondsPerDay = 3600 * 24
-
+    const secondsPerMonth = 2628000 // about 30.41 
+    
     function scalerVal(scaler) {
       if (scaler >= 0) return 10 ** scaler;
       else return 1 / 10 ** scaler;
@@ -179,20 +206,27 @@
       updateBoringPoolScaler();
     }
 
+    function printWeiValue(value) {
+      return 
+    }
+    function printMonthlyValue(value) {
+      const inTokenUSDPrice = document.getElementById("input-in-token-usd-price").value;
+      return (value / 1e18).toFixed(18).replace(/(\.0+|0+)$/, '') + " [" + (value / 1e18).toExponential() + "] ($" + ((value / 1e18) * inTokenUSDPrice).toFixed(2) + ")"
+    }
     function updateOutTokenPoolEstimations() {
       const scaler = document.getElementById("slider-pool1-scaler").value;
-      const totalInFlowRate = document.getElementById("input-total-in-token-flow-rate").value * 1e18 / secondsPerDay;
+      const totalInFlowRate = document.getElementById("input-total-in-token-flow-rate").value * 1e18 / secondsPerMonth;
       const inTokenUSDPrice = document.getElementById("input-in-token-usd-price").value;
       const outTokenUSDPrice = document.getElementById("input-out-token-usd-price").value;
-      const minimumTokenInFlowRateWithOutTokens = secondsPerDay * (10 ** -scaler)
+      const minimumTokenInFlowRateWithOutTokens = secondsPerMonth * (10 ** scaler)
 
       document.getElementById("value-pool1-scaler").innerText = scaler;
-      document.getElementById("input-total-in-token-flow-rate-text").innerText = "Total In-Token Daily Flow Rate: ($" + (totalInFlowRate / 1e18 * secondsPerDay) * inTokenUSDPrice + ")";
-      document.getElementById("value-minimum-in-token-flow-rate-with-out-tokens").innerText = minimumTokenInFlowRateWithOutTokens / secondsPerDay+ " ($" + ((minimumTokenInFlowRateWithOutTokens / secondsPerDay / 1e18) * inTokenUSDPrice) + ")"
-      document.getElementById("value-pool1-total-units").innerText = (totalInFlowRate) * (10 ** scaler)
-            // document.getElementById("value-pool1-daily-usd-amount").innerText = " / $" + ((totalInFlowRate) * scalerVal(scaler) * outTokenUSDPrice / 1e18).toFixed(2)
-
-
+      document.getElementById("input-total-in-token-flow-rate-text").innerText = "Total In-Token Monthly Flow Rate: ($" + (totalInFlowRate / 1e18 * secondsPerMonth) * inTokenUSDPrice + ")";
+      document.getElementById("value-minimum-in-token-flow-rate-with-out-tokens").innerText = (minimumTokenInFlowRateWithOutTokens / secondsPerMonth).toFixed(18).replace(/(\.0+|0+)$/, '') + " [" + (minimumTokenInFlowRateWithOutTokens / secondsPerMonth / 1e18).toExponential() + "] ($" + ((minimumTokenInFlowRateWithOutTokens / secondsPerMonth / 1e18) * inTokenUSDPrice).toFixed(2) + ")"
+      document.getElementById("value-minimum-in-token-monthly-flow-rate-with-out-tokens").innerText = (minimumTokenInFlowRateWithOutTokens / 1e18).toFixed(18).replace(/(\.0+|0+)$/, '') + " [" + (minimumTokenInFlowRateWithOutTokens / 1e18).toExponential() + "] ($" + ((minimumTokenInFlowRateWithOutTokens / 1e18) * inTokenUSDPrice).toFixed(2) + ")"
+      document.getElementById("value-in-token-flow-rate").innerText = (totalInFlowRate.toFixed()) + " [" + (totalInFlowRate).toExponential() + "] ($" + ((totalInFlowRate / 1e18) * inTokenUSDPrice).toFixed(2) + ")"
+      document.getElementById("value-in-flow-monthly-flow").innerText = (totalInFlowRate / 1e18 * secondsPerMonth) + " [" + (totalInFlowRate / 1e18 * secondsPerMonth).toExponential() + "] ($" + ((totalInFlowRate / 1e18 * secondsPerMonth) * inTokenUSDPrice).toFixed(2) + ")"
+      document.getElementById("value-out-pool-min-lm-amount").innerText = ((totalInFlowRate) / (10 ** scaler)).toFixed() + " [" + ((totalInFlowRate) * (10 ** scaler) / 1e18).toExponential()+ "] ($" + ((totalInFlowRate) * (10 ** scaler) / 1e18 * outTokenUSDPrice).toFixed(2) + ")"
     }
 
     function updateFeePoolEstimations() {
@@ -203,21 +237,28 @@
       const fee = document.getElementById("slider-fee").value;
       const totalInFlowRate = document.getElementById("input-total-in-token-flow-rate").value;
       const feeFlowPerDay = (totalInFlowRate) / 100 * fee
-      const feeFlowRate = feeFlowPerDay / secondsPerDay
+      const feeFlowRate = feeFlowPerDay / secondsPerMonth
       document.getElementById("totalFeesTaken").innerText = "Total fees taken per day: " + feeFlowPerDay;
       document.getElementById("value-fee").innerText = fee;
       document.getElementById("value-fee-pool-scaler").innerText = scaler;
       document.getElementById("value-staked-amount").innerText = stakedAmount.toExponential()
-      document.getElementById("value-minimum-staked-amount").innerText = (10 ** scaler) / 1e18;
-      document.getElementById("value-fee-pool-total-units-min-flow-rate").innerText = (secondsPerDay * ((stakedAmount * (10 ** -scaler)))).toString() + " / ($" + (secondsPerDay * ((stakedAmount * (10 ** -scaler)))) * inTokenUSDPrice + ")";
+      document.getElementById("value-minimum-staked-amount").innerText = (10 ** scaler) +" ["+(10 ** scaler) / 1e18.toExponential()+"]";
+      document.getElementById("value-fee-pool-total-units").innerText = stakedAmount / (10 ** scaler).toFixed(18).replace(/(\.0+|0+)$/, '') + " ["+(stakedAmount / (10 ** scaler) / 1e18).toExponential() +"] ($"+(stakedAmount / (10 ** scaler) / 1e18) * inTokenUSDPrice +")";
+      document.getElementById("value-fee-pool-total-units-min-flow-rate").innerText = (secondsPerMonth * ((stakedAmount * (10 ** -scaler))) / 1e18).toFixed(18).replace(/(\.0+|0+)$/, '') + " ["+(secondsPerMonth * ((stakedAmount * (10 ** -scaler))) / 1e18).toExponential() + "] ($" + ((secondsPerMonth * ((stakedAmount * (10 ** -scaler)))) / 1e18 * inTokenUSDPrice).toFixed(2) + ")";
     }
 
     function updateBoringPoolScaler() {
       const scaler = document.getElementById("slider-boring-pool-scaler").value;
+      const inTokenUSDPrice = document.getElementById("input-in-token-usd-price").value;
+      const totalInFlowRate = document.getElementById("input-total-in-token-flow-rate").value * 1e18 / secondsPerMonth;
+
       document.getElementById("value-boring-pool-scaler").innerText = scaler;
-      const minDailyFlowRateForRewards = 10 ** scaler / secondsPerDay
-      document.getElementById("value-minimum-flow-rate-for-rewards").innerText = minDailyFlowRateForRewards + "";
-      document.getElementById("value-minimum-daily-flow-distribution").innerText = (10 ** scaler) * secondsPerDay / 1e18;
+      const minFlowRateRequiredForReceivingBoring = 10 ** scaler 
+      const minFlowRateRequiredForReceivingBoringPerMonth = minFlowRateRequiredForReceivingBoring / secondsPerMonth
+      document.getElementById("value-minimum-flow-rate-for-rewards").innerText = minFlowRateRequiredForReceivingBoring + " ["+minFlowRateRequiredForReceivingBoring / 1e18.toExponential() +"] ($" +(minFlowRateRequiredForReceivingBoring / 1e18 * inTokenUSDPrice).toFixed(2) +")";
+      document.getElementById("value-minimum-boring-flow-distribution").innerText = ((10 ** -scaler) * totalInFlowRate).toFixed();
+      document.getElementById("value-minimum-flow-for-monthly-boring-flow-distribution").innerText = (minFlowRateRequiredForReceivingBoring * secondsPerMonth / 1e18).toFixed(18).replace(/(\.0+|0+)$/, '') +" [" +(minFlowRateRequiredForReceivingBoring * secondsPerMonth / 1e18).toExponential() + "]" + " ($"+ (minFlowRateRequiredForReceivingBoring * secondsPerMonth / 1e18 * inTokenUSDPrice).toFixed(2) +")"
+
     }
 
     updateAllCalculations()
