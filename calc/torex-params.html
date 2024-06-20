@@ -235,7 +235,7 @@
       const totalInFlowRate = document.getElementById("input-total-in-token-flow-rate").value * 1e18 / secondsPerMonth;
       const inTokenUSDPrice = document.getElementById("input-in-token-usd-price").value;
       const outTokenUSDPrice = document.getElementById("input-out-token-usd-price").value;
-      const minimumTokenInFlowRateWithOutTokens = secondsPerMonth * (10 ** scaler)
+      const minimumTokenInFlowRateWithOutTokens = secondsPerMonth / (10 ** scaler)
 
       document.getElementById("value-pool1-scaler").innerText = (10 ** scaler).toFixed(18).replace(/(\.0+|0+)$/, '') + " (" + (10 ** scaler).toExponential() + ") " + getScalerUpOrDownInString(scaler);
       document.getElementById("input-total-in-token-flow-rate-text").innerHTML = "Total In-Token Monthly Flow Rate: (18 decimals) " + formatDolarValue((totalInFlowRate / 1e18 * secondsPerMonth) * inTokenUSDPrice)
@@ -243,7 +243,7 @@
       document.getElementById("value-minimum-in-token-monthly-flow-rate-with-out-tokens").innerText = (minimumTokenInFlowRateWithOutTokens / 1e18).toFixed(18).replace(/(\.0+|0+)$/, '') + " [" + (minimumTokenInFlowRateWithOutTokens / 1e18).toExponential() + "] " + formatDolarValue(((minimumTokenInFlowRateWithOutTokens / 1e18) * inTokenUSDPrice))
       document.getElementById("value-in-token-flow-rate").innerText = (totalInFlowRate.toFixed()) + " [" + (totalInFlowRate / 1e18).toExponential() + "] " + formatDolarValue(((totalInFlowRate / 1e18) * inTokenUSDPrice))
       document.getElementById("value-in-flow-monthly-flow").innerText = (totalInFlowRate / 1e18 * secondsPerMonth) + " [" + (totalInFlowRate / 1e18 * secondsPerMonth).toExponential() + "] " + formatDolarValue(((totalInFlowRate / 1e18 * secondsPerMonth) * inTokenUSDPrice))
-      document.getElementById("value-out-pool-min-lm-amount").innerText = ((totalInFlowRate) * (10 ** scaler)).toFixed() + " [" + ((totalInFlowRate) * (10 ** scaler) / 1e18).toExponential() + "] " + formatDolarValue(((totalInFlowRate) / (10 ** scaler) / 1e18 * outTokenUSDPrice))
+      document.getElementById("value-out-pool-min-lm-amount").innerText = ((totalInFlowRate) * (10 ** scaler)).toFixed() + " [" + ((totalInFlowRate) * (10 ** scaler) / 1e18).toExponential() + "] " + formatDolarValue(((totalInFlowRate) * (10 ** scaler) / 1e18 * outTokenUSDPrice))
     }
 
     function updateFeePoolEstimations() {
@@ -270,13 +270,12 @@
       const totalInFlowRate = document.getElementById("input-total-in-token-flow-rate").value * 1e18 / secondsPerMonth;
 
       document.getElementById("value-boring-pool-scaler").innerText = (10 ** scaler).toFixed(18).replace(/(\.0+|0+)$/, '') + " (" + (10 ** scaler).toExponential() + ") " + getScalerUpOrDownInString(scaler);
-      const minFlowRateRequiredForReceivingBoring = 10 ** scaler
+      const minFlowRateRequiredForReceivingBoring = 10 ** -scaler
       const minFlowRateRequiredForReceivingBoringPerMonth = minFlowRateRequiredForReceivingBoring / secondsPerMonth
       document.getElementById("value-minimum-flow-rate-for-rewards").innerText = minFlowRateRequiredForReceivingBoring + " [" + minFlowRateRequiredForReceivingBoring / 1e18.toExponential() + "] " + formatDolarValue(minFlowRateRequiredForReceivingBoring / 1e18 * inTokenUSDPrice)
-      document.getElementById("value-minimum-boring-flow-distribution").innerText = ((10 ** -scaler) * totalInFlowRate).toFixed() + " [" + ((10 ** -scaler) / 1e18 * totalInFlowRate).toExponential() + "]";
+      document.getElementById("value-minimum-boring-flow-distribution").innerText = ((10 ** scaler) * totalInFlowRate).toFixed() + " [" + ((10 ** scaler) / 1e18 * totalInFlowRate).toExponential() + "]";
       document.getElementById("value-minimum-flow-for-monthly-boring-flow-distribution").innerText = (minFlowRateRequiredForReceivingBoring * secondsPerMonth / 1e18).toFixed(18).replace(/(\.0+|0+)$/, '') + " [" + (minFlowRateRequiredForReceivingBoring * secondsPerMonth / 1e18).toExponential() + "] " + formatDolarValue((minFlowRateRequiredForReceivingBoring * secondsPerMonth / 1e18 * inTokenUSDPrice))
-      document.getElementById("value-minimum-boring-monthly-flow-distribution").innerText = ((10 ** -scaler) * totalInFlowRate * secondsPerMonth / 1e18).toFixed() + " [" + ((10 ** -scaler) / 1e18 * totalInFlowRate * secondsPerMonth).toExponential() + "]";
-
+      document.getElementById("value-minimum-boring-monthly-flow-distribution").innerText = ((10 ** scaler) * totalInFlowRate * secondsPerMonth / 1e18).toFixed() + " [" + ((10 ** scaler) / 1e18 * totalInFlowRate * secondsPerMonth).toExponential() + "]";
     }
 
     updateAllCalculations()
