@@ -255,13 +255,13 @@
       const totalInFlowRate = document.getElementById("input-total-in-token-flow-rate").value;
       const feeFlowPerDay = (totalInFlowRate) / 100 * fee
       const feeFlowRate = feeFlowPerDay / secondsPerMonth
-      document.getElementById("totalFeesTaken").innerText = "Total fees taken per day: " + feeFlowPerDay;
+      document.getElementById("totalFeesTaken").innerText = "Total fees taken per month: " + feeFlowPerDay;
       document.getElementById("value-fee").innerText = fee;
       document.getElementById("value-fee-pool-scaler").innerText = (10 ** scaler).toFixed(18).replace(/(\.0+|0+)$/, '') + " (" + (10 ** scaler).toExponential() + ") " + getScalerUpOrDownInString(scaler);
       document.getElementById("value-staked-amount").innerText = stakedAmount / 1e18 + " (" + (stakedAmount / 1e18).toExponential() + ")"
       document.getElementById("value-minimum-staked-amount").innerText = (10 ** -scaler) + " [" + (10 ** -scaler) / 1e18.toExponential() + "]";
       document.getElementById("value-fee-pool-total-units").innerText = stakedAmount * (10 ** scaler).toFixed(18).replace(/(\.0+|0+)$/, '') + " [" + (stakedAmount * (10 ** scaler) / 1e18).toExponential() + "] " + formatDolarValue((stakedAmount * (10 ** scaler) / 1e18) * inTokenUSDPrice)
-      document.getElementById("value-fee-pool-total-units-min-flow-rate").innerText = (secondsPerMonth * ((stakedAmount / 1e18 * (10 ** scaler))) / 1e18).toFixed(18).replace(/(\.0+|0+)$/, '') + " [" + (secondsPerMonth * ((stakedAmount / 1e18 * (10 ** scaler))) / 1e18).toExponential() + "] " + formatDolarValue(((secondsPerMonth * ((stakedAmount / 1e18 * (10 ** scaler)))) / 1e18 * inTokenUSDPrice))
+      document.getElementById("value-fee-pool-total-units-min-flow-rate").innerText = (secondsPerMonth * ((stakedAmount * (10 ** scaler))) / 1e18).toFixed(18).replace(/(\.0+|0+)$/, '') + " [" + (secondsPerMonth * ((stakedAmount * (10 ** scaler))) / 1e18).toExponential() + "] " + formatDolarValue(((secondsPerMonth * ((stakedAmount * (10 ** scaler)))) / 1e18 * inTokenUSDPrice))
     }
 
     function updateBoringPoolScaler() {
