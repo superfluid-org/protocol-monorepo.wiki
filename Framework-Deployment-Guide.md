@@ -1,6 +1,6 @@
 # Deploy the Superfluid Protocol
 
-**Prerequisites**: you need nodejs v20 and yarn installed. 
+**Prerequisites**: you need nodejs v20, yarn and [foundry (`forge` binary)](https://book.getfoundry.sh/) installed. 
 
 Then follow this instructions:
 
