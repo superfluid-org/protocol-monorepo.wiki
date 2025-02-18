@@ -1,6 +1,6 @@
 # Deploy the Superfluid Protocol
 
-**Prerequisites**: you need nodejs v20 and npm installed. 
+**Prerequisites**: you need nodejs v20 and yarn installed. 
 
 Then follow this instructions:
 
