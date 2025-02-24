@@ -1,6 +1,8 @@
 # Deploy the Superfluid Protocol
 
-**Prerequisites**: you need nodejs v20, yarn and [foundry (`forge` binary)](https://book.getfoundry.sh/) installed. 
+**Prerequisites**: 
+- Option A (recommended): [nix](https://nixos.org/) package manager installed
+- Option B: nodejs v20 or v22, yarn and [foundry (`forge` binary)](https://book.getfoundry.sh/) installed. 
 
 Then follow this instructions:
 
@@ -8,6 +10,10 @@ Then follow this instructions:
 ```bash
 git clone https://github.com/superfluid-finance/protocol-monorepo.git
 cd protocol-monorepo
+```
+1.A (only if using nix):
+```bash
+nix develop
 ```
 
 2. Install dependencies and build:
