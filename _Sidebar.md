@@ -44,6 +44,6 @@
   * Other Topics
     * [[About Agreement Forwarders]]
     * [[Network Specific Behavior]]
-    * [[Simple ACL]]
+    * [[SimpleACL]]
 * Protocol EVMv1 Core Subgraph
   * [[Subgraph Data Integrity Reference]]
