@@ -10,3 +10,5 @@ Its address can be retrieved from the host contract with [getSimpleACL()](https:
 Currently the following roles are defined:
 - `ACL_SUPERAPP_REGISTRATION_ROLE`: (admin: github-agent account) for allowlisting Super App deployers.
 - `ACL_POOL_CONNECT_EXCLUSIVE_ROLE`: (admin: GDA contract) for denylisting autoconnect permission via [setConnectPermission()](https://github.com/superfluid-org/protocol-monorepo/blob/dev/packages/ethereum-contracts/contracts/interfaces/agreements/gdav1/IGeneralDistributionAgreementV1.sol#L232).
+
+SimpleACL is not yet indexed by the Superfluid subgraph. In order to check its state, you can issue log queries to an RPC or use a generic indexer like an explorer.
