@@ -5,6 +5,7 @@
 The initial motivation was the need for a lightweight mechanism for [Super App Registration](https://github.com/superfluid-org/protocol-monorepo/wiki/Super-App-White-listing-Guide#permissioned-app-registration) which does require governance action.
 
 SimpleACL implements [IAccessControl](https://docs.openzeppelin.com/contracts/5.x/api/access#IAccessControl).  
+Its address can be retrieved from the host contract with [getSimpleACL()](https://github.com/superfluid-org/protocol-monorepo/blob/dev/packages/ethereum-contracts/contracts/interfaces/superfluid/ISuperfluid.sol#L672).
 
 Currently the following roles are defined:
 - `ACL_SUPERAPP_REGISTRATION_ROLE`: (admin: github-agent account) for allowlisting Super App deployers.
