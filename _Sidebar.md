@@ -45,5 +45,6 @@
     * [[About Agreement Forwarders]]
     * [[Network Specific Behavior]]
     * [[SimpleACL]]
+    * [[SuperToken UX]]
 * Protocol EVMv1 Core Subgraph
   * [[Subgraph Data Integrity Reference]]
