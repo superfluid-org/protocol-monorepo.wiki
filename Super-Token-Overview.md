@@ -26,6 +26,9 @@ Futher Topics
 * [[About ERC-777]]
 * [[About Custom Super Token]]
 * [[About Real-time Balance]]
+* Wrapped Super Token
+  * [[About Upgrade/Downgrade of Wrapped Super Token]]
+  * [[About Yield Backend of Wrapped Super Token]]
 
 References
 ==========
