@@ -28,7 +28,7 @@ Futher Topics
 * [[About Real-time Balance]]
 * Wrapped Super Token
   * [[About Upgrade/Downgrade of Wrapped Super Token]]
-  * [[About Yield Backend of Wrapped Super Token]]
+  * [[Yield Backend]]
 
 References
 ==========
