@@ -33,6 +33,7 @@
     * [[Self Governed Super Token]]
     * [[About ERC-777]]
     * [[About Real-time Balance]]
+    * [[Yield Backend]]
   * [[Constant Flow Agreement]] (TODO)
     * [[About Buffer]] (WIP)
     * [[About 3P]] (TODO)
