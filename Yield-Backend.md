@@ -132,4 +132,4 @@ Before **enabling** a yield backend:
 - [ ] SuperToken is a **wrapper** (ERC20 or native, e.g. SETH), **not** a pure SuperToken.
 - [ ] For **ERC4626**: the vault has **no** deposit/withdrawal fees.
 - [ ] For **Aave / ERC4626**: you have assessed **rounding/dust** risk (decimals, `liquidityIndex`, throughput), especially if the asset pool/vault doesn't use 18 decimals.
-- [ ] You accept that **`upgrade`**, **`downgrade`**, **`disableYieldBackend`**, and **`withdrawSurplusFromYieldBackend`** can **fail** when the underlying protocol is paused, capped, illiquid, or in distress.
+- [ ] You accept that **`upgrade`**, **`downgrade`**, **`disableYieldBackend`**, and **`withdrawSurplusFromYieldBackend`** can **fail** when the underlying protocol is paused, capped or illiquid.
