@@ -25,11 +25,11 @@ A yield backend **can only be enabled for SuperTokens that wrap an underlying as
 
 ## 3. Limits and Constraints
 
-### 3.1 Native Token Wrapper (SETH): Phantom `TokenUpgraded` on Downgrade
+### 3.1 Native Token Wrapper (SETH): "Phantom" `TokenUpgraded` events on Downgrade
 
 For the **native token wrapper (using the SETH contract)** with a yield backend enabled, **downgrade** (and any backend withdrawal that sends native tokens to the SuperToken) will trigger the proxy’s `receive` hook. That hook calls `selfMint` and emits `TokenUpgraded`.
 
-During backend‑driven withdrawals, a transient flag `_skipSelfMint` is set so that **no actual minting** occurs (otherwise the incoming native tokens would be minted again and create a mint/deposit loop). The `receive` hook, however, lives in the **proxy** and cannot see this flag. As a result:
+During backend‑driven withdrawals, a transient flag `_skipSelfMint` is set so that **no actual minting** occurs in `selfMint` (otherwise the incoming native tokens would be minted again and create a mint/deposit loop). The `receive` hook, however, lives in the **proxy** and cannot see this flag. As a result:
 
 - `selfMint` is called and returns successfully, but does **not** mint.
 - The proxy still emits **`TokenUpgraded`** as it normally would when it receives native tokens.
@@ -68,9 +68,9 @@ The following are **external** to the SuperToken: they depend on the state of Aa
 
 When a **deposit into the yield backend fails** (e.g. protocol **paused**, **supply cap** reached, or vault in a bad state), **`upgrade`** will also **fail**, because `upgrade` deposits the incoming underlying into the backend. If this situation persists, the SuperToken admin may want to disable the yield backend.
 
-### 4.3 ERC4626: Distressed Vaults
+### 4.3 ERC4626: Failing WithdrawMax
 
-- **Disabling an ERC4626 yield backend while the vault is in distress** (e.g. shutdown, withdrawal limits, or similar) can lead to **`withdrawMax`** (and thus **`disableYieldBackend`**) **failing** or only partially succeeding. In the worst case, **deposits may not be fully withdrawn**; the SuperToken contract would still own the vault shares, but they might be difficult or impossible to redeem until the vault recovers. If the SuperToken functionality is degraded by that and `disableYieldBackend` reverts, the SuperToken admin still has the option to do a SuperToken logic upgrade providing a code path to recover in the best possible way.
+- **Disabling an ERC4626 yield backend while the vault is in an exceptional state (e.g. shutdown, withdrawal limit hit) can lead to **`withdrawMax`** (and thus **`disableYieldBackend`**) **failing**. In that case, **deposits may not be withdrawn**; the SuperToken contract would still own the vault shares, but they might be difficult or impossible to redeem as long as the vault is in that state. If the SuperToken functionality is degraded by that and `disableYieldBackend` reverts, the SuperToken admin still has the option to do a SuperToken logic upgrade providing a code path to recover in the best possible way.
 
 ---
 
