@@ -1,4 +1,4 @@
-## Superfluid Macros
+## About
 
 A Superfluid Macro is an onchain logic contract that provides a high-level API for applications integrating with the Superfluid protocol. Where the Superfluid host exposes low-level primitives (agreement calls, token operations, batch composition), a macro contract packages these into purpose-built actions — "schedule a stream", "set up a DCA position", and so on. A Dapp uses its macro's `encode*` view function for getting ABI-encoded params representing the intended action, and then calls `MacroForwarder.runMacro` with the macro address and this params as arguments. The forwarder transforms those params into batch operations understood by the Superfluid host contract using the macro's `buildBatchOperations` view function, and executes the resulting batch call.
 
