@@ -29,7 +29,7 @@ Macros intended for this forwarder implement `IClearMacro`, which adds three met
 
 #### What the User Sees When Signing
 
-<img width="500" height="1310" alt="image" src="https://github.com/user-attachments/assets/6845055b-f4a0-4a7b-984a-39baa251cbe8" />
+<img width="250" height="655" alt="image" src="https://github.com/user-attachments/assets/6845055b-f4a0-4a7b-984a-39baa251cbe8" />
 
 
 The EIP-712 typed data presented to the wallet has a two-part structure.
