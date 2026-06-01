@@ -42,6 +42,7 @@
   * [[General Distribution Agreement]]
   * [[Super App Overview]]
     * [[About App Credit]]
+  * [[Superfluid Macros]]
   * Other Topics
     * [[About Agreement Forwarders]]
     * [[Network Specific Behavior]]
