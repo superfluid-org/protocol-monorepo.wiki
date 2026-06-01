@@ -17,19 +17,20 @@ By convention, macros shall also expose `encode*` view functions that take typed
 
 The `MacroForwarder` is the simpler of two forwarder implementations. Its `runMacro(macro, params)` call passes `msg.sender` to the macro and forwards the resulting batch to the host via EIP-2771. The caller must sign and submit the transaction themselves. Compared to plain batch calls to the host contract, this provides a convenience layer: macros abstract away batch composition, freeing Dapp developers from manually constructing low-level host calls.
 
-### Only712MacroForwarder
+### ClearMacroForwarder
 
-The `Only712MacroForwarder` adds EIP-712 signature verification, making it possible for a user to sign an intent offline and have a designated relayer submit it onchain. The forwarder contract verifies the signature, then forwards the resulting operations with the *signer's* address encoded per EIP-2771. This can also enable gasless user experiences where the relayer pays for gas.
+The `ClearMacroForwarder` adds EIP-712 signature verification, making it possible for a user to sign an intent offline and have a designated relayer submit it onchain. The forwarder contract verifies the signature, then forwards the resulting operations with the *signer's* address encoded per EIP-2771. This can also enable gasless user experiences where the relayer pays for gas.
 
-Macros intended for this forwarder implement `IUserDefined712Macro`, which adds three methods for EIP-712 type information:
+Macros intended for this forwarder implement `IClearMacro`, which adds three methods for EIP-712 type information:
 
-- **`getPrimaryTypeName(params)`** — the top-level type name displayed prominently by wallets (e.g., `"ScheduleStream"`).
-- **`getActionTypeDefinition(params)`** — the EIP-712 type definition for the action, which must be named `Action` and should contain human-readable fields.
-- **`getActionStructHash(params)`** — the EIP-712 struct hash of the action data.
+- **`getPrimaryTypeName(encodedPayload)`** — the top-level type name displayed prominently by wallets (e.g., `"ScheduleStream"`).
+- **`getActionTypeDefinition(encodedPayload)`** — the EIP-712 type definition for the action, which must be named `Action` and should contain human-readable fields.
+- **`getActionStructHash(actionParams)`** — the EIP-712 struct hash of the action data.
 
 #### What the User Sees When Signing
 
-<img width="500" height="1600" alt="image" src="https://github.com/user-attachments/assets/5ec7e787-21fd-4191-94f7-6188c9729e14" />
+<img width="500" height="1310" alt="image" src="https://github.com/user-attachments/assets/6845055b-f4a0-4a7b-984a-39baa251cbe8" />
+
 
 The EIP-712 typed data presented to the wallet has a two-part structure.
 The **Action** component is defined by the macro and should render all important details in human-readable form.
@@ -38,7 +39,7 @@ The **Security** component contains fields which will usually be set automatical
 
 A careful user can verify their intent by checking:
 
-1. The **verifying contract** matches the canonical `Only712MacroForwarder` address (TODO: see if we can make this more human readable with ENS)
+1. The **verifying contract** matches the canonical `ClearMacroForwarder` address
 2. The **primary type name** matches the expected action
 3. The **action fields** content matches the parameters chosen by the user
 
