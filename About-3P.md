@@ -1,5 +1,6 @@
-TODO.
+> 3P stands for Patricians, Plebs and Pirates (3Ps)
 
+(TODO.)
 
 References
 =========
